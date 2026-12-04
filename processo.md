@@ -113,10 +113,34 @@ Esta secção é revista em todas as retrospectivas.
 *Fonte: Ahmad, M. O.; Markkula, J.; Oivo, M. Kanban in software development: A systematic literature review. 39th Euromicro Conference on Software Engineering and Advanced Applications (SEAA), IEEE, 2013.*
 
 ## 7. Como combinamos o Scrum e o Kanban
-* *Secção a ser preenchida
+| Aspecto | Scrum | Kanban |
+| :--- | :--- | :--- |
+| **Ritmo das entregas** | Ciclos fixos (sprints), cada um a terminar num incremento. | Fluxo contínuo: os itens são entregues quando ficam prontos. |
+| **Responsabilidades** | Três: Product Owner, Scrum Master e Developers. | Não define responsabilidades próprias. |
+| **Mudanças a meio do ciclo** | O Objectivo da Sprint protege o ciclo; novas ideias vão para o Product Backlog. | Mudanças podem entrar a qualquer momento, respeitando o limite de trabalho em curso. |
+| **Medidas** | Foca-se no Objectivo da Sprint e no incremento entregue. | Medidas de fluxo: trabalho em curso, débito, tempo de ciclo e idade dos itens. |
+
+**O que vem do Scrum:** as sprints (2 a 5, 6 a 9, 10 a 13, 14 a 17 e 18 a 21 de Dezembro), as responsabilidades da equipa, os cinco eventos adaptados e os artefactos (Product Backlog, Objectivo da Sprint e Definição de Pronto).
+
+**O que vem do Kanban:** o quadro visual no GitHub Projects com as colunas do nosso fluxo, o limite de 4 itens em «Em Curso» e as medidas de fluxo calculadas no fim de cada sprint.
+
+**Como as medidas apoiam os eventos do Scrum:**
+- **Reunião diária:** vemos quantos itens estão em «Em Curso» e se algum está parado há muito tempo.
+- **Retrospectiva:** olhamos para o débito, o tempo de ciclo e a idade dos itens para decidir o que mudar na sprint seguinte, incluindo o limite de trabalho em curso.
+
+O Kanban não altera o Scrum, apenas acrescenta uma forma de ver e melhorar o fluxo do trabalho.
+
+*Fonte: The Scrum Guide (2020); The Kanban Guide for Scrum Teams (Scrum.org, 2021); The Kanban Guide (2020).*
+
 
 ## 7. Ferramentas
-* *Secção a ser preenchida 
+| Ferramenta | Para quê | Quem usa |
+| :--- | :--- | :--- |
+| **Git e GitHub** | Código, ramos, Pull Requests e revisões | Todos |
+| **GitHub Projects** | Quadro Kanban, campo Sprint e vistas | Todos |
+| **VS Code** | Edição de código e painel Git | Todos |
+| **WhatsApp** | Comunicação diária e dúvidas ao coordenador | Todos |
+| **Ferramenta de IA** | Apoio a explicações e revisão de texto, sempre verificada nas fontes | Todos |
 
 ## 8. Regras de uso da IA
 * *Secção a ser preenchida 
