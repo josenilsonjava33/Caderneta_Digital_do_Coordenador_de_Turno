@@ -52,8 +52,8 @@
   * *Impedimentos:* Nenhum.
 
 * **Josenilson António (Scrum Master):**
-  * *O que fiz:* Tornei o quadro Kanban público, configurei as 5 sprints no campo de iteração e convidei o professor `judsonp`.
-  * *O que vou fazer:* Acompanhar os primeiros Pull Requests para garantir que ninguém faz commit direto na branch `main`.
+  * *O que fiz:* Tornei o quadro Kanban público, configurei as 5 sprints no campo de iteração.
+  * *O que vou fazer:* Acompanhar os primeiros Pull Requests para garantir que ninguém faz commit direto na branch `main` e Redigir as Actividades 6, 7 e 8 no processo.md .
   * *Impedimentos:* Nenhum.
 
 * **Emerson Lourenço (Developer):**
@@ -76,9 +76,9 @@
   * *Impedimentos:* Nenhum.
 
 * **Josenilson António (Scrum Master):**
-  * *O que fiz:* .
-  * *O que vou fazer:* Acompanhar o encerramento/revisão final da Sprint 1 e os últimos ajustes antes do fecho.
-  * *Impedimentos:* Nenhum.
+  * *O que fiz: Redigi as Actividades 6, 7 ,8 no processo.md , convidei o professor `judsonp` e acompanhei os primeiros Pull Requests para garantir que ninguém faz commit direto na branch `main`.
+  * *O que vou fazer:* Acompanhar o encerramento/revisão final da Sprint 1 e os últimos ajustes antes do fecho. 
+  * *Impedimentos:* Nenhum. 
 
 * **Emerson Lourenço (Developer):**
   * *O que fiz:* Adicionei os requisitos não funcionais do sistema no ficheiro docs/requisitos.md e actualizei o registo da Sprint 1
