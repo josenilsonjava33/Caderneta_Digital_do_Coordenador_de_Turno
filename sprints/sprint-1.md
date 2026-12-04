@@ -58,7 +58,7 @@
 
 * **Emerson Lourenço (Developer):**
   * *O que fiz:* Escrevi a tabela dos eventos adaptados e atualizei o ficheiro `sprint-1.md`.
-  * *O que vou fazer:* Começar o modelo de dados em Python para os utilizadores e permissões.
+  * *O que vou fazer:* Fazer os requisitos não funcionais.
   * *Impedimentos:* Nenhum.
 
 * **Domingas Neto (Developer):**
