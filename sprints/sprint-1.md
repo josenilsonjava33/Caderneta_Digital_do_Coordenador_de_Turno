@@ -26,7 +26,7 @@
 
 * **Luciano Eduardo (Product Owner):**
   * *O que fiz:* Escrevi o README inicial do repositório com os nomes da equipa e os dados da turma.
-  * *O que vou fazer:* Escrever as histórias de utilizador e a secção dos valores ágeis.
+  * *O que vou fazer:*  Concluir as histórias de utilizador do produto mínimo e registar os valores ágeis.
   * *Impedimentos:* Nenhum.
 
 * **Josenilson António (Scrum Master):**
@@ -48,7 +48,7 @@
 
 * **Luciano Eduardo (Product Owner):**
   * *O que fiz:* Concluí as histórias de utilizador do produto mínimo e registei os valores ágeis.
-  * *O que vou fazer:* Rever os textos dos colegas e apoiar na definição dos critérios de aceitação.
+  * *O que vou fazer:* Adicionar os requisitos funcionais do sistema e as regras de negócio no ficheiro docs/requisitos.md e actualizar o registo da Sprint 1.
   * *Impedimentos:* Nenhum.
 
 * **Josenilson António (Scrum Master):**
