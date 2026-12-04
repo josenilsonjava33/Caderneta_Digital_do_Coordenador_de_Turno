@@ -1,79 +1,102 @@
-# Processo da Equipa — Caderneta Digital do Coordenador de Turno
+# Acordo de Processo da Equipa
 
-## Valores do grupo (Atividade 1)
+* **Projeto:** Caderneta Digital do Coordenador de Turno
+* **Unidade Curricular:** Engenharia de Software I
+* **Instituição:** Instituto Superior Politécnico de Tecnologias e Ciências (ISPTEC)
+* **Turma:** EIN5-M1
+* **Período:** 2 de dezembro a 21 de dezembro de 2026
 
-| Valor do Manifesto Ágil | Decisão do grupo na Caderneta Digital | O que continua a ter valor no lado direito |
+---
+
+## 1. Valores da Equipa (Manifesto Ágil)
+
+Com base nos princípios do Manifesto Ágil, assumimos os seguintes compromissos práticos para o desenvolvimento do projeto:
+
+| Valor Ágil | Aplicação prática na equipa | O que continua a ser importante |
 | :--- | :--- | :--- |
-| **Indivíduos e interações** mais que processos e ferramentas | Manter comunicação diária curta entre os 4 membros e alinhar dúvidas sobre os pedidos do coordenador de turno diretamente na equipa ou no canal combinado, usando o GitHub e o Kanban como apoio. | Processos e ferramentas continuam necessários para dar visibilidade ao trabalho, registar eventos no próprio dia e manter o histórico no GitHub. |
-| **Software a funcionar** mais que documentação abrangente | Priorizar a entrega incremental dos 5 módulos do produto mínimo obrigatório a funcionar localmente (e com dados fictícios), mantendo a documentação objetiva e útil em vez de textos longos sem prática. | Documentação continua indispensável (como `processo.md`, registos das sprints, requisitos, casos de uso e `README`) para alinhar a equipa e suportar a avaliação e a defesa. |
-| **Colaboração com o cliente** mais que negociação de contratos | Validar as entregas de cada Sprint com foco nas necessidades reais do coordenador de turno (cenários de ocorrências com vários alunos, acompanhamento de medidas e consulta de histórico). | Escopo, regras do laboratório e acordos do grupo continuam a orientar o que é obrigatório entregar e o que fica para versões seguintes. |
-| **Responder a mudanças** mais que seguir um plano | Reavaliar prioridades e ajustar o plano nas revisões e retrospetivas de cada Sprint conforme o ritmo real da equipa e o retorno obtido. | O planeamento de cada Sprint e o objetivo do produto continuam a dar direção para evitar improviso sem rumo. |
+| **Indivíduos e interações** mais do que processos e ferramentas | Alinhamos dúvidas e decisões técnicas diariamente no WhatsApp antes de começar a programar. | O uso do Git e do GitHub Projects mantém-se obrigatório para rastreabilidade. |
+| **Software a funcionar** mais do que documentação exaustiva | Priorizamos módulos funcionais e testáveis (como o registo de ocorrências) em vez de documentação longa e teórica. | O modelo da base de dados, os casos de uso e o README continuam a ser mantidos atualizados. |
+| **Colaboração com o cliente** mais do que negociação de contratos | O Product Owner valida os ecrãs e os fluxos de cada entrega com o coordenador de turno ao longo do projeto. | Os requisitos definidos no enunciado servem como base formal do que precisa de ser entregue. |
+| **Responder à mudança** mais do que seguir um plano | Se identificarmos a necessidade de novos campos ou ajustes na base de dados durante o desenvolvimento, adaptamos na sprint seguinte. | O calendário das 5 sprints e o prazo final de entrega mantêm-se fixos. |
 
-Dar mais importância a **«software a funcionar»** do que a **«documentação abrangente»** não significa **«em vez de»** documentação: o grupo precisa de um produto funcional que cumpra os requisitos e o produto mínimo, mas também de documentação clara e atualizada (como o `README` com instruções de execução local, o `processo.md` e os registos das sprints) para que o trabalho seja compreendido, testado e avaliado.
+Dar prioridade ao que está à esquerda não significa ignorar documentação, ferramentas ou planeamento. Significa apenas evitar burocracia desnecessária e focar no que gera valor funcional primeiro.
 
-## Equipa - Actividade 2
-* *## Equipa
+---
 
-Fonte: The Scrum Guide 2020, secção «Scrum Team».
+## 2. Estrutura e Responsabilidades da Equipa
 
-| Membro | Responsabilidade | Tarefas no projecto da Caderneta Digital |
-|---|---|---|
-| Luciano | Product Owner | Escreve e ordena a Lista do produto (issues com história de utilizador e critérios de aceitação); define o Objectivo do Produto; decide o que entra no produto mínimo; fala com o coordenador de turno e recolhe o seu retorno; aceita ou não os itens na revisão da sprint; representa o coordenador de turno quando não há retorno. |
-| Josenilson | Scrum Master (e Developer) | Criou e mantém o repositório e o quadro Kanban; garante que os eventos acontecem e ficam registados no próprio dia; ajuda a remover impedimentos (acessos, convites, conflitos no Git); lembra a equipa das regras do processo.md e do quadro. |
-| Emerson | Developer | Planeia o trabalho da sprint com a equipa; desenvolve as issues em ramos próprios; regista os eventos no ficheiro da sprint; revê pedidos de integração dos colegas; cumpre a Definição de Pronto. |
-| Domingas | Developer | Planeia o trabalho da sprint com a equipa; desenvolve as issues em ramos próprios; mantém as regras do quadro e move os seus itens no próprio dia; revê pedidos de integração dos colegas; cumpre a Definição de Pronto. |
+Seguindo o Guia do Scrum (2020), não existem hierarquias dentro da equipa. Trabalhamos como uma única Scrum Team, com responsabilidades definidas:
 
-**Responsabilidades e não papéis.** O Scrum Guide 2020 fala em *responsabilidades* (accountabilities) e já não em papéis. Um papel é como um cargo, com uma pessoa fechada numa função. Uma responsabilidade diz pelo que essa pessoa responde perante a equipa. Assim, a mesma pessoa pode ter uma responsabilidade e ajudar noutras tarefas. No nosso grupo, por exemplo, o Scrum Master também programa e revê código. O Guia de 2020 também deixou de falar em «Equipa de Desenvolvimento» e passou a falar numa única Equipa Scrum, sem subequipas nem hierarquias. Todos respondem em conjunto pelo incremento entregue em cada sprint, e não apenas «cada um pela sua parte».
+* **Product Owner:** Luciano Eduardo  
+  Gere e prioriza o Product Backlog, representa as necessidades do coordenador de turno e valida se as funcionalidades implementadas cumprem os critérios esperados.
 
-## Eventos - Actividade 3
-* *Secção a ser preenchida 
+* **Scrum Master:** Josenilson António  
+  Acompanha o cumprimento das práticas Scrum e Kanban, garante a atualização do quadro no GitHub Projects, ajuda a resolver bloqueios e facilita as reuniões.
 
-## Objectivo do Produto e Definição de Pronto - Actividade 4
+* **Developers:** Emerson Lourenço, Domingas Neto, Luciano Eduardo e Josenilson António  
+  Toda a equipa participa na modelação da base de dados, desenvolvimento da interface e da lógica de servidor, bem como nos testes e revisões de código.
 
-* **Objectivo do Produto:** Disponibilizar uma aplicação web responsiva que centralize e digitalize o acompanhamento disciplinar e académico do coordenador de turno numa instituição de ensino médio industrial, permitindo gerir alunos, encarregados de educação, turmas, ocorrências escolares, medidas aplicadas, reuniões e histórico, com segurança por perfil e dados fictícios.
-* **Objectivo da Sprint 1:** Estabelecer a organização inicial do trabalho no repositório e no quadro Kanban no GitHub, definir as bases do acordo de processo (`processo.md`) e estruturar o levantamento de requisitos, histórias de utilizador (destacando os 5 módulos do produto mínimo) e o diagrama de casos de uso.
-* **Definição de Pronto:** Um item de trabalho só é considerado concluído quando: (1) foi desenvolvido numa *branch* própria a partir da `main`; (2) passou por *Pull Request* ligado à *issue* (`Closes #n`) com revisão de outro membro da equipa e *merge* na `main`; (3) atende aos critérios de aceitação definidos e usa apenas dados fictícios; (4) foi verificado quanto ao funcionamento esperado, à responsividade e aos pontos básicos de usabilidade e acessibilidade; e (5) foi movido para o estado correspondente no quadro Kanban.
+**Porquê falar em "responsabilidades" e não em "papéis"?**  
+O termo "papel" sugere cargos isolados, levando à ideia de que quem gere o produto ou o processo não participa na parte técnica. Assumir "responsabilidades" garante colaboração total: mesmo com PO e SM definidos, todos contribuem diretamente no código e nos testes.
 
-**Compromisso dos artefactos e itens fora da Definição de Pronto:** No *The Scrum Guide 2020*, cada artefacto tem um compromisso para garantir transparência e foco: o **Product Backlog** tem o **Objetivo do Produto**, o **Sprint Backlog** tem o **Objetivo da Sprint** e o **Incremento** tem a **Definição de Pronto** (o padrão de qualidade exigido para o trabalho ser considerado utilizável). Se um item não cumprir a Definição de Pronto até ao fim da Sprint, ele **não** faz parte do Incremento dessa Sprint e não é dado como concluído: regressa ao *Product Backlog* para ser reavaliado e, se fizer sentido, replaneado numa Sprint seguinte.
+---
 
-## Regras do quadro - Actividade 5
+## 3. Adaptação dos Eventos do Scrum
 
-Fontes: The Kanban Guide (2020); GitHub Docs, «Customizing the board layout».
+Como o projeto decorre em sprints curtas de 4 dias reais (simulando ciclos de 2 semanas), ajustámos a duração dos eventos à nossa carga horária:
 
-### As três práticas do Kanban no nosso quadro
+| Evento | Objetivo | Participantes | Duração padrão (1 mês) | Nossa adaptação (4 dias) | Resultado esperado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Sprint** | Ciclo fixo para desenvolver e integrar funcionalidades prontas. | Toda a equipa | Até 1 mês | **4 dias reais** | Incremento funcional da aplicação. |
+| **Sprint Planning** | Definir o objetivo da sprint e selecionar as tarefas do backlog. | Toda a equipa | Até 8 horas | **30 minutos** (Dia 1) | Objetivo definido e tarefas atribuídas. |
+| **Daily Scrum** | Alinhamento diário sobre progresso e eventuais bloqueios. | Developers | 15 minutos | **Registo escrito diário** (3 linhas por membro) | Visibilidade diária e deteção rápida de impedimentos. |
+| **Sprint Review** | Demonstrar as funcionalidades concluídas e recolher feedback. | Equipa e Coordenador | Até 4 horas | **20 minutos** (Dia 4) | Validação da entrega e ajustes para a sprint seguinte. |
+| **Sprint Retrospective** | Avaliar o funcionamento da equipa e definir melhorias no processo. | Toda a equipa | Até 3 horas | **15 minutos** (após a Review) | Ação prática de melhoria para a próxima sprint. |
 
-| Prática do Kanban | Como aparece no nosso quadro do GitHub Projects |
-|---|---|
-| 1. Definir e visualizar o fluxo de trabalho | Cada item é uma issue. As cinco colunas mostram as etapas do fluxo. O campo Sprint e as vistas «Lista do produto» e «Sprint actual» mostram o trabalho de todos. |
-| 2. Gerir activamente os itens no fluxo | Limite de trabalho em curso na coluna «Em Curso»; cada membro só puxa um novo item quando terminar o anterior; os itens são movidos no próprio dia; na reunião diária vemos os itens parados há mais tempo. |
-| 3. Melhorar o fluxo | No fim de cada sprint calculamos as medidas de fluxo (trabalho em curso, débito, idade dos itens e tempo de ciclo) e, na retrospectiva, alteramos estas regras se for preciso. |
+**Justificação da Daily escrita:** Devido a horários de aulas diferentes e outras disciplinas em paralelo, reunir todos à mesma hora todos os dias seria inviável. O registo diário no ficheiro da sprint (`o que fiz`, `o que vou fazer` e `impedimentos`) mantém a equipa alinhada e deixa histórico com data e hora no repositório.
 
-### O nosso fluxo (colunas)
+---
 
-| Coluna | O que significa um item estar aqui | Regra para entrar |
-|---|---|---|
-| Product Backlog | Item identificado, ainda não escolhido para nenhuma sprint. | Issue com título claro; o Product Owner ordena por prioridade. |
-| A Fazer | Item escolhido para a sprint actual, à espera de alguém o começar. | Escolhido no planeamento da sprint, com Sprint atribuída e critérios de aceitação. |
-| Em Curso | Alguém está a trabalhar no item, no seu próprio ramo. | Tem responsável (Assignee) e ramo criado; respeita o limite da coluna. |
-| Em Revisão | O trabalho está feito e há um pedido de integração à espera de revisão. | Pull request aberto, com revisor pedido e «Closes #n». |
-| Concluído | Pedido aprovado por outro membro, juntado à main, e cumpre a Definição de Pronto. | Merge feito; a issue fecha automaticamente. |
+## 4. Objetivo do Produto e Definição de Pronto
 
-O fluxo **começa** quando um item passa de «A Fazer» para «Em Curso» e **termina** quando chega a «Concluído». É entre estes dois pontos que medimos o tempo de ciclo.
+* **Objetivo do Produto (Product Goal):**  
+  Entregar uma aplicação web simples, segura e responsiva que permita aos coordenadores de turno gerir turmas, consultar alunos e registar ocorrências disciplinares e medidas aplicadas num único sistema centralizado.
+
+* **Definição de Pronto (Definition of Done):**  
+  Uma tarefa só passa para *Concluído* quando cumpre todos os critérios abaixo:
+  1. Cumpre os requisitos da issue e funciona localmente sem erros;
+  2. Foi desenvolvida numa branch dedicada, submetida via Pull Request e aprovada por pelo menos outro colega;
+  3. Utiliza apenas dados fictícios (cumprimento da Lei n.º 22/11 sobre proteção de dados);
+  4. Foi integrada (merge) na branch `main`;
+  5. A interface é responsiva, funcionando corretamente em computador e telemóvel.
+
+---
+
+## 5. Regras do Quadro Kanban (GitHub Projects)
+
+O quadro está estruturado em 5 colunas para controlar o fluxo das tarefas:
+
+1. **Product Backlog:** Lista de funcionalidades e requisitos ainda por iniciar.
+2. **A Fazer (Todo):** Tarefas planeadas especificamente para a sprint em curso.
+3. **Em Curso (In Progress):** Tarefas em desenvolvimento ativo.
+   * *Limite de WIP (Work In Progress):* Máximo de **4 tarefas em simultâneo** (uma por membro), evitando acumular trabalho aberto sem concluir.
+4. **Em Revisão (In Review):** Desenvolvimento concluído, a aguardar revisão e aprovação do Pull Request por um colega.
+5. **Concluído (Done):** Tarefas que cumprem a Definição de Pronto e já estão integradas na `main`.
+
+---
 
 ### Limite de trabalho em curso
 
 **Limite da coluna «Em Curso»: 4 itens (um por membro).** Somos quatro e cada um trabalha num item de cada vez. Com este limite, terminamos um item antes de começar outro, evitamos ter muitos itens meio feitos no fim de uma sprint de apenas 4 dias e vemos logo quando alguém está bloqueado. Se o limite for atingido, ninguém começa um item novo. Em vez disso, ajuda a rever ou a desbloquear um item em curso. Este limite será revisto na retrospectiva de cada sprint, com base nas medidas de fluxo. 
 
-## Desafio a vigiar - Actividade 6
+## 6. Desafio a vigiar
 * *Secção a ser preenchida
 
-## Como combinamos o Scrum e o Kanban - Actividade 7
+## 7. Como combinamos o Scrum e o Kanban
 * *Secção a ser preenchida
 
-## Ferramentas - Actividade 7
+## 7. Ferramentas
 * *Secção a ser preenchida 
 
-## Regras de uso da IA - Actividade 8
+## 8. Regras de uso da IA
 * *Secção a ser preenchida 
-
-
