@@ -63,7 +63,7 @@
 
 * **Domingas Neto (Developer):**
   * *O que fiz:* Finalizei a secção de responsabilidades da equipa e as regras do quadro no `processo.md`.
-  * *O que vou fazer:* Desenhar o esboço inicial do ecrã de login.
+  * *O que vou fazer:* Fazer os requisitos de utilizador e sistema.
   * *Impedimentos:* Nenhum.
 
 ---
@@ -81,7 +81,7 @@
   * *Impedimentos:* Nenhum.
 
 * **Emerson Lourenço (Developer):**
-  * *O que fiz:* .
+  * *O que fiz:* Adicionei os requisitos não funcionais do sistema no ficheiro docs/requisitos.md e actualizei o registo da Sprint 1
   * *O que vou fazer:* Acompanhar o encerramento/revisão final da Sprint 1 e os últimos ajustes antes do fecho.
   * *Impedimentos:* Nenhum.
 

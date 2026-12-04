@@ -84,3 +84,6 @@ Os requisitos não funcionais definem os critérios de qualidade, restrições e
 * **RNF12 — Rastreabilidade e Gestão de Versões:** Todo o código e documentação devem ser geridos exclusivamente através de branches e Pull Requests no GitHub, com acompanhamento das tarefas no quadro Kanban do GitHub Projects, mantendo as evidências de cada sprint.  
   *Fonte:* Enunciado do Lab #02, Secções 5 e 6 («Organização do trabalho»).
 
+## 5. Requisitos de Utilizador
+
+## 6. Requisitos de Sistema
