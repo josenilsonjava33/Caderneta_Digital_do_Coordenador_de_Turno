@@ -68,6 +68,30 @@
 
 ---
 
+### Dia 3 (4 de dezembro de 2026)
+
+* **Luciano Eduardo (Product Owner):**
+  * *O que fiz:* Adicionei os requisitos funcionais do sistema e as regras de negócio no ficheiro docs/requisitos.md e actualizei o registo da Sprint 1.
+  * *O que vou fazer:* Acompanhar o encerramento/revisão final da Sprint 1 e os últimos ajustes antes do fecho.
+  * *Impedimentos:* Nenhum.
+
+* **Josenilson António (Scrum Master):**
+  * *O que fiz:* .
+  * *O que vou fazer:* Acompanhar o encerramento/revisão final da Sprint 1 e os últimos ajustes antes do fecho.
+  * *Impedimentos:* Nenhum.
+
+* **Emerson Lourenço (Developer):**
+  * *O que fiz:* .
+  * *O que vou fazer:* Acompanhar o encerramento/revisão final da Sprint 1 e os últimos ajustes antes do fecho.
+  * *Impedimentos:* Nenhum.
+
+* **Domingas Neto (Developer):**
+  * *O que fiz:* 
+  * *O que vou fazer:* Acompanhar o encerramento/revisão final da Sprint 1 e os últimos ajustes antes do fecho.
+  * *Impedimentos:* Nenhum.
+
+---
+
 ## 3. Revisão da Sprint (Sprint Review)
 *(A preencher no dia 5 de dezembro)*
 
