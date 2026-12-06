@@ -41,7 +41,7 @@
 
 * **Domingas Neto (Developer):**
   * *O que fiz:* Analisei a definição de responsabilidades da equipa de acordo com o Guia do Scrum.
-  * *O que vou fazer:* Redigir as regras das colunas do quadro Kanban.
+  * *O que vou fazer:* Finalizar a secção de responsabilidades da equipa e as regras do quadro no `processo.md`.
   * *Impedimentos:* Nenhum.
 
 ### Dia 2 (3 de dezembro de 2026)
@@ -58,12 +58,12 @@
 
 * **Emerson Lourenço (Developer):**
   * *O que fiz:* Escrevi a tabela dos eventos adaptados e atualizei o ficheiro `sprint-1.md`.
-  * *O que vou fazer:* Fazer os requisitos não funcionais.
+  * *O que vou fazer:* Redigir os requisitos não funcionais, trabalhar na Actividade 3 do `processo.md` e estruturar o início do registo da Sprint 1.
   * *Impedimentos:* Nenhum.
 
 * **Domingas Neto (Developer):**
   * *O que fiz:* Finalizei a secção de responsabilidades da equipa e as regras do quadro no `processo.md`.
-  * *O que vou fazer:* Fazer os requisitos de utilizador e sistema.
+  * *O que vou fazer:* Redigir os requisitos de utilizador e sistema.
   * *Impedimentos:* Nenhum.
 
 ---
@@ -71,12 +71,12 @@
 ### Dia 3 (4 de dezembro de 2026)
 
 * **Luciano Eduardo (Product Owner / Developers):**
-  * **O que fiz:** Adicionei os requisitos funcionais do sistema e as regras de negócio no ficheiro `docs/requisitos.md` e atualizei o registo da Sprint 1.
+  * **O que fiz:** Adicionei os requisitos funcionais do sistema e as regras de negócio no ficheiro `docs/requisitos.md` e actualizei o registo da Sprint 1.
   * **O que vou fazer:** Conduzir o encerramento da Sprint 1 e preparar os itens da Sprint 2.
   * **Impedimentos:** Limitações no quadro do GitHub Projects ao tentar alterar estados e sprint.
 
 * **Josenilson António (Scrum Master / Developers):**
-  * **O que fiz:** Acompanhei o fluxo do trabalho no GitHub e trabalhei nas secções pendentes do processo e da sprint.
+  * **O que fiz:** Acompanhei os primeiros Pull Requests para garantir que ninguém faz commit direto na branch `main` e Redigi as Actividades 6, 7 e 8 no processo.md .
   * **O que vou fazer:** Apoiar no fecho da Sprint 1 e na organização do arranque da Sprint 2.
   * **Impedimentos:** Nenhum.
 
@@ -86,7 +86,7 @@
   * **Impedimentos:** Nenhum.
 
 * **Dulce (Developers):**
-  * **O que fiz:** Concluí a redação das Atividades 2 e 5 no `processo.md` e avancei na parte dos requisitos.
+  * **O que fiz:** Concluí a redação das Actividades 2 e 5 no `processo.md`.
   * **O que vou fazer:** Concluir os requisitos pendentes e integrar no repositório.
   * **Impedimentos:** Falta de tempo e dificuldade em conciliar tarefas impediram terminar tudo a tempo.
 
