@@ -144,12 +144,14 @@
 ## 5. Medidas de Fluxo (Kanban)
 
 * **Trabalho em Curso (WIP máximo atingido):** 2
-* **Débito (Throughput):**  5 tarefas concluídas e fundidas na `main` durante a Sprint 1 ( as issues #[16, 15, 13, 11 e 1]); as 5 issues `[MVP]` mantiveram-se em Por Fazer* para as próximas Sprints e a tarefa pendente da Domingas Neto transitou sem ser contabilizada como concluída.
+* **Débito (*Throughput*):** 5 tarefas concluídas e fundidas na `main` durante a Sprint 1 (as issues #16, #15, #13, #11 e #1); as 5 issues `[MVP]` mantiveram-se em *Por Fazer* para as próximas Sprints e a tarefa pendente da Domingas Neto transitou sem ser contabilizada como concluída.
 * **Idade do item mais antigo:** 1 dia.
-* **Tempo de Ciclo (*Cycle Time*):**
-    * Issue #16: 0 dias do início ao *merge* na `main`
-    * Issue #15: 0 dias do início ao *merge* na `main`
-    * Issue #13: 0 dias do início ao *merge* na `main`
-    * Issue #11: 0 dias do início ao *merge* na `main`
-    * Issue #1:  0 dias do início ao *merge* na `main`
-  * **Média aproximada:** (0/5) média dias por item concluído = 0
+* **Tempo de Ciclo (*Cycle Time*)** (medido do movimento para "Em curso" até ao *merge* na `main`):
+   * Issue #16: início Dec 4, 2026, 9:09 PM, *merge* Dec 4, 2026, 9:40 PM → **31 minutos**
+   * Issue #15: início Dec 4, 2026, 8:55 PM, *merge* Dec 4, 2026, 9:49 PM → **54 minutos**
+   * Issue #13: início Dec 4, 2026, 2:43 PM, *merge* Dec 4, 2026, 7:41 PM → **4 h 58 min**
+   * Issue #11: início Dec 4, 2026, 1:47 AM, *merge* Dec 4, 2026, 9:30 AM → **7 h 43 min**
+   * Issue #1: início Dec 3, 2026, 10:02 PM, *merge* Dec 3, 2026, 11:39 PM → **1 h 37 min**
+   * **Média aproximada:** 943 min ÷ 5 ≈ 189 min ≈ 3 h 9 min por item concluído.
+
+*Como todas as issues foram concluídas em menos de 1 dia, o Tempo de Ciclo é apresentado em horas e minutos.*
