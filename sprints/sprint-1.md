@@ -2,7 +2,7 @@
 
 * **Período Real:** 2 de dezembro a 5 de dezembro de 2026 (4 dias)
 * **Semanas Simuladas:** Semana 1 e Semana 2
-* **Estado:** Em Curso
+* **Estado:** Concluída
 
 ---
 
@@ -41,7 +41,7 @@
 
 * **Domingas Neto (Developer):**
   * *O que fiz:* Analisei a definição de responsabilidades da equipa de acordo com o Guia do Scrum.
-  * *O que vou fazer:* Redigir as regras das colunas do quadro Kanban.
+  * *O que vou fazer:* Finalizar a secção de responsabilidades da equipa e as regras do quadro no `processo.md`.
   * *Impedimentos:* Nenhum.
 
 ### Dia 2 (3 de dezembro de 2026)
@@ -58,61 +58,98 @@
 
 * **Emerson Lourenço (Developer):**
   * *O que fiz:* Escrevi a tabela dos eventos adaptados e atualizei o ficheiro `sprint-1.md`.
-  * *O que vou fazer:* Fazer os requisitos não funcionais.
+  * *O que vou fazer:* Redigir os requisitos não funcionais, trabalhar na Actividade 3 do `processo.md` e estruturar o início do registo da Sprint 1.
   * *Impedimentos:* Nenhum.
 
 * **Domingas Neto (Developer):**
   * *O que fiz:* Finalizei a secção de responsabilidades da equipa e as regras do quadro no `processo.md`.
-  * *O que vou fazer:* Fazer os requisitos de utilizador e sistema.
+  * *O que vou fazer:* Redigir as actividades 2 e 5 no ``processo.mb´´
   * *Impedimentos:* Nenhum.
 
 ---
 
 ### Dia 3 (4 de dezembro de 2026)
 
-* **Luciano Eduardo (Product Owner):**
-  * *O que fiz:* Adicionei os requisitos funcionais do sistema e as regras de negócio no ficheiro docs/requisitos.md e actualizei o registo da Sprint 1.
-  * *O que vou fazer:* Acompanhar o encerramento/revisão final da Sprint 1 e os últimos ajustes antes do fecho.
-  * *Impedimentos:* Nenhum.
+* **Luciano Eduardo (Product Owner / Developers):**
+  * **O que fiz:** Adicionei os requisitos funcionais do sistema e as regras de negócio no ficheiro `docs/requisitos.md` e actualizei o registo da Sprint 1.
+  * **O que vou fazer:** Conduzir o encerramento da Sprint 1 e preparar os itens da Sprint 2.
+  * **Impedimentos:** Limitações no quadro do GitHub Projects ao tentar alterar estados e sprint.
 
-* **Josenilson António (Scrum Master):**
-  * *O que fiz: Redigi as Actividades 6, 7 ,8 no processo.md , convidei o professor `judsonp` e acompanhei os primeiros Pull Requests para garantir que ninguém faz commit direto na branch `main`.
-  * *O que vou fazer:* Acompanhar o encerramento/revisão final da Sprint 1 e os últimos ajustes antes do fecho. 
-  * *Impedimentos:* Nenhum. 
+* **Josenilson António (Scrum Master / Developers):**
+  * **O que fiz:** Acompanhei os primeiros Pull Requests para garantir que ninguém faz commit direto na branch `main` e Redigi as Actividades 6, 7 e 8 no processo.md .
+  * **O que vou fazer:** Apoiar no fecho da Sprint 1 e na organização do arranque da Sprint 2.
+  * **Impedimentos:** Nenhum.
 
-* **Emerson Lourenço (Developer):**
-  * *O que fiz:* Adicionei os requisitos não funcionais do sistema no ficheiro docs/requisitos.md e actualizei o registo da Sprint 1
-  * *O que vou fazer:* Acompanhar o encerramento/revisão final da Sprint 1 e os últimos ajustes antes do fecho.
-  * *Impedimentos:* Nenhum.
+* **Emerson Lourenço (Developers):**
+  * **O que fiz:** Trabalhei na Atividade 3 do `processo.md` e estruturei o início do registo da Sprint 1.
+  * **O que vou fazer:** Acompanhar o encerramento da Sprint 1 e preparar os próximos passos técnicos.
+  * **Impedimentos:** Nenhum.
 
-* **Domingas Neto (Developer):**
-  * *O que fiz:* 
-  * *O que vou fazer:* Acompanhar o encerramento/revisão final da Sprint 1 e os últimos ajustes antes do fecho.
-  * *Impedimentos:* Nenhum.
+* **Domingas Neto (Developers):**
+  * **O que fiz:** Redigi as Actividades 2 e 5 no `processo.md`, ficando pendente encerrar a issue correspondete às mesmas.
+  * **O que vou fazer:** Redigir os requisitos de utilizador e de sistema e encerrar a issue associada as actividades 2 e 5.
+  * **Impedimentos:** Dificuldades pessoais e limitações de accesso.
+
+---
+
+### Dia 4 (5 de dezembro de 2026)
+
+* **Luciano Eduardo (Product Owner / Developers):**
+  * **O que fiz:** Revi o que ficou concluído na Sprint 1 e alinhei que os itens não finalizados regressam ao Product Backlog.
+  * **O que vou fazer:** Participar na revisão/fecho da Sprint 1 e apoiar no planeamento da Sprint 2.
+  * **Impedimentos:** Nenhum.
+
+* **Josenilson António (Scrum Master / Developers):**
+  * **O que fiz:** Apoiei no fecho da Sprint 1 e na organização dos registos da equipa.
+  * **O que vou fazer:** Acompanhar a melhoria acordada na retrospeCtiva durante a Sprint 2.
+  * **Impedimentos:** Nenhum.
+
+* **Emerson Lourenço (Developers):**
+  * **O que fiz:** Atualizei os registos da Sprint 1 via Pull Request e organizei os dados de fluxo.
+  * **O que vou fazer:** Avançar nas tarefas da Sprint 2.
+  * **Impedimentos:** Nenhum.
+
+* **Domingas Neto (Developers):**
+  * **O que fiz:** Avisei a equipa sobre o que ficou por terminar.
+  * **O que vou fazer:** Concluir a issue associada as actividades 2 e 5 e redigir os requisitos de utilizador e de sistema na Sprint 2.
+  * **Impedimentos:** Dificuldades pessoais.
 
 ---
 
 ## 3. Revisão da Sprint (Sprint Review)
-*(A preencher no dia 5 de dezembro)*
-
-* **O que foi demonstrado:** [Registar os ecrãs ou funcionalidades demonstradas no final da sprint]
-* **Feedback recebido:** [Comentários e sugestões do coordenador de turno ou da equipa]
+* **O que foi concluído e apresentado:**
+  * Repositório organizado com fluxo de *branches*, *Pull Requests* e revisão entre pares.
+  * Documento `processo.md` com os avanços das atividades da equipa.
+  * Base inicial de `docs/requisitos.md` com Visão Geral, Requisitos Funcionais e Regras de Negócio.
+* **Itens não concluídos:**
+  * Os requisitos/complementos que não cumpriram a Definição de Pronto a tempo não entram como concluídos na Sprint 1 e regressam ao *Product Backlog* para a Sprint 2.
+* **Feedback:**
+  * A base funcional levantada cobre os pontos centrais do acompanhamento do coordenador de turno e permite seguir para a Sprint 2 com clareza.
 
 ---
 
-## 4. Retrospetiva da Sprint (Sprint Retrospective)
-*(A preencher no dia 5 de dezembro)*
+## Retrospectiva da Sprint ( 5 de dezembro de 2026)
 
-* **O que correu bem:** [Pontos positivos na dinâmica da equipa]
-* **O que correu mal:** [Dificuldades técnicas ou de processo encontradas durante a sprint]
-* **Melhoria a adotar na próxima Sprint:** [Ação prática de melhoria para aplicar na Sprint 2]
+* **O que correu bem:**
+  * A equipa adaptou-se bem ao fluxo de *branches*, *Pull Requests* e revisão cruzada no GitHub.
+  * A comunicação no grupo manteve todos alinhados sobre o que estava a ser feito.
+* **O que correu mal:**
+  * Subestimámos o tempo necessário para concluir certas partes dentro do prazo da Sprint 1.
+  * Faltou sinalizar mais cedo as tarefas com risco de atraso antes do último dia.
+* **Melhoria para a próxima Sprint:**
+  * Avisar mais cedo no grupo se alguma tarefa atrasar ou tiver bloqueio, e pedir apoio rápido a outro colega para não deixar acumular para o fim.
 
 ---
 
 ## 5. Medidas de Fluxo (Kanban)
-*(Cálculo feito no final da sprint, a 5 de dezembro)*
 
-* **Trabalho em Curso (WIP máximo atingido):** [Número máximo de tarefas em simultâneo na coluna "Em Curso"]
-* **Débito (Throughput):** [Total de tarefas concluídas durante a sprint]
-* **Idade do item mais antigo (Work Item Age):** [Número de dias em aberto da tarefa mais antiga ainda não concluída]
-* **Tempo de Ciclo (Cycle Time):** [Tempo decorrido entre o início ("Em Curso") e a conclusão ("Concluído") das tarefas]
+* **Trabalho em Curso (WIP máximo atingido):** 2
+* **Débito (Throughput):**  5 tarefas concluídas e fundidas na `main` durante a Sprint 1 ( as issues #[16, 15, 13, 11 e 1]); as 5 issues `[MVP]` mantiveram-se em Por Fazer* para as próximas Sprints e a tarefa pendente da Domingas Neto transitou sem ser contabilizada como concluída.
+* **Idade do item mais antigo:** 1 dia.
+* **Tempo de Ciclo (*Cycle Time*):**
+    * Issue #16: 0 dias do início ao *merge* na `main`
+    * Issue #15: 0 dias do início ao *merge* na `main`
+    * Issue #13: 0 dias do início ao *merge* na `main`
+    * Issue #11: 0 dias do início ao *merge* na `main`
+    * Issue #1:  0 dias do início ao *merge* na `main`
+  * **Média aproximada:** (0/5) média dias por item concluído = 0
