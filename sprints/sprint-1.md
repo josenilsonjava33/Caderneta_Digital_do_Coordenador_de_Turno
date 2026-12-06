@@ -143,7 +143,7 @@
 
 ## 5. Medidas de Fluxo (Kanban)
 
-* **Trabalho em Curso (WIP máximo atingido):** 5
+* **Trabalho em Curso (WIP máximo atingido):** 6
 * **Débito (Throughput):**  5 tarefas concluídas e fundidas na `main` durante a Sprint 1 ( as issues #[16, 15, 13, 11 e 1]); as 5 issues `[MVP]` mantiveram-se em Por Fazer* para as próximas Sprints e a tarefa pendente da Dulce transitou sem ser contabilizada como concluída.
 * **Idade do item mais antigo:** 1 dia.
 * **Tempo de Ciclo (*Cycle Time*):**
