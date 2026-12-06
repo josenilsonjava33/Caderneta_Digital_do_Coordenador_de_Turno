@@ -63,7 +63,7 @@
 
 * **Domingas Neto (Developer):**
   * *O que fiz:* Finalizei a secção de responsabilidades da equipa e as regras do quadro no `processo.md`.
-  * *O que vou fazer:* Redigir os requisitos de utilizador e sistema.
+  * *O que vou fazer:* Redigir as actividades 2 e 5 no ``processo.mb´´
   * *Impedimentos:* Nenhum.
 
 ---
@@ -85,10 +85,10 @@
   * **O que vou fazer:** Acompanhar o encerramento da Sprint 1 e preparar os próximos passos técnicos.
   * **Impedimentos:** Nenhum.
 
-* **Dulce (Developers):**
-  * **O que fiz:** Concluí a redação das Actividades 2 e 5 no `processo.md`.
-  * **O que vou fazer:** Concluir os requisitos pendentes e integrar no repositório.
-  * **Impedimentos:** Falta de tempo e dificuldade em conciliar tarefas impediram terminar tudo a tempo.
+* **Domingas Neto (Developers):**
+  * **O que fiz:** Redigi as Actividades 2 e 5 no `processo.md`, ficando pendente encerrar a issue correspondete às mesmas.
+  * **O que vou fazer:** Redigir os requisitos de utilizador e de sistema e encerrar a issue associada as actividades 2 e 5.
+  * **Impedimentos:** Dificuldades pessoais e limitações de accesso.
 
 ---
 
@@ -109,10 +109,10 @@
   * **O que vou fazer:** Avançar nas tarefas da Sprint 2.
   * **Impedimentos:** Nenhum.
 
-* **Dulce (Developers):**
-  * **O que fiz:** Avisei a equipa sobre o que ficou por terminar antes do fecho da Sprint 1.
-  * **O que vou fazer:** Retomar e concluir os requisitos em falta na Sprint 2.
-  * **Impedimentos:** Item devolvido ao Product Backlog conforme a Definição de Pronto.
+* **Domingas Neto (Developers):**
+  * **O que fiz:** Avisei a equipa sobre o que ficou por terminar.
+  * **O que vou fazer:** Concluir a issue associada as actividades 2 e 5 e redigir os requisitos de utilizador e de sistema na Sprint 2.
+  * **Impedimentos:** Dificuldades pessoais.
 
 ---
 
@@ -143,8 +143,8 @@
 
 ## 5. Medidas de Fluxo (Kanban)
 
-* **Trabalho em Curso (WIP máximo atingido):** 6
-* **Débito (Throughput):**  5 tarefas concluídas e fundidas na `main` durante a Sprint 1 ( as issues #[16, 15, 13, 11 e 1]); as 5 issues `[MVP]` mantiveram-se em Por Fazer* para as próximas Sprints e a tarefa pendente da Dulce transitou sem ser contabilizada como concluída.
+* **Trabalho em Curso (WIP máximo atingido):** 2
+* **Débito (Throughput):**  5 tarefas concluídas e fundidas na `main` durante a Sprint 1 ( as issues #[16, 15, 13, 11 e 1]); as 5 issues `[MVP]` mantiveram-se em Por Fazer* para as próximas Sprints e a tarefa pendente da Domingas Neto transitou sem ser contabilizada como concluída.
 * **Idade do item mais antigo:** 1 dia.
 * **Tempo de Ciclo (*Cycle Time*):**
     * Issue #16: 0 dias do início ao *merge* na `main`
