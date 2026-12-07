@@ -58,7 +58,7 @@ Concluir os itens pendentes da Sprint 1, consolidar os requisitos, histórias de
   * **Impedimentos:** Nenhum.
 
 * **Emerson Lourenço (Developer):**
-  * **O que fiz:** Participei na definição técnica da arquitetura e na divisão das tarefas da Sprint 2.
+  * **O que fiz:** Reajustei os requisitos e participei na definição técnica da arquitetura e na divisão das tarefas da Sprint 2.
   * **O que vou fazer:** Implementar o módulo de autenticação com perfis e rotas base (`app.py`, `/login`, e painel Administrativo).
   * **Impedimentos:** Nenhum.
 
