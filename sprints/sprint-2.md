@@ -45,3 +45,24 @@ Concluir os itens pendentes da Sprint 1, consolidar os requisitos, histórias de
   * **O que vou fazer:** Avançar na tarefa atribuída com apoio da equipa se necessário e rever PR de um colega.
   * **Impedimentos:** Nenhum.
 
+### Dia 2 (7 de dezembro de 2026)
+
+* **Luciano Eduardo (Product Owner / Developer):**
+  * **O que fiz:** Alinhei com a equipa a ordem das prioridades e a divisão técnica das tarefas para a Sprint 2.
+  * **O que vou fazer:** Elaborar o Diagrama de Casos de Uso UML e as Histórias de Utilizador da Sprint 2.
+  * **Impedimentos:** Nenhum.
+
+* **Josenilson António (Scrum Master / Developer):**
+  * **O que fiz:** Acompanhei o quadro Kanban e o alinhamento técnico do início da Sprint 2.
+  * **O que vou fazer:** Criar os ecrãs de Login e de Registo e Listagem de Alunos e Turmas em Bootstrap 5 acessível e responsivo.
+  * **Impedimentos:** Nenhum.
+
+* **Emerson Lourenço (Developer):**
+  * **O que fiz:** Participei na definição técnica da arquitetura e na divisão das tarefas da Sprint 2.
+  * **O que vou fazer:** Implementar o módulo de autenticação com perfis e rotas base (`app.py`, `/login`, e painel Administrativo).
+  * **Impedimentos:** Nenhum.
+
+* **Domingas Neto (Developer):**
+  * **O que fiz:** Alinhei a estrutura inicial dos dados e a divisão de tarefas com a equipa.
+  * **O que vou fazer:** Configurar a base de dados PostgreSQL e criar as tabelas necessárias com chaves primárias e estrangeiras normalizadas.
+  * **Impedimentos:** Nenhum.
