@@ -12,7 +12,7 @@ Os requisitos de utilizador descrevem, em linguagem acessível ao cliente, os se
 
 * **RU01 — Autenticação e Controlo de Acesso [MVP]:** O utilizador deve conseguir iniciar sessão com identificador e palavra-passe, acedendo apenas às funcionalidades e aos dados permitidos ao seu perfil.
 
-* **RU02 — Gestão de Utilizadores e Permissões:** O administrador deve conseguir criar, editar, ativar ou desativar contas e atribuir perfis de acesso aos membros da instituição.
+* **RU02 — Gestão de Utilizadores e Permissões:** A Direção deve conseguir criar, editar, ativar ou desativar contas e atribuir perfis de acesso aos membros da instituição.
 
 * **RU03 — Gestão Académica Base (Turnos, Cursos, Classes e Turmas) [MVP]:** O utilizador autorizado deve conseguir registar, consultar e atualizar turnos, cursos técnicos, classes e turmas.
 
@@ -30,7 +30,7 @@ Os requisitos de utilizador descrevem, em linguagem acessível ao cliente, os se
 
 * **RU10 — Histórico Individual do Aluno [MVP]:** O coordenador de turno deve conseguir consultar o histórico cronológico completo de um aluno (turma atual, ocorrências, medidas aplicadas e respetivo estado, contactos e reuniões).
 
-* **RU11 — Relatórios e Indicadores:** O coordenador de turno e a direção devem conseguir filtrar ocorrências por período/trimestre, turma, curso ou turno e gerar resumos estatísticos de acompanhamento.
+* **RU11 — Relatórios e Indicadores:** O coordenador de turno e a Direção devem conseguir filtrar ocorrências por período/trimestre, turma, curso ou turno e gerar resumos estatísticos de acompanhamento.
 
 ---
 
@@ -38,11 +38,11 @@ Os requisitos de utilizador descrevem, em linguagem acessível ao cliente, os se
 
 *(Redigidos segundo o padrão do Lab #03: «O sistema deve permitir que <ator/perfil> <faça o quê>.»)*
 
-* **RF01 — Autenticação e Gestão de Contas [MVP]:** O sistema deve permitir que cada utilizador inicie e termine sessão de forma segura, acedendo apenas às rotas autorizadas para o seu perfil, e que o administrador registe, edite, desative contas e atribua perfis (`Administrador`, `Coordenador de Turno`, `Direcao`, `Professor`).
+* **RF01 — Autenticação e Gestão de Contas [MVP]:** O sistema deve permitir que cada utilizador inicie e termine sessão de forma segura, acedendo apenas às rotas e operações autorizadas para o seu perfil, e que a Direção (perfil com privilégios de administração) registe, edite e desative contas de utilizador e atribua perfis de acesso (`Direção`, `Coordenador de Turno` e `Professor/Funcionário`).
 
-* **RF02 — Gestão da Estrutura Académica [MVP]:** O sistema deve permitir que o administrador (e o coordenador autorizado) registe, consulte, edite e desative turnos, cursos, classes e turmas (identificadas por código/nome, ano letivo, turno, curso e classe).
+* **RF02 — Gestão da Estrutura Académica [MVP]:** O sistema deve permitir que a Direção (e o coordenador de turno, quando autorizado) registe, consulte, edite e desative turnos, cursos, classes e turmas (identificadas por código/nome, ano letivo, turno, curso e classe).
 
-* **RF03 — Gestão de Alunos [MVP]:** O sistema deve permitir que o coordenador de turno (ou administrador) registe, pesquise, consulte e atualize alunos (número de processo, nome, turma atual e estado), impedindo a duplicação do número de processo.
+* **RF03 — Gestão de Alunos [MVP]:** O sistema deve permitir que o coordenador de turno (ou a Direção) registe, pesquise, consulte e atualize alunos (número de processo, nome, turma atual e estado), impedindo a duplicação do número de processo.
 
 * **RF04 — Gestão de Encarregados de Educação:** O sistema deve permitir que o coordenador de turno registe e atualize encarregados de educação (nome, telefone, e-mail, morada) e os associe numa relação muitos-para-muitos (N:M) aos respetivos alunos, indicando o grau de parentesco.
 
@@ -58,7 +58,7 @@ Os requisitos de utilizador descrevem, em linguagem acessível ao cliente, os se
 
 * **RF10 — Consulta do Histórico Individual do Aluno [MVP]:** O sistema deve permitir que o coordenador de turno (e o professor, para alunos das suas turmas) pesquise um aluno e consulte o seu histórico cronológico consolidado de ocorrências, medidas aplicadas (com estado de cumprimento), contactos e reuniões, com filtros por data e tipo.
 
-* **RF11 — Relatórios e Indicadores por Período:** O sistema deve permitir que o coordenador de turno e a direção filtrem ocorrências por intervalo de datas/trimestre, turno, curso ou turma e consultem ou exportem resumos quantitativos (ex.: total de ocorrências por turma e estado das medidas).
+* **RF11 — Relatórios e Indicadores por Período:** O sistema deve permitir que o coordenador de turno e a Direção filtrem ocorrências por intervalo de datas/trimestre, turno, curso ou turma e consultem ou exportem resumos quantitativos (ex.: total de ocorrências por turma e estado das medidas).
 
 ---
 
@@ -135,13 +135,11 @@ Classificados segundo as três famílias propostas por **Ian Sommerville** (*De 
 
 ### 6.1 Atores do Sistema (Utilizadores com acesso direto)
 
-* **Coordenador de Turno (Ator Principal / Núcleo do MVP):** Regista e consulta alunos, ocorrências, testemunhas/intervenientes, medidas aplicadas, contactos, reuniões, histórico individual dos alunos e resumos operacionais.
+* **Direção (Ator / Perfil de Administração Máxima):** Por ser a entidade hierárquica máxima da instituição («acima de todos»), assume diretamente os privilégios de administração do sistema. É responsável pela gestão de utilizadores e atribuição de perfis, configuração da estrutura académica base (turnos, cursos, classes e turmas) e consulta de relatórios consolidados e indicadores globais de todos os turnos.
 
-* **Administrador (Ator):** Gere contas de utilizadores e perfis de acesso, bem como a estrutura académica base (turnos, cursos, classes e turmas).
+* **Coordenador de Turno (Ator Principal / Núcleo do MVP):** Responsável pela gestão operacional do seu turno: registar e consultar alunos, registar ocorrências disciplinares, associar testemunhas e intervenientes, aplicar e acompanhar o cumprimento de medidas, registar contactos com encarregados, agendar reuniões e consultar o histórico consolidado dos estudantes.
 
-* **Direção (Ator):** Consulta relatórios consolidados e indicadores estatísticos periódicos (ex.: ocorrências por turma no final do trimestre).
-
-* **Professor (Ator Secundário / Acesso Restrito):** Consulta o histórico e acompanhamento dos alunos das turmas sob sua responsabilidade pedagógica (quando autenticado com perfil de consulta).
+* **Professor / Funcionário (Ator Secundário / Acesso Restrito):** Atua como testemunha ou interveniente nas ocorrências e pode consultar o histórico e acompanhamento dos alunos das suas turmas (com permissão de leitura).
 
 ### 6.2 Entidades do Domínio sem acesso direto ao Sistema *(Não são atores no Diagrama de Casos de Uso)*
 
@@ -149,11 +147,11 @@ Classificados segundo as três famílias propostas por **Ian Sommerville** (*De 
 
 * **Encarregado de Educação:** Contacto e participante registado pelo coordenador nos atendimentos e reuniões; não possui acesso direto nesta versão.
 
-* **Testemunha / Funcionário Interveniente:** Pessoa associada pelo coordenador a uma ocorrência para registo de factos; não interage diretamente com o sistema para esse registo.
+* **Testemunha / Interveniente (sem conta de acesso):** Pessoa associada pelo coordenador a uma ocorrência para registo de factos (ex.: funcionário auxiliar ou terceiro que não interage diretamente com o sistema).
 
 ---
 
-## 7. Priorização do Backlog (Para o MVP em relação as Sprints seguintes)
+## 7. Priorização do Backlog (Para o MVP em relação às Sprints seguintes)
 
 Para cumprir a **Atividade 10** do Lab #02, as funcionalidades foram ordenadas em três níveis de prioridade:
 
