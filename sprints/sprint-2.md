@@ -85,8 +85,8 @@ Concluir os itens pendentes da Sprint 1, consolidar os requisitos, histórias de
   * **Impedimentos:** Nenhum.
 
 * **Domingas Neto (Developer):**
-  * **O que fiz:** .
-  * **O que vou fazer:** Configurar a base de dados PostgreSQL e criar as tabelas necessárias com chaves primárias e estrangeiras normalizadas.
+  * **O que fiz:** Configurei a base de dados PostgreSQL e criei as tabelas necessárias com chaves primárias e estrangeiras normalizadas.
+  * **O que vou fazer:**  Acompanhar o encerramento da Sprint 2 e preparar os próximos passos técnicos
   * **Impedimentos:** Nenhum.
 
 ### Dia 4 (9 de dezembro de 2026)

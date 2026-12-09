@@ -18,7 +18,7 @@ Os requisitos de utilizador descrevem, em linguagem acessível ao cliente, os se
 
 * **RU04 — Gestão de Alunos [MVP]:** O coordenador de turno deve conseguir registar, atualizar, pesquisar e consultar os dados dos alunos e a respetiva associação à turma.
 
-* **RU05 — Gestão de Encarregados de Educação:** O coordenador de turno deve conseguir registar encarregados de educação com os respetivos contactos e associá-los a um ou mais alunos.
+* **RU05 — Gestão de Encarregados de Educação:** O coordenador de turno deve conseguir registar encarregados de educação com os respectivos contactos e associá-los a um ou mais alunos.
 
 * **RU06 — Registo de Ocorrências Escolares [MVP]:** O coordenador de turno deve conseguir registar ocorrências escolares com data, hora, turno, local, tipo, gravidade e descrição detalhada, associando um ou vários alunos (mesmo de turmas distintas).
 
