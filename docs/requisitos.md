@@ -166,3 +166,63 @@ Para cumprir a **Atividade 10** do Lab #02, as funcionalidades foram ordenadas e
 3. **Prioridade 3 — Funcionalidades Simplificadas ou Excluídas desta Versão:**
    * **Notificações externas por SMS/WhatsApp/e-mail (extensão do `RF09`):** Optou-se por **limitar esta funcionalidade a lembretes visuais internos no painel** (alertas de medidas pendentes e reuniões próximas), **ficando excluído o envio automático externo de SMS ou e-mail** nesta fase por exigir integração com serviços externos de terceiros que não acrescentam valor essencial ao MVP dentro do prazo de 20 dias.
    * **Portal exclusivo para Encarregados de Educação:** Excluído da versão atual por não fazer parte dos pedidos iniciais do coordenador e por aumentar os riscos de exposição de dados (Lei n.º 22/11).
+  
+ ---
+ 
+## 8. Histórias de Utilizador e Critérios de Aceitação
+
+### Prioridade 1 — Produto Mínimo Obrigatório (MVP)
+
+* **HU01 — Autenticação e Acesso por Perfil (`RF01`, `RNF09`, `RNF10`)**
+  Como **utilizador registado (Direção, Coordenador de Turno ou Professor/Funcionário)**, quero **iniciar e terminar sessão com credenciais seguras**, para **aceder apenas às funcionalidades e dados permitidos ao meu perfil**.
+  * **Critérios de Aceitação:**
+    * Dado que tenho uma conta ativa e insiro credenciais válidas, o sistema autentica-me e redireciona para o painel correspondente ao meu perfil.
+    * Dado que insiro palavra-passe inválida ou estou sem sessão iniciada, o sistema bloqueia o acesso e apresenta mensagem clara sem expor dados sensíveis.
+    * Dado que tento aceder a uma rota fora do meu perfil, o sistema bloqueia a operação no servidor (`HTTP 403`).
+
+* **HU02 — Gestão da Estrutura Académica (`RF02`, `RN01`)**
+  Como **Direção**, quero **registar, consultar, editar e desativar turnos, cursos, classes e turmas**, para **manter a organização académica da instituição atualizada**.
+  * **Critérios de Aceitação:**
+    * Dado que registo uma turma com turno, curso, classe e ano letivo válidos, a turma fica disponível para matrícula de alunos.
+    * Dado que existem registos académicos inválidos ou incompletos, o sistema impede a gravação e indica os campos em falta.
+
+* **HU03 — Gestão de Alunos (`RF03`, `RN01`, `RNF13`)**
+  Como **Coordenador de Turno**, quero **registar, pesquisar, consultar e atualizar alunos associados a uma turma**, para **manter o cadastro dos estudantes organizado e sem duplicações**.
+  * **Critérios de Aceitação:**
+    * Dado que cadastro um aluno com número de processo único e turma válida, o registo é guardado e aparece nas listagens/pesquisas.
+    * Dado que tento registar um número de processo já existente, o sistema bloqueia a duplicação e informa o utilizador.
+
+* **HU04 — Registo de Ocorrências com Múltiplos Alunos (`RF05`, `RN02`, `RNF03`)**
+  Como **Coordenador de Turno**, quero **registar uma ocorrência escolar e associar um ou vários alunos (mesmo de turmas diferentes)**, para **documentar incidentes disciplinares de forma centralizada**.
+  * **Critérios de Aceitação:**
+    * Dado que preencho os dados obrigatórios da ocorrência e seleciono um ou mais alunos, a ocorrência é gravada e fica vinculada a todos os alunos indicados.
+    * Dado que não associo nenhum aluno à ocorrência, o sistema não permite concluir o registo.
+
+* **HU05 — Aplicação e Acompanhamento de Medidas (`RF07`, `RN03`, `RN04`)**
+  Como **Coordenador de Turno**, quero **registar medidas aplicadas a alunos numa ocorrência e atualizar o respetivo estado**, para **acompanhar o cumprimento das decisões disciplinares**.
+  * **Critérios de Aceitação:**
+    * Dado que associo uma medida a um aluno envolvido numa ocorrência, ela inicia no estado *Pendente* ou *Em cumprimento*.
+    * Dado que o coordenador avalia a medida e altera o estado para *Cumprida* ou *Não cumprida*, o sistema guarda a alteração e a data de atualização.
+
+* **HU06 — Consulta do Histórico Individual do Aluno (`RF10`, `RNF07`)**
+  Como **Coordenador de Turno**, quero **consultar o histórico cronológico de um aluno com ocorrências, medidas e respetivos estados**, para **ter uma visão completa do percurso disciplinar do estudante**.
+  * **Critérios de Aceitação:**
+    * Dado que pesquiso e seleciono um aluno existente, o sistema apresenta os registos associados ordenados cronologicamente de forma rápida.
+    * Dado que o aluno ainda não possui ocorrências ou medidas, o sistema exibe uma mensagem clara indicando que não há registos.
+
+### Prioridade 2 — Funcionalidades Complementares
+
+* **HU07 — Testemunhas e Intervenientes (`RF06`, `RN02`)**
+  Como **Coordenador de Turno**, quero **associar testemunhas ou intervenientes a uma ocorrência**, para **registar quem presenciou ou participou no episódio**.
+  * **Critérios de Aceitação:**
+    * Dado que adiciono uma ou mais testemunhas/intervenientes com nome e tipo, esses dados ficam associados à ocorrência consultada.
+
+* **HU08 — Encarregados de Educação, Contactos e Reuniões (`RF04`, `RF08`, `RN05`)**
+  Como **Coordenador de Turno**, quero **associar encarregados de educação aos alunos e registar contactos e reuniões de acompanhamento**, para **manter o rastreio da comunicação com as famílias**.
+  * **Critérios de Aceitação:**
+    * Dado que associo um encarregado a um ou mais alunos e registo um contacto ou reunião, o histórico passa a refletir o atendimento realizado.
+
+* **HU09 — Relatórios e Indicadores por Período (`RF11`)**
+  Como **Coordenador de Turno ou Direção**, quero **filtrar ocorrências por período, turma, curso ou turno e ver resumos quantitativos**, para **apoiar decisões e relatórios trimestrais**.
+  * **Critérios de Aceitação:**
+    * Dado que aplico filtros de período e/ou turma/curso/turno, o sistema apresenta os totais correspondentes de forma legível.
