@@ -70,7 +70,7 @@ Concluir os itens pendentes da Sprint 1, consolidar os requisitos, histórias de
   ### Dia 3 (8 de dezembro de 2026)
 
 * **Luciano Eduardo (Product Owner / Developer):**
-  * **O que fiz:** .
+  * **O que fiz:** Pesquisei sobre as melhores ferramentas para desenhar o Diagrama de Casos de Uso UML redigi um esboço das Histórias de Utilizador da Sprint 2.
   * **O que vou fazer:** Elaborar o Diagrama de Casos de Uso UML e as Histórias de Utilizador da Sprint 2.
   * **Impedimentos:** Nenhum.
 
@@ -92,8 +92,8 @@ Concluir os itens pendentes da Sprint 1, consolidar os requisitos, histórias de
 ### Dia 4 (9 de dezembro de 2026)
 
 * **Luciano Eduardo (Product Owner / Developers):**
-  * **O que fiz:** Revi o que ficou concluído na Sprint 2 e alinhei que os itens não finalizados regressam ao Product Backlog.
-  * **O que vou fazer:** Participar na revisão/fecho da Sprint 2 e apoiar no planeamento da Sprint 3.
+  * **O que fiz:** Redigi as Histórias de Utilizador e adicionei o registo a requisitos.mb e participei na revisão/fecho da Sprint 2
+  * **O que vou fazer:** Participar na revisão/fecho da Sprint 2 e Desenhar o Diagrama de Caso de Uso 
   * **Impedimentos:** Nenhum.
 
 * **Josenilson António (Scrum Master / Developers):**
@@ -107,6 +107,48 @@ Concluir os itens pendentes da Sprint 1, consolidar os requisitos, histórias de
   * **Impedimentos:** Nenhum.
 
 * **Domingas Neto (Developers):**
-  * **O que fiz:** Apoiei no fecho da Sprint 2 e na organização dos registos da equipa.
+  * **O que fiz:** Configurei a base de dados PostgreSQL e criei as tabelas necessárias com chaves primárias e estrangeiras normalizadas..
   * **O que vou fazer:** Avançar nas tarefas da Sprint 3.
   * **Impedimentos:** Nenhum.
+ 
+ ---
+
+## 3. Revisão da Sprint (Sprint Review)
+- **O que foi concluído e apresentado:**
+  - Refinamento e consolidação de `docs/requisitos.md` com requisitos (`RU`, `RF`, `RN`, `RNF`), atores/perfis, priorização do backlog e Histórias de Utilizador com critérios de aceitação.
+  - Implementação do módulo de autenticação com perfis e rotas base pelo Emerson.
+  - Configuração e estruturação inicial da base de dados PostgreSQL para a Caderneta pela Domingas.
+- **Itens não concluídos:**
+  - O Diagrama de Casos de Uso UML (não finalizado a tempo devido às defesas académicas e prazos) e a criação/conclusão dos ecrãs da interface não entram como concluídos na Sprint 2 e regressam ao *Product Backlog* para a Sprint 3.
+- **Feedback:**
+  - A especificação de requisitos/histórias, a base de autenticação e a estrutura inicial da base de dados dão uma base sólida para avançar na Sprint 3 e fechar os itens em aberto.
+
+---
+
+## 4. Retrospectiva da Sprint (9 de dezembro de 2026)
+
+- **O que correu bem:**
+  - A equipa manteve o registo diário e o alinhamento sobre as prioridades técnicas da Sprint 2.
+  - Houve avanços concretos na documentação de requisitos/histórias, na autenticação/rotas base e na base de dados.
+- **O que correu mal:**
+  - O impacto de outros compromissos académicos e o tempo necessário para os ecrãs e para o diagrama não foram absorvidos a tempo dentro da sprint.
+  - Houve lacunas no preenchimento do "O que fiz" em alguns registos diários e falta de fecho alinhado das telas.
+- **Melhoria para a próxima Sprint:**
+  - Ajustar o planeamento ao tempo real disponível e sinalizar mais cedo qualquer atraso ou sobrecarga, priorizando concluir o Diagrama de Casos de Uso UML e os ecrãs em falta logo no início da Sprint 3.
+
+---
+
+## 5. Medidas de Fluxo (Kanban)
+
+* **Trabalho em Curso (WIP máximo atingido):** 4
+* **Débito (*Throughput*):** 4 tarefas concluídas e fundidas na `main` durante a Sprint 2 (as issues #36, #33, #29, e #25); a tarefa pendente de Luciano Eduardo transitou sem ser contabilizada como concluída.
+* **Idade do item mais antigo:** 2 dias.
+* **Tempo de Ciclo (*Cycle Time*)** (medido do movimento para "Em curso" até ao *merge* na `main`):
+   * Issue #36: início Dec 9, 2026, 20:08, *merge* Dec 9, 2026, 20:12 → **4 min**
+   * Issue #33: início Dec 9, 2026, 19:03, *merge* Dec 9, 2026, 20:38 → **1 h 35 min**
+   * Issue #29: início Dec 7, 2026, 21:23, *merge* Dec 7, 2026, 21:36 → **13 min**
+   * Issue #25: início Dec 6, 2026, 21:35, *merge* Dec 6, 2026, 22:19 → **44 min**
+ 
+   * **Média aproximada:** 156 min ÷ 4 ≈  39 min por item concluído.
+
+*Como todas as issues foram concluídas em menos de 1 dia, o Tempo de Ciclo é apresentado em horas e minutos.*
