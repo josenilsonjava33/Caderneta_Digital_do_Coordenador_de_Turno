@@ -1,0 +1,69 @@
+-- ESQUEMA BASE: AUTENTICAÇÃO E ESTRUTURA ACADÉMICA
+-- Caderneta Digital do Coordenador de Turno (Lab #02)
+====================================================================
+
+-- 1. Tabela de Utilizadores
+
+-- O perfil 'direcao' acumula as permissões de administração do sistema.
+
+CREATE TABLE IF NOT EXISTS utilizadores (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    identificador VARCHAR(100) NOT NULL UNIQUE, -- E-mail institucional em minúsculas
+    palavra_passe_hash TEXT NOT NULL,           -- Hash seguro (Scrypt/PBKDF2/Werkzeug)
+    perfil VARCHAR(30) NOT NULL CHECK (
+        perfil IN ('direcao', 'coordenador', 'professor_funcionario')
+    ),
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    ultimo_login TIMESTAMP,
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. Cursos Técnicos
+
+CREATE TABLE IF NOT EXISTS cursos (
+    id SERIAL PRIMARY KEY,
+    codigo VARCHAR(20) NOT NULL UNIQUE,        -- Ex.: 'INFO', 'ELEC', 'MEC'
+    nome VARCHAR(120) NOT NULL,
+    descricao TEXT,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 3. Turmas
+
+CREATE TABLE IF NOT EXISTS turmas (
+    id SERIAL PRIMARY KEY,
+    curso_id INTEGER NOT NULL REFERENCES cursos(id) ON DELETE RESTRICT,
+    codigo VARCHAR(30) NOT NULL UNIQUE,        -- Ex.: 'INF-10A-M'
+    nome VARCHAR(100) NOT NULL,                -- Ex.: 'Informática 10.ª A'
+    classe VARCHAR(10) NOT NULL CHECK (
+        classe IN ('10.ª', '11.ª', '12.ª', '13.ª')
+    ),
+    turno VARCHAR(20) NOT NULL CHECK (
+        turno IN ('Manhã', 'Tarde', 'Manha')   -- Suporta com e sem acento
+    ),
+    ano_letivo VARCHAR(15) NOT NULL,           -- Ex.: '2026/2027'
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 4. Alunos (Dados estritamente fictícios - Lei n.º 22/11)
+
+CREATE TABLE IF NOT EXISTS alunos (
+    id SERIAL PRIMARY KEY,
+    turma_id INTEGER NOT NULL REFERENCES turmas(id) ON DELETE RESTRICT,
+    numero_processo VARCHAR(30) NOT NULL UNIQUE,
+    nome_completo VARCHAR(150) NOT NULL,
+    data_nascimento DATE,
+    genero CHAR(1) CHECK (genero IN ('M', 'F')),
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Índices para otimização de consultas e relatórios (RF10 / RNF07)
+
+CREATE INDEX IF NOT EXISTS idx_utilizadores_login ON utilizadores(identificador) WHERE ativo = TRUE;
+CREATE INDEX IF NOT EXISTS idx_turmas_curso_turno ON turmas(curso_id, turno);
+CREATE INDEX IF NOT EXISTS idx_alunos_turma ON alunos(turma_id);
+CREATE INDEX IF NOT EXISTS idx_alunos_nome ON alunos(nome_completo);
