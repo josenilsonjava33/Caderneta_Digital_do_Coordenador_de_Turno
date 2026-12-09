@@ -88,3 +88,25 @@ Concluir os itens pendentes da Sprint 1, consolidar os requisitos, histórias de
   * **O que fiz:** .
   * **O que vou fazer:** Configurar a base de dados PostgreSQL e criar as tabelas necessárias com chaves primárias e estrangeiras normalizadas.
   * **Impedimentos:** Nenhum.
+
+### Dia 4 (9 de dezembro de 2026)
+
+* **Luciano Eduardo (Product Owner / Developers):**
+  * **O que fiz:** Revi o que ficou concluído na Sprint 2 e alinhei que os itens não finalizados regressam ao Product Backlog.
+  * **O que vou fazer:** Participar na revisão/fecho da Sprint 2 e apoiar no planeamento da Sprint 3.
+  * **Impedimentos:** Nenhum.
+
+* **Josenilson António (Scrum Master / Developers):**
+  * **O que fiz:** Apoiei no fecho da Sprint 2 e na organização dos registos da equipa.
+  * **O que vou fazer:** Acompanhar a melhoria acordada na retrospectiva durante a Sprint 3.
+  * **Impedimentos:** Nenhum.
+
+* **Emerson Lourenço (Developers):**
+  * **O que fiz:** Implementei o módulo de autenticação com perfis e rotas base e apoiei no fecho da Sprint 2.
+  * **O que vou fazer:** Avançar nas tarefas da Sprint 3.
+  * **Impedimentos:** Nenhum.
+
+* **Domingas Neto (Developers):**
+  * **O que fiz:** Apoiei no fecho da Sprint 2 e na organização dos registos da equipa.
+  * **O que vou fazer:** Avançar nas tarefas da Sprint 3.
+  * **Impedimentos:** Nenhum.
