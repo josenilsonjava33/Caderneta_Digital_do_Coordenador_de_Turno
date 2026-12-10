@@ -1,0 +1,46 @@
+# Relatório da Sprint 3
+
+- **Período Real:** 10 de dezembro de 2026 a 13 de Dezembro de 2026
+- **Semanas Simuladas:** Semana 5 e Semana 6
+- **Estado:** Em Curso
+
+---
+
+## 1. Planeamento da Sprint (Sprint Planning)
+
+- **Data da reunião:** 10 de dezembro de 2026
+- **Objetivo da Sprint:**  
+Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consolidar a rastreabilidade das Histórias de Utilizador no GitHub e avançar na implementação dos módulos do MVP (estrutura académica, gestão de alunos e fluxo base de ocorrências/medidas).
+
+**Tarefas selecionadas do Backlog:**
+
+- [ ] Concluir e adicionar o Diagrama de Casos de Uso UML em `docs/diagramas/` 
+- [ ] Concluir os ecrãs da interface em Bootstrap 5 e ligar às rotas/autenticação existentes
+- [ ] Organizar e validar as issues das Histórias de Utilizador (`HU01`–`HU09`), etiquetas `MVP` e ordenação/justificação das restantes
+- [ ] Avançar na estruturação e ligação das tabelas PostgreSQL e fluxos centrais do MVP (turnos/cursos/classes/turmas, alunos e ocorrências/medidas)
+
+---
+
+## 2. Reuniões Diárias (Daily Scrum)
+
+### Dia 1 (10 de dezembro de 2026)
+
+- **Luciano Eduardo (Product Owner / Developer):**
+  - **O que fiz:** Abri o registo da Sprint 3 e organizei o planeamento inicial com as pendências.
+  - **O que vou fazer:** Avançar na estrutura do Diagrama de Casos de Uso UML e alinhar com a equipa a prioridade imediata do MVP e os próximos passos das telas e rotas.
+  - **Impedimentos:**  Nenhum registado até ao momento.
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** Acompanhei o encerramento da Sprint 2 e o arranque da Sprint 3.
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:** Acompanhei o encerramento da Sprint 2 e o arranque da Sprint 3.
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Domingas Neto (Developer):**
+  - **O que fiz:** Acompanhei o encerramento da Sprint 2 e o arranque da Sprint 3.
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
