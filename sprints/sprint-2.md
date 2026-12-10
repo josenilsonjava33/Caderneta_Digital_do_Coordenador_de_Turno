@@ -107,7 +107,7 @@ Concluir os itens pendentes da Sprint 1, consolidar os requisitos, histórias de
   * **Impedimentos:** Nenhum.
 
 * **Domingas Neto (Developers):**
-  * **O que fiz:** Registei a minha atividade no Quadro Kanban e companhei o encerramento da Sprint 2.
+  * **O que fiz:** Registei a minha atividade no Quadro Kanban e acompanhei o encerramento da Sprint 2.
   * **O que vou fazer:** Avançar nas tarefas da Sprint 3.
   * **Impedimentos:** Nenhum.
  
