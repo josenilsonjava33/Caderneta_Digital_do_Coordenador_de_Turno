@@ -37,12 +37,12 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
 
 - **Emerson Lourenço (Developer):**
   - **O que fiz:** Acompanhei o encerramento da Sprint 2 e o arranque da Sprint 3.
-  - **O que vou fazer:** 
+  - **O que vou fazer:*Implementar as operações de consulta e criação de turmas e alunos no backend, assegurando o controlo de acesso por perfil* 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Neto (Developer):**
   - **O que fiz:** Acompanhei o encerramento da Sprint 2 e o arranque da Sprint 3.
-  - **O que vou fazer:** 
+  - **O que vou fazer:*Elaborar a modelagem relacional para as ocorrências escolares com suporte a múltiplos alunos* 
   - **Impedimentos:** Nenhum registado até ao momento.
  
 ---
@@ -60,8 +60,8 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
+  - **O que fiz:*Programei as rotas de backend para listagem e cadastro de turmas e alunos (`/turmas`, `/alunos/novo`), ligando ao PostgreSQL com tratamento de dados em minúsculas.* 
+  - **O que vou fazer:*Estruturar os modelos para as ocorrências escolares (`Ocorrencia` e tabela associativa `ocorrencia_alunos`).* 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Neto (Developer):**

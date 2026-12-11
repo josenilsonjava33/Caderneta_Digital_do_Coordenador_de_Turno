@@ -1,10 +1,79 @@
-# ==============================================================================
-# MODELO RELACIONAL NORMALIZADO (PostgreSQL - Caderneta Digital)
-# ==============================================================================
-
+import os
 from datetime import datetime, timezone
-from flask import app, flash, render_template, request, request, session, session
+from functools import wraps
+from dotenv import load_dotenv
+from flask import (
+    Flask,
+    flash,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy.exc import IntegrityError
 from werkzeug.security import check_password_hash, generate_password_hash
+
+# Carrega as configurações secretas do ficheiro .env
+load_dotenv()
+
+# ==============================================================================
+# INICIALIZAÇÃO DA APLICAÇÃO E CONFIGURAÇÃO DA BASE DE DADOS
+# ==============================================================================
+app = Flask(__name__)
+
+# Chave secreta para assinatura dos cookies de sessão
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "chave_secreta_caderneta_2026")
+
+# Conexão com a base de dados PostgreSQL (Neon)
+database_url = os.getenv("DATABASE_URL")
+if database_url and database_url.startswith("postgres://"):
+    database_url = database_url.replace("postgres://", "postgresql+psycopg2://", 1)
+elif database_url and database_url.startswith("postgresql://"):
+    database_url = database_url.replace("postgresql://", "postgresql+psycopg2://", 1)
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+db = SQLAlchemy(app)
+
+
+@app.after_request
+def impedir_cache_de_paginas_protegidas(resposta):
+    """Garante que páginas de sessão não reapareçam no histórico após logout."""
+    resposta.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private, max-age=0"
+    resposta.headers["Pragma"] = "no-cache"
+    resposta.headers["Expires"] = "0"
+    return resposta
+
+
+# ==============================================================================
+# CONTROLO DE SESSÃO E DECORADORES DE ACESSO (RBAC)
+# ==============================================================================
+def utilizador_atual():
+    """Devolve o Utilizador ativo na sessão ou None."""
+    utilizador_id = session.get("utilizador_id")
+    if utilizador_id is None:
+        return None
+    return db.session.get(Utilizador, utilizador_id)
+
+
+def login_obrigatorio(funcao):
+    """Impede acesso a rotas privadas se não houver sessão ativa."""
+    @wraps(funcao)
+    def verificar(*args, **kwargs):
+        if utilizador_atual() is None:
+            session.clear()
+            flash("Inicie sessão para aceder a esta funcionalidade.", "warning")
+            return redirect(url_for("login"))
+        return funcao(*args, **kwargs)
+    return verificar
+
+
+# ==============================================================================
+# MODELO RELACIONAL (PostgreSQL - Caderneta Digital)
+# ==============================================================================
 
 # 1. UTILIZADORES E CONTROLO DE ACESSO (RBAC)
 class Utilizador(db.Model):
@@ -12,11 +81,9 @@ class Utilizador(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     nome = db.Column(db.String(120), nullable=False)
-    # Identificador único sempre em minúsculas (e-mail institucional)
     identificador = db.Column(db.String(100), unique=True, nullable=False, index=True)
     palavra_passe_hash = db.Column(db.Text, nullable=False)
-    # Domínio restrito aos 3 perfis acordados
-    perfil = db.Column(db.String(30), nullable=False) # 'direcao', 'coordenador', 'professor_funcionario'
+    perfil = db.Column(db.String(30), nullable=False)  # 'direcao', 'coordenador', 'professor_funcionario'
     ativo = db.Column(db.Boolean, nullable=False, default=True)
     ultimo_login = db.Column(db.DateTime, nullable=True)
     criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
@@ -33,13 +100,12 @@ class Curso(db.Model):
     __tablename__ = "cursos"
 
     id = db.Column(db.Integer, primary_key=True)
-    codigo = db.Column(db.String(20), unique=True, nullable=False) # Ex.: 'INFO', 'ELEC'
+    codigo = db.Column(db.String(20), unique=True, nullable=False)  # Ex.: 'INFO', 'ELEC'
     nome = db.Column(db.String(120), nullable=False)
     descricao = db.Column(db.Text, nullable=True)
     ativo = db.Column(db.Boolean, nullable=False, default=True)
     criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
-    # Relacionamento 1:N com turmas (impede exclusão em cascata acidental)
     turmas = db.relationship("Turma", backref="curso", lazy=True, passive_deletes=False)
 
 
@@ -49,11 +115,11 @@ class Turma(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     curso_id = db.Column(db.Integer, db.ForeignKey("cursos.id", ondelete="RESTRICT"), nullable=False)
-    codigo = db.Column(db.String(30), unique=True, nullable=False) # Ex.: 'INF-10A-M'
+    codigo = db.Column(db.String(30), unique=True, nullable=False)  # Ex.: 'INF-10A-M'
     nome = db.Column(db.String(100), nullable=False)
-    classe = db.Column(db.String(10), nullable=False) # '10.ª', '11.ª', '12.ª', '13.ª'
+    classe = db.Column(db.String(10), nullable=False)  # '10.ª', '11.ª', '12.ª', '13.ª'
     turno = db.Column(db.String(20), nullable=False)   # 'Manhã', 'Tarde'
-    ano_letivo = db.Column(db.String(15), nullable=False) # '2026/2027'
+    ano_letivo = db.Column(db.String(15), nullable=False)  # '2026/2027'
     ativo = db.Column(db.Boolean, nullable=False, default=True)
     criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
@@ -69,50 +135,46 @@ class Aluno(db.Model):
     numero_processo = db.Column(db.String(30), unique=True, nullable=False)
     nome_completo = db.Column(db.String(150), nullable=False)
     data_nascimento = db.Column(db.Date, nullable=True)
-    genero = db.Column(db.String(1), nullable=True) # 'M', 'F'
+    genero = db.Column(db.String(1), nullable=True)  # 'M', 'F'
     ativo = db.Column(db.Boolean, nullable=False, default=True)
     criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
 
 # ==============================================================================
-# Dados para Inicialização (seeds)
+# INICIALIZAÇÃO DE DADOS (SEEDS)
 # ==============================================================================
-
 def inicializar_dados_academicos():
     """Cria o utilizador de topo da Direção e os cursos base se não existirem."""
     try:
-        # 1. Utilizador Direção Geral
         dir_existente = Utilizador.query.filter_by(identificador="direcao@isptec.co.ao").first()
         if not dir_existente:
             diretor = Utilizador(
                 nome="Direção Pedagógica",
                 identificador="direcao@isptec.co.ao",
                 perfil="direcao",
-                ativo=True
+                ativo=True,
             )
             diretor.definir_senha("Direcao2026!")
             db.session.add(diretor)
             print("Conta da Direção criada: direcao@isptec.co.ao")
 
-        # 2. Coordenador de Turno Exemplo
         coord_existente = Utilizador.query.filter_by(identificador="coord.manha@isptec.co.ao").first()
         if not coord_existente:
             coord = Utilizador(
                 nome="Coordenador Turno Manhã",
                 identificador="coord.manha@isptec.co.ao",
                 perfil="coordenador",
-                ativo=True
+                ativo=True,
             )
             coord.definir_senha("Coord2026!")
             db.session.add(coord)
             print("Conta do Coordenador criada: coord.manha@isptec.co.ao")
 
-        # 3. Cursos Técnicos Base
         if Curso.query.count() == 0:
             cursos_iniciais = [
                 Curso(codigo="INFO", nome="Técnico de Informática", descricao="Desenvolvimento e Redes"),
                 Curso(codigo="ELEC", nome="Técnico de Eletricidade", descricao="Instalações e Automação"),
-                Curso(codigo="MEC", nome="Técnico de Mecânica", descricao="Manutenção e Maquinação")
+                Curso(codigo="MEC", nome="Técnico de Mecânica", descricao="Manutenção e Maquinação"),
             ]
             db.session.bulk_save_objects(cursos_iniciais)
 
@@ -123,12 +185,18 @@ def inicializar_dados_academicos():
 
 
 # ==============================================================================
-# Lógica de Autenticação e Redirecionamento por Perfil
+# ROTAS: AUTENTICAÇÃO E SESSÃO
 # ==============================================================================
+@app.route("/")
+def index():
+    if "utilizador_id" in session:
+        return redirecionar_por_perfil(session.get("utilizador_perfil"))
+    return redirect(url_for("login"))
+
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    if "utilizador_id" in  session:
+    if "utilizador_id" in session:
         return redirecionar_por_perfil(session.get("utilizador_perfil"))
 
     if request.method == "POST":
@@ -139,20 +207,17 @@ def login():
             flash("Preencha o identificador e a palavra-passe.", "danger")
             return render_template("login.html")
 
-        # Consulta parametrizada segura contra SQL Injection
         utilizador = Utilizador.query.filter_by(identificador=identificador, ativo=True).first()
 
         if utilizador is None or not utilizador.verificar_senha(palavra_passe):
             flash("Identificador ou palavra-passe incorretos.", "danger")
             return render_template("login.html")
 
-        # Inicia sessão limpa
         session.clear()
         session["utilizador_id"] = utilizador.id
         session["utilizador_nome"] = utilizador.nome
         session["utilizador_perfil"] = utilizador.perfil
 
-        # Atualiza a data do último login
         utilizador.ultimo_login = datetime.now(timezone.utc)
         db.session.commit()
 
@@ -161,13 +226,259 @@ def login():
 
     return render_template("login.html")
 
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    flash("Sessão terminada com sucesso.", "info")
+    return redirect(url_for("login"))
+
+
 def redirecionar_por_perfil(perfil):
-    """Encaminha o utilizador para a sua respetiva área de trabalho."""
+    """Encaminha o utilizador para o painel correspondente ao seu perfil."""
     if perfil == "direcao":
         return redirect(url_for("painel_direcao"))
     elif perfil == "coordenador":
         return redirect(url_for("painel_coordenador"))
-    else:
-        return redirect(url_for("painel_consulta"))
+    return redirect(url_for("painel_consulta"))
 
+
+# ==============================================================================
+# ROTAS: PAINÉIS PRINCIPAIS
+# ==============================================================================
+@app.route("/painel/direcao")
+@login_obrigatorio
+def painel_direcao():
+    utilizador = utilizador_atual()
+    if utilizador.perfil != "direcao":
+        flash("Acesso reservado exclusivamente à Direção.", "danger")
+        return redirecionar_por_perfil(utilizador.perfil)
+
+    total_alunos = Aluno.query.filter_by(ativo=True).count()
+    total_turmas = Turma.query.filter_by(ativo=True).count()
+    total_cursos = Curso.query.filter_by(ativo=True).count()
+
+    return render_template(
+        "painel_direcao.html",
+        utilizador=utilizador,
+        total_alunos=total_alunos,
+        total_turmas=total_turmas,
+        total_cursos=total_cursos,
+    )
+
+
+@app.route("/painel/coordenador")
+@login_obrigatorio
+def painel_coordenador():
+    utilizador = utilizador_atual()
+    if utilizador.perfil not in ("coordenador", "direcao"):
+        flash("Acesso não autorizado.", "danger")
+        return redirecionar_por_perfil(utilizador.perfil)
+
+    turmas = Turma.query.filter_by(ativo=True).all()
+    alunos_recentes = Aluno.query.filter_by(ativo=True).order_by(Aluno.id.desc()).limit(10).all()
+
+    return render_template(
+        "painel_coordenador.html",
+        utilizador=utilizador,
+        turmas=turmas,
+        alunos=alunos_recentes,
+    )
+
+
+# ==============================================================================
+# ROTAS: GESTÃO DE TURMAS (Atende RU03 / RF02 / Issue #3)
+# ==============================================================================
+@app.route("/turmas", methods=["GET"])
+@login_obrigatorio
+def listar_turmas():
+    filtro_turno = request.args.get("turno", "").strip()
+    filtro_curso = request.args.get("curso_id", "").strip()
+
+    query = Turma.query.filter_by(ativo=True)
+    if filtro_turno:
+        query = query.filter(Turma.turno.ilike(filtro_turno))
+    if filtro_curso and filtro_curso.isdigit():
+        query = query.filter_by(curso_id=int(filtro_curso))
+
+    turmas = query.order_by(Turma.codigo.asc()).all()
+    cursos = Curso.query.filter_by(ativo=True).all()
+
+    return render_template("turmas.html", turmas=turmas, cursos=cursos)
+
+
+@app.route("/turmas/nova", methods=["POST"])
+@login_obrigatorio
+def criar_turma():
+    utilizador = utilizador_atual()
+    if utilizador.perfil not in ("direcao", "coordenador"):
+        flash("Não tem permissão para registar turmas.", "danger")
+        return redirect(url_for("listar_turmas"))
+
+    curso_id = request.form.get("curso_id", "").strip()
+    codigo = request.form.get("codigo", "").strip().upper()
+    nome = request.form.get("nome", "").strip()
+    classe = request.form.get("classe", "").strip()
+    turno = request.form.get("turno", "").strip()
+    ano_letivo = request.form.get("ano_letivo", "").strip()
+
+    if not (curso_id and codigo and nome and classe and turno and ano_letivo):
+        flash("Todos os campos da turma são obrigatórios.", "danger")
+        return redirect(url_for("listar_turmas"))
+
+    # Normalização de turno
+    if turno.lower() in ("manha", "manhã"):
+        turno = "Manhã"
+    elif turno.lower() == "tarde":
+        turno = "Tarde"
+
+    try:
+        nova_turma = Turma(
+            curso_id=int(curso_id),
+            codigo=codigo,
+            nome=nome,
+            classe=classe,
+            turno=turno,
+            ano_letivo=ano_letivo,
+            ativo=True,
+        )
+        db.session.add(nova_turma)
+        db.session.commit()
+        flash(f"Turma {codigo} criada com sucesso!", "success")
+    except IntegrityError:
+        db.session.rollback()
+        flash("Já existe uma turma com este código.", "warning")
+    except Exception as e:
+        db.session.rollback()
+        flash(f"Erro ao criar turma: {e}", "danger")
+
+    return redirect(url_for("listar_turmas"))
+
+
+# ==============================================================================
+# ROTAS: GESTÃO DE ALUNOS (Atende RU04 / RF02 / Issue #3)
+# ==============================================================================
+@app.route("/alunos", methods=["GET"])
+@login_obrigatorio
+def listar_alunos():
+    termo = request.args.get("pesquisa", "").strip().lower()
+    turma_id = request.args.get("turma_id", "").strip()
+
+    query = Aluno.query.filter_by(ativo=True)
+    if termo:
+        query = query.filter(
+            (Aluno.nome_completo.ilike(f"%{termo}%"))
+            | (Aluno.numero_processo.ilike(f"%{termo}%"))
+        )
+    if turma_id and turma_id.isdigit():
+        query = query.filter_by(turma_id=int(turma_id))
+
+    alunos = query.order_by(Aluno.nome_completo.asc()).all()
+    turmas = Turma.query.filter_by(ativo=True).all()
+
+    return render_template("alunos.html", alunos=alunos, turmas=turmas)
+
+
+@app.route("/alunos/novo", methods=["POST"])
+@login_obrigatorio
+def cadastrar_aluno():
+    utilizador = utilizador_atual()
+    if utilizador.perfil not in ("direcao", "coordenador"):
+        flash("Não tem permissão para registar alunos.", "danger")
+        return redirect(url_for("listar_alunos"))
+
+    turma_id = request.form.get("turma_id", "").strip()
+    numero_processo = request.form.get("numero_processo", "").strip().upper()
+    nome_completo = request.form.get("nome_completo", "").strip()
+    data_nascimento_str = request.form.get("data_nascimento", "").strip()
+    genero = request.form.get("genero", "").strip().upper()
+
+    if not (turma_id and numero_processo and nome_completo):
+        flash("Preencha todos os campos obrigatórios do aluno.", "danger")
+        return redirect(url_for("listar_alunos"))
+
+    data_nascimento = None
+    if data_nascimento_str:
+        try:
+            data_nascimento = datetime.strptime(data_nascimento_str, "%Y-%m-%d").date()
+        except ValueError:
+            pass
+
+    try:
+        novo_aluno = Aluno(
+            turma_id=int(turma_id),
+            numero_processo=numero_processo,
+            nome_completo=nome_completo,
+            data_nascimento=data_nascimento,
+            genero=genero if genero in ("M", "F") else None,
+            ativo=True,
+        )
+        db.session.add(novo_aluno)
+        db.session.commit()
+        flash(f"Aluno {nome_completo} registado com sucesso!", "success")
+    except IntegrityError:
+        db.session.rollback()
+        flash(f"O número de processo '{numero_processo}' já está atribuído a outro aluno.", "warning")
+    except Exception as e:
+        db.session.rollback()
+        flash(f"Erro ao registar aluno: {e}", "danger")
+
+    return redirect(url_for("listar_alunos"))
+
+# ==============================================================================
+# EDIÇÃO E GESTÃO DE ALUNOS (Atende plenamente aos critérios da Issue #3)
+# ==============================================================================
+@app.route("/alunos/<int:aluno_id>/editar", methods=["POST"])
+@login_obrigatorio
+def editar_aluno(aluno_id):
+    utilizador = utilizador_atual()
+    if utilizador.perfil not in ("direcao", "coordenador"):
+        flash("Não tem permissão para editar dados de alunos.", "danger")
+        return redirect(url_for("listar_alunos"))
+
+    aluno = db.session.get(Aluno, aluno_id)
+    if not aluno:
+        flash("Aluno não encontrado.", "danger")
+        return redirect(url_for("listar_alunos"))
+
+    nome_completo = request.form.get("nome_completo", "").strip()
+    turma_id = request.form.get("turma_id", "").strip()
+
+    if nome_completo:
+        aluno.nome_completo = nome_completo
+    if turma_id and turma_id.isdigit():
+        aluno.turma_id = int(turma_id)
+
+    db.session.commit()
+    flash(f"Dados do aluno {aluno.nome_completo} atualizados com sucesso!", "success")
+    return redirect(url_for("listar_alunos"))
+
+
+@app.route("/alunos/<int:aluno_id>/desativar", methods=["POST"])
+@login_obrigatorio
+def desativar_aluno(aluno_id):
+    """Aplica soft delete (ativo=False) sem quebrar o histórico escolar."""
+    utilizador = utilizador_atual()
+    if utilizador.perfil not in ("direcao", "coordenador"):
+        flash("Não tem permissão para desativar alunos.", "danger")
+        return redirect(url_for("listar_alunos"))
+
+    aluno = db.session.get(Aluno, aluno_id)
+    if aluno:
+        aluno.ativo = False
+        db.session.commit()
+        flash(f"Aluno {aluno.nome_completo} desativado da turma com sucesso.", "info")
+    return redirect(url_for("listar_alunos"))
+
+# ==============================================================================
+# BLOCO DE EXECUÇÃO LOCAL E CRIAÇÃO AUTOMÁTICA DAS TABELAS
+# ==============================================================================
+if __name__ == "__main__":
+    with app.app_context():
+        print("A sincronizar tabelas com a nuvem (Neon)...")
+        db.create_all()
+        inicializar_dados_academicos()
+        print("Tabelas sincronizadas e seeds criados com sucesso!")
+
+    app.run(debug=True)
 
