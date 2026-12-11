@@ -44,3 +44,28 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **O que fiz:** Acompanhei o encerramento da Sprint 2 e o arranque da Sprint 3.
   - **O que vou fazer:** 
   - **Impedimentos:** Nenhum registado até ao momento.
+ 
+---
+
+### Dia 2 (11 de dezembro de 2026)
+
+- **Luciano Eduardo (Product Owner / Developer):**
+  - **O que fiz:** Concluí e adicionei o Diagrama de Caso de Uso.
+  - **O que vou fazer:** Alinhar com a equipa os próximos passos das telas, rotas e funcionalidades do MVP na Sprint 3.
+  - **Impedimentos:**  Nenhum registado até ao momento.
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Domingas Neto (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
