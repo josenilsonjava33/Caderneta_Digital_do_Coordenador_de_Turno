@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<title>Medidas · Caderneta Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%92%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/componentes.css">
+<link rel="stylesheet" href="css/paginas-internas.css">
+<link rel="stylesheet" href="css/registo.css">
+<link rel="stylesheet" href="css/ecras.css">
+<link rel="stylesheet" href="css/responsivo.css">
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/sessao.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<div class="win">
+<header class="top">
+    <div class="in">
+      <span class="logo"><i aria-hidden="true">C</i> Caderneta Digital</span>
+      <nav aria-label="Principal"><a href="alunos.html">Alunos</a><a href="turmas.html">Turmas</a><a href="ocorrencias.html">Ocorrências</a><a href="medidas.html" aria-current="page">Medidas</a><a href="relatorios.html">Relatórios</a><a href="utilizadores.html">Utilizadores</a></nav>
+      <a class="pill" href="index.html"><b aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b> Terminar sessão</a>
+    </div>
+  </header>
+<main id="conteudo" tabindex="-1">
+<div class="head"><div><h1>Medidas e decisões</h1><p>Acompanhe o que foi decidido e o que falta cumprir.</p></div><button class="btn" type="button" data-abrir="f-med">Registar medida</button></div><section class="formcard" id="f-med" hidden><h2>Nova medida</h2><div class="alert" role="alert" hidden></div><form novalidate data-req="oc al med prazo est"><div class="field"><label for="oc">Ocorrência *</label><select id="oc" aria-describedby="e-oc"><option value="">Seleccione</option><option>10/12/2026 · Agressão verbal</option><option>08/12/2026 · Atraso</option></select><p class="err" id="e-oc" hidden></p></div><div class="field"><label for="al">Aluno *</label><select id="al" aria-describedby="e-al"><option value="">Seleccione</option><option>Mateus Kiala Domingos</option><option>Luzia Fernandes Cambuta</option><option>Tomás Ngola Gaspar</option><option>Rui Manuel Bumba</option></select><p class="err" id="e-al" hidden></p></div><div class="field"><label for="med">Medida ou decisão *</label><textarea id="med" rows="3" aria-describedby="e-med"></textarea><p class="err" id="e-med" hidden></p></div><div class="two"><div class="field"><label for="prazo">Prazo *</label><input id="prazo" type="date" aria-describedby="e-prazo" ><p class="err" id="e-prazo" hidden></p></div><div class="field"><label for="est">Estado *</label><select id="est" aria-describedby="e-est"><option value="">Seleccione</option><option>Por cumprir</option><option>Cumprida</option></select><p class="err" id="e-est" hidden></p></div></div><div class="actions"><button class="btn" type="submit">Guardar medida</button><button class="btn sec" type="button" data-fechar>Cancelar</button></div></form></section><div class="tools"><div class="field"><label for="q">Procurar</label><input id="q" type="search" data-filtro></div><div class="field"><label for="f0">Estado</label><select id="f0" data-filtro><option value="">Todos</option><option>Por cumprir</option><option>Cumprida</option><option>Em atraso</option></select></div><div class="field"><label for="f1">Turma</label><select id="f1" data-filtro><option value="">Todos</option><option>INF-10A-M</option><option>INF-11A-M</option><option>ELE-10B-T</option><option>MEC-12A-T</option></select></div></div><div class="wrap"><table><thead><tr><th scope="col">Aluno</th><th scope="col">Turma</th><th scope="col">Medida</th><th scope="col">Prazo</th><th scope="col">Estado</th><th scope="col">Encarregado</th></tr></thead><tbody><tr><td data-label="Aluno"><a href="historico.html?p=2026/0142">Mateus Kiala Domingos</a></td><td data-label="Turma">INF-10A-M</td><td data-label="Medida">Trabalho de reflexão</td><td data-label="Prazo">17/12/2026</td><td data-label="Estado"><span class="badge off">Por cumprir</span></td><td data-label="Encarregado">Por contactar</td></tr><tr><td data-label="Aluno"><a href="historico.html?p=2026/0117">Rui Manuel Bumba</a></td><td data-label="Turma">ELE-10B-T</td><td data-label="Medida">Apoio à biblioteca</td><td data-label="Prazo">11/12/2026</td><td data-label="Estado"><span class="badge warn">Em atraso</span></td><td data-label="Encarregado">Contactado</td></tr><tr><td data-label="Aluno"><a href="historico.html?p=2026/0143">Luzia Fernandes Cambuta</a></td><td data-label="Turma">INF-10A-M</td><td data-label="Medida">Advertência verbal</td><td data-label="Prazo">08/12/2026</td><td data-label="Estado"><span class="badge ">Cumprida</span></td><td data-label="Encarregado">Contactado</td></tr></tbody></table></div>
+<p class="empty" id="vazio" role="status" hidden>Nenhum resultado. Mude os filtros.</p>
+</main>
+</div>
+<script src="js/comum.js"></script>
+<script src="js/sessao.js"></script>
+<script src="js/ecras.js"></script>
+</body>
+</html>

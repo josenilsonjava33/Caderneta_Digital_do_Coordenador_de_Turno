@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<title>Utilizadores · Caderneta Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%92%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/componentes.css">
+<link rel="stylesheet" href="css/paginas-internas.css">
+<link rel="stylesheet" href="css/registo.css">
+<link rel="stylesheet" href="css/foto.css">
+<link rel="stylesheet" href="css/ecras.css">
+<link rel="stylesheet" href="css/responsivo.css">
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/sessao.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<div class="win">
+<header class="top">
+    <div class="in">
+      <span class="logo"><i aria-hidden="true">C</i> Caderneta Digital</span>
+      <nav aria-label="Principal"><a href="alunos.html">Alunos</a><a href="turmas.html">Turmas</a><a href="ocorrencias.html">Ocorrências</a><a href="medidas.html">Medidas</a><a href="relatorios.html">Relatórios</a><a href="utilizadores.html" aria-current="page">Utilizadores</a></nav>
+      <a class="pill" href="index.html"><b aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b> Terminar sessão</a>
+    </div>
+  </header>
+<main id="conteudo" tabindex="-1">
+<div class="head"><div><h1>Funcionários</h1><p>A Direcção regista o pessoal. Os coordenadores são nomeados em Ano lectivo.</p></div><button class="btn" type="button" data-abrir="f-func">Registar funcionário</button></div>
+<div id="aviso" class="alert ok" role="status" hidden></div>
+<section class="formcard" id="f-func" hidden><h2>Novo funcionário</h2><form><div class="field"><label for="nome">Nome completo *</label><input id="nome" required ></div><div class="field"><label for="mail">E-mail institucional *</label><input id="mail" required type="email"></div><div class="two"><div class="field"><label for="cargo">Cargo *</label><select id="cargo" required><option value="">Seleccione</option><option>Professor</option><option>Secretário</option><option>Vigilante</option><option>Funcionário administrativo</option><option>Direcção</option></select></div><div class="field"><label for="pass">Palavra-passe inicial *</label><input id="pass" required type="password" minlength="8" autocomplete="new-password"></div></div><div class="field foto-campo">
+          <label for="foto">Fotografia (opcional)</label>
+          <div class="foto-linha">
+            <img class="foto-ver" alt="Pré-visualização da fotografia" hidden>
+            <input id="foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="foto-ajuda e-foto">
+            <button type="button" class="btn sec sm foto-tirar" hidden>Retirar</button>
+          </div>
+          <p class="note" id="foto-ajuda">JPG, PNG ou WebP, até 2 MB.</p>
+          <p class="err" id="e-foto" hidden></p>
+        </div><div class="actions"><button class="btn" type="submit">Registar</button><button class="btn sec" type="button" data-fechar>Cancelar</button></div></form></section>
+<div class="wrap"><table><thead><tr><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Cargo actual</th><th scope="col">Turmas</th></tr></thead><tbody id="tb-func"></tbody></table></div>
+<h2 class="sub-t">Professores sem turma</h2>
+<div class="wrap"><table><thead><tr><th scope="col">Professor</th><th scope="col">Enquadrar numa turma</th></tr></thead><tbody id="tb-sem"></tbody></table></div>
+</main>
+</div>
+<script src="js/comum.js"></script>
+<script src="js/sessao.js"></script>
+<script src="js/ecras.js"></script>
+<script src="js/foto.js"></script>
+<script src="js/escola.js"></script>
+</body>
+</html>

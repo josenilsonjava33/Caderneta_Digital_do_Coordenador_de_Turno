@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<title>Entrar · Caderneta Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%92%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/componentes.css">
+<link rel="stylesheet" href="css/inicio.css">
+<link rel="stylesheet" href="css/responsivo.css">
+<script src="js/tema.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<div class="win">
+<section aria-labelledby="t-login">
+  <header class="top"><div class="in"><span class="logo"><i aria-hidden="true">C</i> Caderneta Digital</span><a class="back" href="index.html">Voltar ao início</a></div></header>
+  <div class="hero" id="conteudo" tabindex="-1">
+    <div>
+      <p class="eyebrow">ÁREA DO COORDENADOR</p>
+      <h1 id="t-login">Caderneta Digital <span>do Coordenador de Turno</span></h1>
+      <p class="lead">Alunos, turmas, ocorrências e medidas num só lugar, para acompanhar cada turno com clareza e sem papéis espalhados.</p>
+    </div>
+    <div class="formwrap">
+      <div class="card">
+        <h2>Entrar na conta</h2>
+        <p>Use o e-mail institucional e a palavra-passe.</p>
+        <div id="login-alert" class="alert" role="alert" hidden></div>
+        <form id="f-login" novalidate>
+          <div class="field">
+            <label for="email">E-mail institucional</label>
+            <input id="email" name="email" type="email" autocomplete="username" placeholder="nome@escola.co.ao" aria-describedby="e-email" required>
+            <p class="err" id="e-email" hidden></p>
+          </div>
+          <div class="field">
+            <label for="senha">Palavra-passe</label>
+            <div class="pw">
+              <input id="senha" name="senha" type="password" autocomplete="current-password" aria-describedby="e-senha" required>
+              <button type="button" id="ver" aria-controls="senha" class="dica" aria-label="Mostrar palavra-passe" data-dica="Mostrar palavra-passe"><svg class="olho" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="olho-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button>
+            </div>
+            <p class="err" id="e-senha" hidden></p>
+          </div>
+          <button class="btn" style="width:100%" type="submit">Entrar</button>
+        </form>
+        <p class="note">Demonstração: <b>direccao@</b>, <b>coordenador@</b>, <b>professor@</b> ou <b>aluno@</b>escola.co.ao, com qualquer palavra-passe de 8 ou mais caracteres.</p>
+        <p class="note">Esqueceu a palavra-passe? Peça a redefinição à Direcção. Dados fictícios (Lei n.º 22/11).</p>
+      </div>
+    </div>
+  </div>
+  <div class="feats">
+    <div class="feat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><div><h3>Alunos e turmas</h3><p>Registo, pesquisa e listagens do seu turno.</p></div></div>
+    <div class="feat on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Ocorrências e medidas</h3><p>Acompanhe o que aconteceu e o que foi decidido.</p></div></div>
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h3>Histórico do aluno</h3><p>Consulte o percurso de cada aluno em segundos.</p></div></div>
+  </div>
+</section>
+</div>
+<script src="js/comum.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
