@@ -69,3 +69,45 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **O que vou fazer:** 
   - **Impedimentos:** Nenhum registado até ao momento.
 
+### Dia 3 (12 de dezembro de 2026)
+
+- **Luciano Eduardo (Product Owner / Developer):**
+  - **O que fiz:** .
+  - **O que vou fazer:** Alinhar com a equipa os próximos passos das telas, rotas e funcionalidades do MVP na Sprint 3.
+  - **Impedimentos:**  Nenhum registado até ao momento.
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:*Avisei a equipa sobre o que ficou por terminar* 
+  - **O que vou fazer:*Concluir a issue associada as ocorrencias escolares* 
+  - **Impedimentos:** Gerência de tempo e dificuldades pessoais.
+
+- **Domingas Neto (Developer):**
+  - **O que fiz:*.* 
+  - **O que vou fazer:*.* 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+  ### Dia 4 (13 de dezembro de 2026)
+
+- **Luciano Eduardo (Product Owner / Developer):**
+  - **O que fiz:*.* 
+  - **O que vou fazer:** Alinhar com a equipa os próximos passos das telas, rotas e funcionalidades do MVP na Sprint 3.
+  - **Impedimentos:**  Nenhum registado até ao momento.
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:*.* 
+  - **O que vou fazer:*.* 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:*Estruturei os modelos para as ocorrências escolares e acompanhei o encerracemento da Sprint 3.* 
+  - **O que vou fazer:*Avançar nas tarefas da Sprint 4* 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Domingas Neto (Developer):**
+  - **O que fiz:*.* 
+  - **O que vou fazer:*.* 
