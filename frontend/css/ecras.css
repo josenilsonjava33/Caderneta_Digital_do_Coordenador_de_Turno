@@ -1,0 +1,39 @@
+/* Ecrãs de ocorrências, medidas, histórico, relatórios e utilizadores (usa as cores de base.css) */
+.formcard{margin-bottom:1.2rem}.formcard h2{margin-bottom:1rem;font-size:1.3rem}
+textarea{width:100%;padding:.55rem .85rem;border:2px solid var(--bd);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;resize:vertical}
+textarea[aria-invalid="true"]{border-color:var(--danger)}
+.checks{border:0;padding:0;margin:0 0 1.1rem}.checks label{display:flex;align-items:center;gap:.6rem;font-weight:400;min-height:44px;margin:0}
+.checks input[type="checkbox"]{width:20px;height:20px;min-height:0;accent-color:var(--pb)}
+.badge.warn{background:var(--danger-bg);color:var(--danger)}
+td a:not(.btn),.voltar{color:var(--pb);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;margin:0 0 1.2rem}
+.stats div{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--pv);border-radius:12px;padding:1rem}
+.stats dt{color:var(--muted);font-size:.9rem}.stats dd{margin:0;font-size:1.3rem;font-weight:700}
+.actions{margin-bottom:1.2rem}.sub-t{font-size:1.3rem;margin:1.4rem 0 1rem}
+.linha{list-style:none;margin:0;padding:0 0 0 1.2rem;border-left:3px solid var(--lilac)}
+.linha li{margin-bottom:1.2rem}.linha p{margin:.3rem 0 0;color:var(--muted)}
+#escolhidos{margin:.6rem 0 0;font-weight:600}
+.procura{display:grid;grid-template-columns:2fr 1fr;gap:.8rem}
+#resultados{list-style:none;margin:.5rem 0 0;padding:0;max-height:17rem;overflow-y:auto}
+#resultados button{width:100%;text-align:left;min-height:44px;padding:.5rem .85rem;border:0;border-bottom:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+#resultados button:hover{background:var(--lilac)}
+#info:empty{display:none}
+#sel{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.chip{min-height:40px;padding:.3rem .9rem;border-radius:999px;border:2px solid var(--pb);background:var(--lilac);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
+@media (max-width:560px){.procura{grid-template-columns:1fr}}
+td .btn{white-space:nowrap}
+/* Com um formulário aberto: fica sozinho, ao centro e a usar melhor o espaço */
+main.a-registar .tools,main.a-registar .wrap,main.a-registar #vazio,main.a-registar .sub-t,main.a-registar .linha,main.a-registar [data-abrir]{display:none}
+main.a-registar .head,main.a-registar .actions:not(form .actions){max-width:60rem;margin-left:auto;margin-right:auto}
+main section.formcard{max-width:60rem;margin-left:auto;margin-right:auto;padding:2rem clamp(1.2rem,3vw,2.5rem)}
+/* Ano lectivo: um cartão por turno */
+.ano-sel{max-width:16rem}
+.turnos{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.turnos .btn{margin-top:.8rem}
+.turno{display:flex;align-items:center;gap:.6rem;min-height:44px}.turno input{width:20px;height:20px;min-height:0;accent-color:var(--pb)}
+td select{width:100%;max-width:18rem}
+/* Menu de acções de cada linha */
+td .mais{margin-left:.4rem;min-width:44px;font-size:1.1rem}
+#menu-linha{position:fixed;z-index:30;min-width:10rem;padding:.4rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px -12px rgba(0,32,53,.35)}
+#menu-linha button{display:block;width:100%;min-height:44px;padding:.5rem .8rem;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#menu-linha button:hover{background:var(--lilac)}

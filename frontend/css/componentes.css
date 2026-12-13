@@ -1,0 +1,44 @@
+/* Componentes partilhados: cabeçalho, menu, botões, campos de formulário, alertas, botão de tema */
+/* Cabeçalho */
+.top .in{padding:.8rem clamp(1rem,3vw,2.5rem);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:700;color:var(--ink);text-decoration:none}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pb);color:var(--on-pb);font-style:normal}
+.top nav{display:flex;gap:.2rem;flex:0 1 auto;margin:0 auto;padding:.3rem;overflow-x:auto;background:var(--pb);border-radius:999px}
+.top nav a{color:var(--on-pb);font-weight:600;text-decoration:none;padding:.5rem 1rem;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;white-space:nowrap}
+.top nav a:hover{background:rgba(255,255,255,.22)}
+.top nav a[aria-current="page"]{background:var(--surface);color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:.3rem 1.3rem .3rem .4rem;border-radius:999px;border:2px solid var(--pb);background:var(--surface);color:var(--pb);font-weight:600;text-decoration:none}
+.pill b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pb);color:var(--on-pb)}
+.pill:hover{filter:brightness(1.1)}
+/* Botões, campos */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.5rem;border-radius:999px;border:2px solid var(--pb);background:var(--pb);color:var(--on-pb);font-family:inherit;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.sec{background:transparent;color:var(--pb)}
+.btn.sm{min-height:40px;padding:.3rem .9rem;font-size:.9rem}
+.field{margin-bottom:1.1rem}
+label,legend{display:block;font-weight:600;margin-bottom:.35rem;padding:0}
+input,select{width:100%;min-height:48px;padding:.55rem .85rem;border:2px solid var(--bd);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--danger)}
+.err{color:var(--danger);font-size:.9rem;font-weight:600;margin:.35rem 0 0}
+.err::before{content:"\26A0\00a0"}
+.alert{border:2px solid var(--danger);background:var(--danger-bg);padding:.8rem 1rem;border-radius:6px;margin-bottom:1.2rem}
+.alert.ok{border-color:var(--ok);background:var(--ok-bg)}
+.pw{position:relative}.pw input{padding-right:3.4rem}
+.pw button{position:absolute;right:4px;top:4px;width:44px;min-height:40px;padding:0;display:grid;place-items:center;border:0;border-radius:4px;background:transparent;color:var(--pb);font:600 .9rem inherit;font-family:inherit;cursor:pointer}
+.radios{display:flex;gap:.8rem;flex-wrap:wrap;border:0;margin:0 0 1.1rem;padding:0}
+.radios label{display:flex;align-items:center;gap:.5rem;font-weight:400;margin:0;min-height:48px;padding:0 1rem;border:2px solid var(--bd);border-radius:6px;background:var(--surface);cursor:pointer}
+.radios input{width:20px;min-height:0;height:20px;accent-color:var(--pb)}
+.note{font-size:.9rem;color:var(--muted);margin:1.2rem 0 0}
+.tema{position:relative;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid var(--bd);background:var(--surface);color:var(--ink);cursor:pointer}
+.tema:hover{border-color:var(--pb);color:var(--pb)}
+.badge{display:inline-block;padding:.15rem .7rem;border-radius:99px;font-size:.85rem;font-weight:600;background:var(--ok-bg);color:var(--ok);border:1px solid currentColor}
+.badge.off{background:var(--off-bg);color:var(--off)}
+.tema svg,.pw svg{width:22px;height:22px}
+.pw .olho-off,.pw .visivel .olho{display:none}
+.pw .visivel .olho-off{display:block}
+/* Dica: o texto do ícone aparece ao passar o cursor ou ao focar com o teclado */
+.dica::after{content:attr(data-dica);position:absolute;top:calc(100% + 6px);right:0;padding:.3rem .6rem;border-radius:6px;background:var(--ink);color:var(--win);font-size:.8rem;font-weight:600;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;z-index:5}
+.dica:focus-visible::after{opacity:1;visibility:visible}
+@media (hover:hover){.dica:hover::after{opacity:1;visibility:visible}}
+/* Esconde o olho próprio do Edge, para ficar só o nosso */
+.pw input::-ms-reveal,.pw input::-ms-clear{display:none}

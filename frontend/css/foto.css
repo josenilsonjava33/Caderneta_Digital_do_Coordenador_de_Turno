@@ -1,0 +1,5 @@
+/* Campo de fotografia */
+.foto-linha{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
+.foto-linha input{flex:1 1 14rem;width:auto;padding:.5rem}
+.foto-ver{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--pb)}
+.ficha-topo span.com-foto{background-size:cover;background-position:center;color:transparent}

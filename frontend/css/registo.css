@@ -1,0 +1,16 @@
+/* Registo de aluno: cartão do formulário e disposição dos campos */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
+.formcard{max-width:44rem;background:var(--surface);border-radius:12px;padding:1.75rem;box-shadow:0 8px 24px -14px rgba(0,32,53,.3)}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.5rem}
+.reg{max-width:66rem;margin:0 auto}
+.reg-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+.reg .formcard{max-width:none}
+.ficha{position:sticky;top:1rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px -14px rgba(0,32,53,.3);padding:0 1.5rem 1.25rem;overflow-wrap:anywhere}
+.ficha-topo{display:flex;justify-content:space-between;align-items:center;margin:0 -1.5rem;padding:1.25rem 1.5rem;background:var(--pb);color:var(--on-pb)}
+.ficha h2{font-size:1.1rem}
+.ficha-topo span{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--surface);color:var(--pb);font-weight:700;font-size:1.2rem}
+.ficha-nome{font-size:1.25rem;font-weight:700;line-height:1.3;margin:1.1rem 0 .6rem}
+.ficha dl{margin:0 0 1rem}.ficha dl div{padding:.55rem 0;border-top:1px solid var(--line)}
+.ficha dt{color:var(--muted);font-size:.85rem}.ficha dd{margin:0;font-weight:600}
+.ficha progress{width:100%;height:8px;accent-color:var(--pb)}
+.ficha-conta{margin:.25rem 0 0;color:var(--muted);font-size:.85rem}

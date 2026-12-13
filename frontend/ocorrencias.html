@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<title>Ocorrências · Caderneta Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%92%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/componentes.css">
+<link rel="stylesheet" href="css/paginas-internas.css">
+<link rel="stylesheet" href="css/registo.css">
+<link rel="stylesheet" href="css/ecras.css">
+<link rel="stylesheet" href="css/responsivo.css">
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/sessao.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<div class="win">
+<header class="top">
+    <div class="in">
+      <span class="logo"><i aria-hidden="true">C</i> Caderneta Digital</span>
+      <nav aria-label="Principal"><a href="alunos.html">Alunos</a><a href="turmas.html">Turmas</a><a href="ocorrencias.html" aria-current="page">Ocorrências</a><a href="medidas.html">Medidas</a><a href="relatorios.html">Relatórios</a><a href="utilizadores.html">Utilizadores</a></nav>
+      <a class="pill" href="index.html"><b aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b> Terminar sessão</a>
+    </div>
+  </header>
+<main id="conteudo" tabindex="-1">
+<div class="head"><div><h1>Ocorrências</h1><p>Área do Coordenador de turno: registe o que aconteceu, quem esteve envolvido e quem testemunhou.</p></div><button class="btn" type="button" data-abrir="f-oc">Registar ocorrência</button></div><section class="formcard" id="f-oc" hidden><h2>Nova ocorrência</h2><div class="alert" role="alert" hidden></div><form novalidate data-req="data grav tipo envolvidos desc"><div class="two"><div class="field"><label for="data">Data e hora *</label><input id="data" type="datetime-local" aria-describedby="e-data" ><p class="err" id="e-data" hidden></p></div><div class="field"><label for="grav">Gravidade *</label><select id="grav" aria-describedby="e-grav"><option value="">Seleccione</option><option>Leve</option><option>Grave</option><option>Muito grave</option></select><p class="err" id="e-grav" hidden></p></div></div><div class="field"><label for="tipo">Tipo *</label><select id="tipo" aria-describedby="e-tipo"><option value="">Seleccione</option><option>Atraso</option><option>Indisciplina</option><option>Falta de respeito</option><option>Agressão</option><option>Uso indevido de telemóvel</option><option>Danos materiais</option></select><p class="err" id="e-tipo" hidden></p></div><div class="field"><label for="local">Local</label><input id="local" type="text" aria-describedby="e-local" placeholder="Ex.: pátio"><p class="err" id="e-local" hidden></p></div><fieldset class="checks" id="envolvidos" aria-describedby="e-envolvidos"><legend>Alunos envolvidos *</legend><div class="procura"><input id="qa" type="search" autocomplete="off" placeholder="Escreva o nome ou o n.º de processo" aria-label="Procurar aluno por nome ou n.º de processo"><select id="qt" aria-label="Filtrar por turma"><option value="">Todas as turmas</option><option>INF-10A-M</option><option>INF-11A-M</option><option>ELE-10B-T</option><option>MEC-12A-T</option></select></div><ul id="resultados" aria-label="Resultados"></ul><p id="info" class="note" role="status"></p><p id="escolhidos" role="status">Nenhum aluno escolhido.</p><div id="sel"></div><p class="err" id="e-envolvidos" hidden></p></fieldset><div class="field"><label for="desc">Descrição detalhada *</label><textarea id="desc" rows="3" aria-describedby="e-desc"></textarea><p class="err" id="e-desc" hidden></p></div><div class="field"><label for="test">Testemunhas e intervenientes</label><input id="test" type="text" aria-describedby="e-test" placeholder="Ex.: um professor e um funcionário"><p class="err" id="e-test" hidden></p></div><div class="actions"><button class="btn" type="submit">Guardar ocorrência</button><button class="btn sec" type="button" data-fechar>Cancelar</button></div></form></section><div class="tools"><div class="field"><label for="q">Procurar</label><input id="q" type="search" data-filtro></div><div class="field"><label for="f0">Gravidade</label><select id="f0" data-filtro><option value="">Todos</option><option>Leve</option><option>Grave</option><option>Muito grave</option></select></div><div class="field"><label for="f1">Turma</label><select id="f1" data-filtro><option value="">Todos</option><option>INF-10A-M</option><option>INF-11A-M</option><option>ELE-10B-T</option><option>MEC-12A-T</option></select></div></div><div class="wrap"><table><thead><tr><th scope="col">Data</th><th scope="col">Alunos</th><th scope="col">Turma</th><th scope="col">Tipo</th><th scope="col">Gravidade</th><th scope="col">Registada por</th><th scope="col">Acções</th></tr></thead><tbody><tr><td data-label="Data">10/12/2026</td><td data-label="Alunos"><a href="historico.html?p=2026/0142">Mateus Kiala Domingos</a>, Rui Manuel Bumba</td><td data-label="Turma">INF-10A-M, ELE-10B-T</td><td data-label="Tipo">Agressão verbal</td><td data-label="Gravidade"><span class="badge warn">Grave</span></td><td data-label="Registada por">Carlos Mbala</td><td data-label="Acções"><a class="btn sec sm" href="medidas.html">Ver medidas</a></td></tr><tr><td data-label="Data">08/12/2026</td><td data-label="Alunos"><a href="historico.html?p=2026/0143">Luzia Fernandes Cambuta</a></td><td data-label="Turma">INF-10A-M</td><td data-label="Tipo">Atraso</td><td data-label="Gravidade"><span class="badge off">Leve</span></td><td data-label="Registada por">Carlos Mbala</td><td data-label="Acções"><a class="btn sec sm" href="medidas.html">Ver medidas</a></td></tr><tr><td data-label="Data">03/12/2026</td><td data-label="Alunos"><a href="historico.html?p=2026/0098">Tomás Ngola Gaspar</a></td><td data-label="Turma">INF-11A-M</td><td data-label="Tipo">Uso indevido de telemóvel</td><td data-label="Gravidade"><span class="badge off">Leve</span></td><td data-label="Registada por">Carlos Mbala</td><td data-label="Acções"><a class="btn sec sm" href="medidas.html">Ver medidas</a></td></tr></tbody></table></div>
+<p class="empty" id="vazio" role="status" hidden>Nenhum resultado. Mude os filtros.</p>
+</main>
+</div>
+<script src="js/comum.js"></script>
+<script src="js/sessao.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/ecras.js"></script>
+</body>
+</html>

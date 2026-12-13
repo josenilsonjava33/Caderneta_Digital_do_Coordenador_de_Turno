@@ -1,0 +1,20 @@
+/* Base: cores (tema claro/escuro), reset, tipografia, acessibilidade e estrutura da página */
+:root{
+  --pv:#8263E4;--pb:#6B4BD1;--on-pb:#fff;--navy:#002035;--win:#fff;--surface:#fff;
+  --ink:#002035;--muted:#4F5F6B;--line:#D5D9DE;--bd:#7A8794;--lilac:#E6E0FA;--focus:#0A5FD6;
+  --danger:#B3261E;--danger-bg:#FCEDEB;--ok:#0B6B3A;--ok-bg:#E2F4E9;--off:#4F5F6B;--off-bg:#E4E7EA;
+  color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{
+  --pb:#A58CF5;--on-pb:#1A1038;--win:#0F2233;--surface:#17304A;--ink:#EAF0F5;--muted:#B2C2CE;
+  --line:#2E4A63;--bd:#7F97AB;--lilac:#2E2A5A;--focus:#B9A6FF;--danger:#FF9C93;--danger-bg:#3A1F1D;
+  --ok:#7FD6A0;--ok-bg:#16301F;--off:#B2C2CE;--off-bg:#22394E;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--win);color:var(--ink);font:400 1rem/1.6 "Readex Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{line-height:1.15;margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:.6rem 1rem;z-index:10}
+.skip:focus{left:.5rem;top:.5rem}
+[hidden]{display:none!important}
+.card,.tools,.wrap,.formcard,.box,.feat{border:1px solid var(--line)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.win{max-width:80rem;margin:0 auto;overflow:hidden;min-height:100vh}
