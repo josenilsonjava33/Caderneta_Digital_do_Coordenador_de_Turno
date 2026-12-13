@@ -72,16 +72,6 @@ def login_obrigatorio(funcao):
 
 
 # ==============================================================================
-# TABELA ASSOCIATIVA NORMALIZADA N:M (Ocorrências e Alunos - Atende RF03 / 1FN)
-# ==============================================================================
-ocorrencia_alunos = db.Table(
-    "ocorrencia_alunos",
-    db.Column("ocorrencia_id", db.Integer, db.ForeignKey("ocorrencias.id", ondelete="CASCADE"), primary_key=True),
-    db.Column("aluno_id", db.Integer, db.ForeignKey("alunos.id", ondelete="CASCADE"), primary_key=True),
-)
-
-
-# ==============================================================================
 # MODELO RELACIONAL (PostgreSQL - Caderneta Digital)
 # ==============================================================================
 
@@ -99,7 +89,7 @@ class Utilizador(db.Model):
     criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
     # Ocorrências registadas por este utilizador
-    ocorrencias_registadas = db.relationship("Ocorrencia", backref="autor", lazy=True)
+    ocorrencias_registadas = db.relationship("Ocorrencia", backref="registado_por", lazy=True)
 
     def definir_senha(self, senha_limpa):
         self.palavra_passe_hash = generate_password_hash(senha_limpa)
@@ -152,28 +142,35 @@ class Aluno(db.Model):
     ativo = db.Column(db.Boolean, nullable=False, default=True)
     criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
+    # Relacionamento com as ocorrências através da entidade associativa
+    ocorrencias_associadas = db.relationship("OcorrenciaAluno", backref="aluno", cascade="all, delete-orphan", lazy=True)
+
 
 # 5. OCORRÊNCIAS DISCIPLINARES (Atende RU06, RF03 / MVP)
 class Ocorrencia(db.Model):
     __tablename__ = "ocorrencias"
 
     id = db.Column(db.Integer, primary_key=True)
-    autor_id = db.Column(db.Integer, db.ForeignKey("utilizadores.id", ondelete="RESTRICT"), nullable=False)
-    titulo = db.Column(db.String(150), nullable=False)
+    registado_por_id = db.Column(db.Integer, db.ForeignKey("utilizadores.id", ondelete="RESTRICT"), nullable=False)
+    tipo = db.Column(db.String(60), nullable=False)  # Ex.: 'Atraso', 'Conflito', 'Indisciplina', 'Elogio'
     descricao = db.Column(db.Text, nullable=False)
-    data_hora = db.Column(db.DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
-    local = db.Column(db.String(100), nullable=False, default="Pátio / Intervalo")
-    gravidade = db.Column(db.String(20), nullable=False, default="Leve")  # 'Leve', 'Média', 'Grave'
-    testemunhas = db.Column(db.Text, nullable=True)  # Nomes/cargos de testemunhas (RF03)
+    ocorrido_em = db.Column(db.DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
+    estado = db.Column(db.String(30), nullable=False, default="Aberta")  # 'Aberta', 'Em acompanhamento', 'Resolvida'
     criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
-    # Relação N:M com Alunos
-    alunos_envolvidos = db.relationship(
-        "Aluno",
-        secondary=ocorrencia_alunos,
-        backref=db.backref("ocorrencias", lazy="dynamic"),
-        lazy="subquery",
-    )
+    # Relacionamento 1:N com a tabela associativa de alunos envolvidos
+    alunos_envolvidos = db.relationship("OcorrenciaAluno", backref="ocorrencia", cascade="all, delete-orphan", lazy=True)
+
+
+# 6. TABELA ASSOCIATIVA NORMALIZADA: Ocorrências x Alunos (Relação N:M - 1FN e 2FN)
+class OcorrenciaAluno(db.Model):
+    __tablename__ = "ocorrencia_alunos"
+
+    ocorrencia_id = db.Column(db.Integer, db.ForeignKey("ocorrencias.id", ondelete="CASCADE"), primary_key=True)
+    aluno_id = db.Column(db.Integer, db.ForeignKey("alunos.id", ondelete="RESTRICT"), primary_key=True)
+    papel = db.Column(db.String(30), nullable=False, default="Envolvido")  # 'Envolvido', 'Testemunha', 'Atingido'
+    observacao = db.Column(db.Text, nullable=True)
+    criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
 
 # ==============================================================================
@@ -315,7 +312,7 @@ def painel_coordenador():
 
     turmas = Turma.query.filter_by(ativo=True).all()
     alunos_recentes = Aluno.query.filter_by(ativo=True).order_by(Aluno.id.desc()).limit(10).all()
-    ocorrencias_recentes = Ocorrencia.query.order_by(Ocorrencia.data_hora.desc()).limit(5).all()
+    ocorrencias_recentes = Ocorrencia.query.order_by(Ocorrencia.ocorrido_em.desc()).limit(5).all()
 
     return render_template(
         "painel_coordenador.html",
@@ -518,7 +515,7 @@ def desativar_aluno(aluno_id):
 @app.route("/ocorrencias", methods=["GET"])
 @login_obrigatorio
 def listar_ocorrencias():
-    ocorrencias = Ocorrencia.query.order_by(Ocorrencia.data_hora.desc()).all()
+    ocorrencias = Ocorrencia.query.order_by(Ocorrencia.ocorrido_em.desc()).all()
     alunos_disponiveis = Aluno.query.filter_by(ativo=True).order_by(Aluno.nome_completo.asc()).all()
     return render_template("ocorrencias.html", ocorrencias=ocorrencias, alunos=alunos_disponiveis)
 
@@ -531,38 +528,48 @@ def criar_ocorrencia():
         flash("Não tem permissão para registar ocorrências disciplinares.", "danger")
         return redirect(url_for("listar_ocorrencias"))
 
-    titulo = request.form.get("titulo", "").strip()
+    tipo = request.form.get("tipo", "Indisciplina").strip()
     descricao = request.form.get("descricao", "").strip()
-    local = request.form.get("local", "").strip()
-    gravidade = request.form.get("gravidade", "Leve").strip()
-    testemunhas = request.form.get("testemunhas", "").strip()
-    alunos_ids = request.form.getlist("alunos_ids")  # Captura múltiplos alunos selecionados (N:M)
+    ocorrido_em_str = request.form.get("ocorrido_em", "").strip()
+    alunos_ids = request.form.getlist("alunos_ids")  # Lista de IDs de alunos envolvidos (N:M)
+    papel = request.form.get("papel", "Envolvido").strip()
+    observacao = request.form.get("observacao", "").strip()
 
-    if not (titulo and descricao and alunos_ids):
-        flash("Título, descrição e pelo menos um aluno envolvido são obrigatórios.", "danger")
+    if not (tipo and descricao and alunos_ids):
+        flash("O tipo de ocorrência, o relato detalhado e pelo menos um aluno associado são obrigatórios.", "danger")
         return redirect(url_for("listar_ocorrencias"))
+
+    ocorrido_em = datetime.now(timezone.utc)
+    if ocorrido_em_str:
+        try:
+            ocorrido_em = datetime.strptime(ocorrido_em_str, "%Y-%m-%dT%H:%M")
+        except ValueError:
+            pass
 
     try:
         nova_ocorrencia = Ocorrencia(
-            autor_id=utilizador.id,
-            titulo=titulo,
+            registado_por_id=utilizador.id,
+            tipo=tipo,
             descricao=descricao,
-            local=local or "Pátio / Intervalo",
-            gravidade=gravidade,
-            testemunhas=testemunhas,
-            data_hora=datetime.now(timezone.utc),
+            ocorrido_em=ocorrido_em,
+            estado="Aberta",
         )
+        db.session.add(nova_ocorrencia)
+        db.session.flush()  # Gera o id da ocorrência antes de associar os alunos
 
-        # Associa cada aluno selecionado à ocorrência relacional N:M
+        # Regista a relação N:M com o papel específico do aluno (Envolvido, Testemunha, Atingido)
         for a_id in alunos_ids:
             if a_id.isdigit():
-                aluno_obj = db.session.get(Aluno, int(a_id))
-                if aluno_obj:
-                    nova_ocorrencia.alunos_envolvidos.append(aluno_obj)
+                associacao = OcorrenciaAluno(
+                    ocorrencia_id=nova_ocorrencia.id,
+                    aluno_id=int(a_id),
+                    papel=papel if papel in ("Envolvido", "Testemunha", "Atingido") else "Envolvido",
+                    observacao=observacao,
+                )
+                db.session.add(associacao)
 
-        db.session.add(nova_ocorrencia)
         db.session.commit()
-        flash(f"Ocorrência '{titulo}' registada com sucesso com {len(nova_ocorrencia.alunos_envolvidos)} aluno(s) associado(s)!", "success")
+        flash(f"Ocorrência de {tipo} registada com sucesso associando {len(alunos_ids)} aluno(s)!", "success")
     except Exception as e:
         db.session.rollback()
         flash(f"Erro ao registar ocorrência: {e}", "danger")
