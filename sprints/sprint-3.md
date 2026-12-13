@@ -65,9 +65,9 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
-  - **O que fiz:** Não houve registo de avanço técnico neste dia enquanto aguardava alinhamento da equipa sobre a estrutura das ocorrências e a definição dos próximos passos no fluxo do projeto.
-  - **O que não fiz:** Não criei ficheiros SQL nem abri branch ou Pull Request neste dia por falta de definição concluída sobre o desenho da funcionalidade.
-  - **Impedimentos:** Alinhamento pendente da estrutura/requisitos da funcionalidade com a equipa antes de avançar para a implementação.
+  - **O que fiz:** Acompanhei o alinhamento da equipa na Sprint 3.
+  - **O que vou fazer:** Avançar na modelagem das ocorrências escolares.
+  - **Impedimentos:** Alinhamento da estrutura com a equipa.
 
 ### Dia 3 (12 de dezembro de 2026)
 
@@ -87,9 +87,9 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **Impedimentos:** Gerência de tempo e dificuldades pessoais.
 
 - **Domingas Antunes (Developer):**
-  - **O que fiz:** Mantive o acompanhamento do contexto do projeto e preparei-me para retomar as tarefas de modelagem e gestão no GitHub, registando o ponto de situação de forma retroativa.
-  - **O que não fiz:** Não concluí a entrega da modelagem de ocorrências nem atualizei o registo da sprint neste dia, por ter concentrado o registo e o fecho das etapas posteriormente.
-  - **Impedimentos:** Sequência de revisões/integrações no repositório e necessidade de consolidar o registo da sprint antes do encerramento.
+  - **O que fiz:** Revisei o fluxo da Sprint 3 e os modelos.
+  - **O que vou fazer:** Concluir a modelagem e atualizar o registo da sprint.
+  - **Impedimentos:** Espera de definições e revisões no repositório.
 
   ### Dia 4 (13 de dezembro de 2026)
 
