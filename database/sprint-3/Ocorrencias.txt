@@ -1,0 +1,39 @@
+-- ESQUEMA DE OCORRÊNCIAS ESCOLARES (SUPORTE A MÚLTIPLOS ALUNOS)
+-- Caderneta Digital do Coordenador de Turno (Lab #02)
+-- Dados estritamente fictícios - Lei n.º 22/11
+====================================================================
+
+-- 1. Tabela Principal de Ocorrências
+
+CREATE TABLE IF NOT EXISTS ocorrencias (
+    id SERIAL PRIMARY KEY,
+    registado_por_id INTEGER NOT NULL REFERENCES utilizadores(id) ON DELETE RESTRICT,
+    tipo VARCHAR(60) NOT NULL,                 -- Ex.: 'Atraso', 'Conflito', 'Indisciplina', 'Elogio'
+    descricao TEXT NOT NULL,                   -- Relato detalhado do acontecimento
+    ocorrido_em TIMESTAMP NOT NULL,            -- Data e hora em que o facto ocorreu
+    estado VARCHAR(30) NOT NULL DEFAULT 'Aberta' CHECK (
+        estado IN ('Aberta', 'Em acompanhamento', 'Resolvida')
+    ),
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. Tabela Associativa: Ocorrências x Alunos (Relação N:N)
+-- Permite associar vários alunos (mesmo de turmas diferentes) a uma mesma ocorrência.
+
+CREATE TABLE IF NOT EXISTS ocorrencia_alunos (
+    ocorrencia_id INTEGER NOT NULL REFERENCES ocorrencias(id) ON DELETE CASCADE,
+    aluno_id INTEGER NOT NULL REFERENCES alunos(id) ON DELETE RESTRICT,
+    papel VARCHAR(30) NOT NULL DEFAULT 'Envolvido' CHECK (
+        papel IN ('Envolvido', 'Testemunha', 'Atingido')
+    ),
+    observacao TEXT,                           -- Nota individual sobre o aluno nesta ocorrência
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (ocorrencia_id, aluno_id)
+);
+
+-- 3. Índices para Otimização de Consultas e Histórico Individual
+
+CREATE INDEX IF NOT EXISTS idx_ocorrencia_alunos_aluno ON ocorrencia_alunos(aluno_id);
+CREATE INDEX IF NOT EXISTS idx_ocorrencias_data ON ocorrencias(ocorrido_em DESC);
+CREATE INDEX IF NOT EXISTS idx_ocorrencias_estado ON ocorrencias(estado);
+CREATE INDEX IF NOT EXISTS idx_ocorrencias_registado_por ON ocorrencias(registado_por_id);
