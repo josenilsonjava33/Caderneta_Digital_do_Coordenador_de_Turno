@@ -60,8 +60,8 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
-  - **O que fiz:*Programei as rotas backend de listagem, cadastro, edição e gestão de turmas e alunos com validação e persistência no PostgreSQL.* 
-  - **O que vou fazer:*Estruturar os modelos para as ocorrências escolares (`Ocorrencia` e tabela associativa `ocorrencia_alunos`).* 
+  - **O que fiz:* Programei as rotas backend de listagem, cadastro, edição e gestão de turmas e alunos com validação e persistência no PostgreSQL.* 
+  - **O que vou fazer:* Estruturar os modelos para as ocorrências escolares (`Ocorrencia` e tabela associativa `ocorrencia_alunos`).* 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Neto (Developer):**
@@ -82,8 +82,8 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
-  - **O que fiz:*Avisei a equipa sobre o que ficou por terminar* 
-  - **O que vou fazer:*Concluir a issue associada as ocorrencias escolares* 
+  - **O que fiz:* Avisei a equipa sobre o que ficou por terminar* 
+  - **O que vou fazer:* Concluir a issue associada as ocorrencias escolares* 
   - **Impedimentos:** Gerência de tempo e dificuldades pessoais.
 
 - **Domingas Neto (Developer):**
@@ -104,8 +104,8 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
-  - **O que fiz:*Estruturei os modelos para as ocorrências escolares e acompanhei o encerracemento da Sprint 3.* 
-  - **O que vou fazer:*Avançar nas tarefas da Sprint 4* 
+  - **O que fiz:* Estruturei os modelos para as ocorrências escolares e acompanhei o encerracemento da Sprint 3.* 
+  - **O que vou fazer:* Avançar nas tarefas da Sprint 4* 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Neto (Developer):**
