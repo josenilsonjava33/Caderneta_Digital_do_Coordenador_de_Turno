@@ -110,5 +110,5 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
 
 - **Domingas Antunes (Developer):**
  - **O que fiz:**  Elaborei a modelagem relacional das ocorrências escolares com suporte a múltiplos alunos (`ocorrencias` e `ocorrencia_alunos`).
-  - **O que vou fazer:** Atualizar o ficheiro `sprints/sprint-3.md` com o registo da atividade e a justificação dos dias sem registo.
+  - **O que vou fazer:** Avançar para atividades da Sprint 4.
   - **Impedimentos:** Nenhum registado até ao momento.
