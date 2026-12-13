@@ -42,7 +42,7 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
 
 - **Domingas Neto (Developer):**
   - **O que fiz:** Acompanhei o encerramento da Sprint 2 e o arranque da Sprint 3.
-  - **O que vou fazer:*Elaborar a modelagem relacional para as ocorrências escolares com suporte a múltiplos alunos* 
+  - **O que vou fazer:** Elaborar a modelagem relacional para as ocorrências escolares com suporte a múltiplos alunos* 
   - **Impedimentos:** Nenhum registado até ao momento.
  
 ---
@@ -64,10 +64,10 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **O que vou fazer:* Estruturar os modelos para as ocorrências escolares (`Ocorrencia` e tabela associativa `ocorrencia_alunos`).* 
   - **Impedimentos:** Nenhum registado até ao momento.
 
-- **Domingas Neto (Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
-  - **Impedimentos:** Nenhum registado até ao momento.
+- **Domingas Antunes (Developer):**
+  - **O que fiz:** Não houve registo de avanço técnico neste dia enquanto aguardava alinhamento da equipa sobre a estrutura das ocorrências e a definição dos próximos passos no fluxo do projeto.
+  - **O que não fiz:** Não criei ficheiros SQL nem abri branch ou Pull Request neste dia por falta de definição concluída sobre o desenho da funcionalidade.
+  - **Impedimentos:** Alinhamento pendente da estrutura/requisitos da funcionalidade com a equipa antes de avançar para a implementação.
 
 ### Dia 3 (12 de dezembro de 2026)
 
@@ -86,10 +86,10 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **O que vou fazer:* Concluir a issue associada as ocorrencias escolares* 
   - **Impedimentos:** Gerência de tempo e dificuldades pessoais.
 
-- **Domingas Neto (Developer):**
-  - **O que fiz:*.* 
-  - **O que vou fazer:*.* 
-  - **Impedimentos:** Nenhum registado até ao momento.
+- **Domingas Antunes (Developer):**
+  - **O que fiz:** Mantive o acompanhamento do contexto do projeto e preparei-me para retomar as tarefas de modelagem e gestão no GitHub, registando o ponto de situação de forma retroativa.
+  - **O que não fiz:** Não concluí a entrega da modelagem de ocorrências nem atualizei o registo da sprint neste dia, por ter concentrado o registo e o fecho das etapas posteriormente.
+  - **Impedimentos:** Sequência de revisões/integrações no repositório e necessidade de consolidar o registo da sprint antes do encerramento.
 
   ### Dia 4 (13 de dezembro de 2026)
 
@@ -108,6 +108,7 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **O que vou fazer:* Avançar nas tarefas da Sprint 4* 
   - **Impedimentos:** Nenhum registado até ao momento.
 
-- **Domingas Neto (Developer):**
-  - **O que fiz:*.* 
-  - **O que vou fazer:*.* 
+- **Domingas Antunes (Developer):**
+ - **O que fiz:**  Elaborei a modelagem relacional das ocorrências escolares com suporte a múltiplos alunos (`ocorrencias` e `ocorrencia_alunos`).
+  - **O que vou fazer:** Atualizar o ficheiro `sprints/sprint-3.md` com o registo da atividade e a justificação dos dias sem registo.
+  - **Impedimentos:** Nenhum registado até ao momento.
