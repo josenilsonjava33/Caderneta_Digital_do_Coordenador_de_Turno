@@ -127,7 +127,7 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
 
 ---
 
-## 4. Retrospectiva da Sprint (14 de Dezembro de 2026)
+## 4. Retrospectiva da Sprint (13 de Dezembro de 2026)
 
 - **O que correu bem:**
   - Entrega do Diagrama de Casos de Uso UML no início da sprint e evolução contínua do backend e da modelagem relacional das ocorrências escolares (incluindo suporte a múltiplos alunos).
