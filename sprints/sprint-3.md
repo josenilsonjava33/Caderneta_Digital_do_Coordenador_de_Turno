@@ -115,22 +115,6 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
 
 ---
 
-## 5. Medidas de Fluxo (Kanban)
-
-* **Trabalho em Curso (WIP máximo atingido):** 4
-* **Débito (*Throughput*):** 5 tarefas concluídas e fundidas na `main` durante a Sprint 2 (as issues #36, #33, #29, #25 e #39); a tarefa pendente de Luciano Eduardo transitou sem ser contabilizada como concluída.
-* **Idade do item mais antigo:** 2 dias.
-* **Tempo de Ciclo (*Cycle Time*)** (medido do movimento para "Em curso" até ao *merge* na `main`):
-   * Issue #36: início Dec 9, 2026, 20:08, *merge* Dec 9, 2026, 20:12 → **4 min**
-   * Issue #33: início Dec 9, 2026, 19:03, *merge* Dec 9, 2026, 20:38 → **1 h 35 min**
-   * Issue #29: início Dec 7, 2026, 21:23, *merge* Dec 7, 2026, 21:36 → **13 min**
-   * Issue #25: início Dec 6, 2026, 21:35, *merge* Dec 6, 2026, 22:19 → **44 min**
-   * Issue #39: início Dec 9, 2026, 23:26, *merge* Dec 10, 2026, 00:26 → **54 min** 
- 
-   * **Média aproximada:** 210 min ÷ 5 ≈  42 min por item concluído.
-
-*Como todas as issues foram concluídas em menos de 1 dia, o Tempo de Ciclo é apresentado em horas e minutos.*
-
 ## 3. Revisão da Sprint (Sprint Review)
 - **O que foi concluído e apresentado:**
   - Conclusão e adição do Diagrama de Casos de Uso UML pelo Luciano.
