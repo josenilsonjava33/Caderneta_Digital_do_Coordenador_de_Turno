@@ -58,8 +58,8 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
-  - **O que fiz:*Fiz o release da Sprint 3 e acompanhei o arranque da Sprint 4* 
-  - **O que vou fazer:*Conectar devidamente o frontend ao backend e acompanhar o planeamento da Sprint 4* 
+  - **O que fiz:* Conectei integralmente as interfaces do frontend ao backend Flask e à base de dados PostgreSQL (Neon)* 
+  - **O que vou fazer:*Iniciar a implementação do Módulo 4 (issue #5) (aplicação e acompanhamento de medidas disciplinares em `medidas.html`)* 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
