@@ -1,0 +1,46 @@
+# Relatório da Sprint 4
+
+- **Período Real:** 14 de dezembro de 2026 a 17 de Dezembro
+- **Semanas Simuladas:** Semana 7 e Semana 8
+- **Estado:** Em Curso
+
+---
+
+## 1. Planeamento da Sprint (Sprint Planning)
+
+- **Data da reunião:** 15 de dezembro de 2026
+- **Objectivo da Sprint:**  
+Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico do aluno no MVP, concluir os ecrãs em Bootstrap 5 ligados às rotas/autenticação existentes e fechar a organização e rastreabilidade das issues (`HU01`–`HU09`) no GitHub.
+
+**Tarefas selecionadas do Backlog:**
+
+- [ ] Implementar o fluxo de registo, consulta e associação de ocorrências e medidas ao histórico do aluno.
+- [ ] Concluir e ligar os ecrãs em Bootstrap 5 às rotas e autenticação existentes
+- [ ] Organizar e validar as issues das Histórias de Utilizador (`HU01`–`HU09`), etiquetas `MVP` e ordenação e justificação das restantes
+- [ ] Garantir a consistência dos registos diários (*Daily Scrum*) e o acompanhamento de *pull requests* e revisões no repositório
+
+---
+
+## 2. Reuniões Diárias (Daily Scrum)
+
+### Dia 1 (14 de Dezembro de 2026)
+
+- **Luciano Eduardo (Product Owner / Developer):**
+  - **O que fiz:** Concluí o encerramento da Sprint 3 e abri o relatório e planeamento inicial da Sprint 4.
+  - **O que vou fazer:** Alinhar com a equipa as prioridades do histórico do aluno e ocorrências, os ecrãs pendentes e a divisão das tarefas da Sprint 4.
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Domingas Antunes (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
