@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-AO">
+<html lang="pt-AO" data-perfil="{{ session.get('utilizador_perfil', 'direcao') }}" data-nome="{{ session.get('utilizador_nome', 'Utilizador') }}">
 <head>
 <meta charset="utf-8">
-<title>Utilizadores · Caderneta Digital</title>
+<title>Funcionários · Caderneta Digital</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%92%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,32 +23,182 @@
 <header class="top">
     <div class="in">
       <span class="logo"><i aria-hidden="true">C</i> Caderneta Digital</span>
-      <nav aria-label="Principal"><a href="alunos.html">Alunos</a><a href="turmas.html">Turmas</a><a href="ocorrencias.html">Ocorrências</a><a href="medidas.html">Medidas</a><a href="relatorios.html">Relatórios</a><a href="utilizadores.html" aria-current="page">Utilizadores</a></nav>
-      <a class="pill" href="index.html"><b aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b> Terminar sessão</a>
+      <nav aria-label="Principal"><a href="/alunos">Alunos</a><a href="/turmas">Turmas</a><a href="/ocorrencias">Ocorrências</a><a href="/medidas">Medidas</a><a href="/relatorios">Relatórios</a><a href="/utilizadores" aria-current="page">Funcionários</a></nav>
+      <a class="pill" href="/logout"><b aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b> Terminar sessão</a>
     </div>
   </header>
 <main id="conteudo" tabindex="-1">
-<div class="head"><div><h1>Funcionários</h1><p>A Direcção regista o pessoal. Os coordenadores são nomeados em Ano lectivo.</p></div><button class="btn" type="button" data-abrir="f-func">Registar funcionário</button></div>
-<div id="aviso" class="alert ok" role="status" hidden></div>
-<section class="formcard" id="f-func" hidden><h2>Novo funcionário</h2><form><div class="field"><label for="nome">Nome completo *</label><input id="nome" required ></div><div class="field"><label for="mail">E-mail institucional *</label><input id="mail" required type="email"></div><div class="two"><div class="field"><label for="cargo">Cargo *</label><select id="cargo" required><option value="">Seleccione</option><option>Professor</option><option>Secretário</option><option>Vigilante</option><option>Funcionário administrativo</option><option>Direcção</option></select></div><div class="field"><label for="pass">Palavra-passe inicial *</label><input id="pass" required type="password" minlength="8" autocomplete="new-password"></div></div><div class="field foto-campo">
-          <label for="foto">Fotografia (opcional)</label>
-          <div class="foto-linha">
-            <img class="foto-ver" alt="Pré-visualização da fotografia" hidden>
-            <input id="foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="foto-ajuda e-foto">
-            <button type="button" class="btn sec sm foto-tirar" hidden>Retirar</button>
-          </div>
-          <p class="note" id="foto-ajuda">JPG, PNG ou WebP, até 2 MB.</p>
-          <p class="err" id="e-foto" hidden></p>
-        </div><div class="actions"><button class="btn" type="submit">Registar</button><button class="btn sec" type="button" data-fechar>Cancelar</button></div></form></section>
-<div class="wrap"><table><thead><tr><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Cargo actual</th><th scope="col">Turmas</th></tr></thead><tbody id="tb-func"></tbody></table></div>
-<h2 class="sub-t">Professores sem turma</h2>
-<div class="wrap"><table><thead><tr><th scope="col">Professor</th><th scope="col">Enquadrar numa turma</th></tr></thead><tbody id="tb-sem"></tbody></table></div>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert {% if category == 'danger' %}err{% else %}ok{% endif %}" role="alert" style="margin-bottom: 1rem;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="head">
+    <div><h1>Funcionários</h1><p>A Direcção regista o pessoal. Os coordenadores são nomeados em Ano lectivo.</p></div>
+    <button class="btn" type="button" onclick="document.getElementById('f-func').hidden = false">Registar funcionário</button>
+  </div>
+
+  <section class="formcard" id="f-func" hidden>
+    <h2>Novo funcionário</h2>
+    <form method="POST" action="/utilizadores/novo">
+      <div class="field"><label for="nome">Nome completo *</label><input id="nome" name="nome" required></div>
+      <div class="field"><label for="mail">E-mail institucional *</label><input id="mail" name="mail" required type="email"></div>
+      <div class="two">
+        <div class="field">
+          <label for="cargo">Cargo *</label>
+          <select id="cargo" name="cargo" required>
+            <option value="">Seleccione</option>
+            <option value="Professor">Professor</option>
+            <option value="Coordenador de Turno">Coordenador de Turno</option>
+            <option value="Secretário">Secretário</option>
+            <option value="Vigilante">Vigilante</option>
+            <option value="Funcionário administrativo">Funcionário administrativo</option>
+            <option value="Direcção">Direcção</option>
+          </select>
+        </div>
+        <div class="field"><label for="pass">Palavra-passe inicial *</label><input id="pass" name="pass" required type="password" minlength="8" autocomplete="new-password"></div>
+      </div>
+      <div class="field foto-campo">
+        <label for="foto">Fotografia (opcional)</label>
+        <div class="foto-linha">
+          <img class="foto-ver" alt="Pré-visualização da fotografia" hidden>
+          <input id="foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="foto-ajuda e-foto">
+          <button type="button" class="btn sec sm foto-tirar" hidden>Retirar</button>
+        </div>
+        <p class="note" id="foto-ajuda">JPG, PNG ou WebP, até 2 MB.</p>
+        <p class="err" id="e-foto" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Registar</button>
+        <button class="btn sec" type="button" onclick="document.getElementById('f-func').hidden = true">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Nome</th>
+          <th scope="col">E-mail</th>
+          <th scope="col">Cargo actual</th>
+          <th scope="col">Turmas</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Acções</th>
+        </tr>
+      </thead>
+      <tbody id="tb-func">
+        {% for f in funcionarios %}
+        <tr>
+          <td data-label="Nome"><strong>{{ f.nome }}</strong></td>
+          <td data-label="E-mail">{{ f.identificador }}</td>
+          <td data-label="Cargo actual">
+            {% if f.perfil == 'coordenador' %}
+              <span class="badge">Coordenador</span>
+            {% else %}
+              {{ f.cargo }}
+            {% endif %}
+          </td>
+          <td data-label="Turmas">
+            {% if f.turmas_lecionadas %}
+              {{ f.turmas_lecionadas | map(attribute='codigo') | join(', ') }}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td data-label="Estado">
+            <span class="badge {% if not f.ativo %}off{% endif %}">{{ 'Activo' if f.ativo else 'Inactivo' }}</span>
+          </td>
+          <td data-label="Acções" style="display:flex; gap:6px;">
+            <button type="button" class="btn sec sm" onclick="abrirEdicaoFunc('{{ f.id }}', '{{ f.nome }}', '{{ f.identificador }}', '{{ f.cargo }}')">Editar</button>
+            {% if f.id != session.get('utilizador_id') %}
+              <form method="POST" action="/utilizadores/{{ f.id }}/alternar" style="margin:0;">
+                <button type="submit" class="btn sec sm">{{ 'Desactivar' if f.ativo else 'Activar' }}</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Secção Original Restaurada: Professores sem turma -->
+  <h2 class="sub-t">Professores sem turma</h2>
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Professor</th>
+          <th scope="col">Enquadrar numa turma</th>
+        </tr>
+      </thead>
+      <tbody id="tb-sem">
+        {% for prof in professores_sem_turma %}
+        <tr>
+          <td data-label="Professor">{{ prof.nome }}</td>
+          <td data-label="Enquadrar numa turma">
+            <form method="POST" action="/utilizadores/{{ prof.id }}/enquadrar" style="display:flex; gap:8px; align-items:center;">
+              <select name="turma_id" aria-label="Turma para {{ prof.nome }}" required>
+                <option value="">Escolher turma…</option>
+                {% for t in turmas %}
+                  <option value="{{ t.id }}">{{ t.codigo }} · {{ t.turno }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn sec sm">Atribuir</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="2">Todos os professores têm turma atribuída.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Janela Modal Nativa para Editar Funcionário -->
+  <dialog id="dlg-editar-func" aria-label="Editar Funcionário">
+    <form id="form-editar-func" method="POST">
+      <h2>Editar Funcionário</h2>
+      <div class="field"><label for="ed-f-nome">Nome completo *</label><input id="ed-f-nome" name="nome" required></div>
+      <div class="field"><label for="ed-f-mail">E-mail institucional *</label><input id="ed-f-mail" name="mail" type="email" required></div>
+      <div class="field">
+        <label for="ed-f-cargo">Cargo *</label>
+        <select id="ed-f-cargo" name="cargo" required>
+          <option value="Professor">Professor</option>
+          <option value="Coordenador de Turno">Coordenador de Turno</option>
+          <option value="Secretário">Secretário</option>
+          <option value="Vigilante">Vigilante</option>
+          <option value="Funcionário administrativo">Funcionário administrativo</option>
+          <option value="Direcção">Direcção</option>
+        </select>
+      </div>
+      <div class="field"><label for="ed-f-pass">Nova palavra-passe (deixe em branco para manter)</label><input id="ed-f-pass" name="pass" type="password" minlength="8"></div>
+      <div class="actions">
+        <button class="btn" type="submit">Guardar alterações</button>
+        <button class="btn sec" type="button" onclick="document.getElementById('dlg-editar-func').close()">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
 </main>
 </div>
 <script src="js/comum.js"></script>
 <script src="js/sessao.js"></script>
-<script src="js/ecras.js"></script>
 <script src="js/foto.js"></script>
-<script src="js/escola.js"></script>
+<script>
+  function abrirEdicaoFunc(id, nome, mail, cargo) {
+    document.getElementById('form-editar-func').action = '/utilizadores/' + id + '/editar';
+    document.getElementById('ed-f-nome').value = nome;
+    document.getElementById('ed-f-mail').value = mail;
+    document.getElementById('ed-f-cargo').value = cargo;
+    document.getElementById('ed-f-pass').value = '';
+    document.getElementById('dlg-editar-func').showModal();
+  }
+</script>
 </body>
 </html>

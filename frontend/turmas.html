@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-AO">
+<html lang="pt-AO" data-perfil="{{ session.get('utilizador_perfil', 'coordenador') }}" data-nome="{{ session.get('utilizador_nome', 'Utilizador') }}">
 <head>
 <meta charset="utf-8">
 <title>Turmas · Caderneta Digital</title>
@@ -22,23 +22,108 @@
 <header class="top">
     <div class="in">
       <span class="logo"><i aria-hidden="true">C</i> Caderneta Digital</span>
-      <nav aria-label="Principal"><a href="alunos.html">Alunos</a><a href="turmas.html" aria-current="page">Turmas</a><a href="ocorrencias.html">Ocorrências</a><a href="medidas.html">Medidas</a><a href="relatorios.html">Relatórios</a><a href="utilizadores.html">Utilizadores</a></nav>
-      <a class="pill" href="index.html"><b aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b> Terminar sessão</a>
+      <nav aria-label="Principal"><a href="/alunos">Alunos</a><a href="/turmas" aria-current="page">Turmas</a><a href="/ocorrencias">Ocorrências</a><a href="/medidas">Medidas</a><a href="/relatorios">Relatórios</a><a href="/utilizadores">Utilizadores</a></nav>
+      <a class="pill" href="/logout"><b aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b> Terminar sessão</a>
     </div>
   </header>
 <main id="conteudo" tabindex="-1">
-<div class="head"><div><h1>Turmas</h1><p id="sub">Turmas do ano lectivo.</p></div><button class="btn" type="button" data-abrir="f-tur">Registar turma</button></div>
-<div id="aviso" class="alert ok" role="status" hidden></div>
-<section class="formcard" id="f-tur" hidden><h2>Nova turma</h2><form><div class="field"><label for="cod">Código *</label><input id="cod" required placeholder="Ex.: INF-10B-M"></div><div class="field"><label for="curso">Curso *</label><select id="curso" required><option value="">Seleccione</option><option>Informática</option><option>Electricidade</option><option>Mecânica</option></select></div><div class="two"><div class="field"><label for="classe">Classe *</label><select id="classe" required><option value="">Seleccione</option><option>10.ª</option><option>11.ª</option><option>12.ª</option><option>13.ª</option></select></div><div class="field"><label for="turno">Turno * (só os activos)</label><select id="turno" required></select></div></div><div class="actions"><button class="btn" type="submit">Guardar turma</button><button class="btn sec" type="button" data-fechar>Cancelar</button></div></form></section>
-<label class="turno"><input type="checkbox" id="removidas"> Mostrar removidas</label>
-<div class="wrap"><table><thead><tr><th scope="col">Código</th><th scope="col">Curso</th><th scope="col">Classe</th><th scope="col">Turno</th><th scope="col">Professores</th><th scope="col">Estado</th><th scope="col">Acções</th></tr></thead><tbody id="tb-turmas"></tbody></table></div>
+  <!-- Mensagens de Alerta do Backend Flask -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert {% if category == 'danger' or category == 'warning' %}err{% else %}ok{% endif %}" role="alert" style="margin-bottom: 1rem;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="head">
+    <div><h1>Turmas</h1><p id="sub">Turmas do ano lectivo.</p></div>
+    {% if session.get('utilizador_perfil') in ('direcao', 'coordenador') %}
+      <button class="btn" type="button" onclick="document.getElementById('f-tur').hidden = false">Registar turma</button>
+    {% endif %}
+  </div>
+
+  <!-- Formulário Nova Turma conectado ao Flask (POST /turmas/nova) -->
+  <section class="formcard" id="f-tur" hidden>
+    <h2>Nova turma</h2>
+    <form method="POST" action="/turmas/nova">
+      <div class="field">
+        <label for="cod">Código *</label>
+        <input id="cod" name="cod" required placeholder="Ex.: INF-10B-M">
+      </div>
+      <div class="field">
+        <label for="curso">Curso *</label>
+        <select id="curso" name="curso" required>
+          <option value="">Seleccione</option>
+          {% for c in cursos %}
+            <option value="{{ c.nome }}">{{ c.nome }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="classe">Classe *</label>
+          <select id="classe" name="classe" required>
+            <option value="">Seleccione</option>
+            <option value="10.ª">10.ª</option>
+            <option value="11.ª">11.ª</option>
+            <option value="12.ª">12.ª</option>
+            <option value="13.ª">13.ª</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="turno">Turno *</label>
+          <select id="turno" name="turno" required>
+            <option value="">Seleccione</option>
+            <option value="Manhã">Manhã</option>
+            <option value="Tarde">Tarde</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Guardar turma</button>
+        <button class="btn sec" type="button" onclick="document.getElementById('f-tur').hidden = true">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Código</th>
+          <th scope="col">Curso</th>
+          <th scope="col">Classe</th>
+          <th scope="col">Turno</th>
+          <th scope="col">Ano Lectivo</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Acções</th>
+        </tr>
+      </thead>
+      <tbody id="tb-turmas">
+        {% for t in turmas %}
+        <tr>
+          <td data-label="Código"><strong>{{ t.codigo }}</strong></td>
+          <td data-label="Curso">{{ t.curso.nome }}</td>
+          <td data-label="Classe">{{ t.classe }}</td>
+          <td data-label="Turno">{{ t.turno }}</td>
+          <td data-label="Ano Lectivo">{{ t.ano_letivo }}</td>
+          <td data-label="Estado"><span class="badge {% if not t.ativo %}off{% endif %}">{{ 'Activa' if t.ativo else 'Inactiva' }}</span></td>
+          <td data-label="Acções">
+            <a class="btn sec sm" href="/alunos?ft={{ t.codigo }}">Ver alunos ({{ t.alunos|length }})</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;">Nenhuma turma registada.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </main>
 </div>
 <script src="js/comum.js"></script>
 <script src="js/sessao.js"></script>
-<script src="js/ecras.js"></script>
-<script src="js/dados.js"></script>
-<script src="js/menu.js"></script>
-<script src="js/escola.js"></script>
 </body>
 </html>

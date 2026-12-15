@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-AO">
+<html lang="pt-AO" data-perfil="{{ session.get('utilizador_perfil', 'coordenador') }}" data-nome="{{ session.get('utilizador_nome', 'Utilizador') }}">
 <head>
 <meta charset="utf-8">
 <title>Alunos · Caderneta Digital</title>
@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/componentes.css">
 <link rel="stylesheet" href="css/paginas-internas.css">
+<link rel="stylesheet" href="css/registo.css">
 <link rel="stylesheet" href="css/responsivo.css">
 <script src="js/tema.js"></script>
 <link rel="stylesheet" href="css/sessao.css">
@@ -21,41 +22,147 @@
 <header class="top">
     <div class="in">
       <span class="logo"><i aria-hidden="true">C</i> Caderneta Digital</span>
-      <nav aria-label="Principal"><a href="alunos.html" aria-current="page">Alunos</a><a href="turmas.html">Turmas</a><a href="ocorrencias.html">Ocorrências</a><a href="medidas.html">Medidas</a><a href="relatorios.html">Relatórios</a><a href="utilizadores.html">Utilizadores</a></nav>
-      <a class="pill" href="index.html"><b aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b> Terminar sessão</a>
+      <nav aria-label="Principal"><a href="/alunos" aria-current="page">Alunos</a><a href="/turmas">Turmas</a><a href="/ocorrencias">Ocorrências</a><a href="/medidas">Medidas</a><a href="/relatorios">Relatórios</a><a href="/utilizadores">Utilizadores</a></nav>
+      <a class="pill" href="/logout"><b aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b> Terminar sessão</a>
     </div>
   </header>
 <main id="conteudo" tabindex="-1">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {% if category == 'danger' %}err{% else %}ok{% endif %}" role="alert" style="margin-bottom: 1rem;">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
     <section aria-labelledby="t-alunos">
       <div class="head">
         <div><h1 id="t-alunos">Alunos</h1><p>Consulte e procure os alunos do seu turno.</p></div>
-        <a class="btn" href="registo.html">Registar aluno</a>
+        {% if session.get('utilizador_perfil') in ('direcao', 'coordenador') %}
+          <a class="btn" href="/registo">Registar aluno</a>
+        {% endif %}
       </div>
-      <form class="tools" role="search" aria-label="Filtrar alunos" onsubmit="return false">
-        <div class="field"><label for="q">Procurar por nome ou n.º de processo</label><input id="q" type="search" placeholder="Ex.: Mateus ou 2026/0142"></div>
-        <div class="field"><label for="ft">Turma</label>
-          <select id="ft"><option value="">Todas</option><option>INF-10A-M</option><option>INF-11A-M</option><option>ELE-10B-T</option><option>MEC-12A-T</option></select></div>
-        <div class="field"><label for="fe">Estado</label>
-          <select id="fe"><option value="">Todos</option><option>Activo</option><option>Inactivo</option></select></div>
+
+      <form class="tools" role="search" aria-label="Filtrar alunos" method="GET" action="/alunos">
+        <div class="field">
+          <label for="q">Procurar por nome ou n.º de processo</label>
+          <input id="q" name="q" type="search" value="{{ termo or '' }}" placeholder="Ex.: Mateus ou 2026/0142">
+        </div>
+        <div class="field">
+          <label for="ft">Turma</label>
+          <select id="ft" name="ft" onchange="this.form.submit()">
+            <option value="">Todas</option>
+            {% for t in turmas %}
+              <option value="{{ t.codigo }}" {% if filtro_turma == t.codigo %}selected{% endif %}>{{ t.codigo }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="fe">Estado</label>
+          <select id="fe" name="fe" onchange="this.form.submit()">
+            <option value="Activo" {% if filtro_estado != 'Inactivo' %}selected{% endif %}>Activos</option>
+            <option value="Inactivo" {% if filtro_estado == 'Inactivo' %}selected{% endif %}>Inactivos</option>
+          </select>
+        </div>
+        <div class="field" style="display:flex; align-items:flex-end;">
+          <button type="submit" class="btn sec">Filtrar</button>
+        </div>
       </form>
-      <p class="count" id="count" role="status" aria-live="polite"></p>
+
+      <p class="count" id="count" role="status" aria-live="polite">
+        {{ alunos|length }} {{ 'aluno encontrado' if alunos|length == 1 else 'alunos encontrados' }}
+      </p>
+
       <div class="wrap">
         <table id="tb-alunos">
           <caption class="vh">Lista de alunos</caption>
-          <thead><tr><th scope="col">N.º de processo</th><th scope="col">Nome completo</th><th scope="col">Turma</th><th scope="col">Género</th><th scope="col">Estado</th><th scope="col">Acções</th></tr></thead>
-          <tbody></tbody>
+          <thead>
+            <tr>
+              <th scope="col">N.º de processo</th>
+              <th scope="col">Nome completo</th>
+              <th scope="col">Turma</th>
+              <th scope="col">Género</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acções</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for a in alunos %}
+            <tr>
+              <td data-label="N.º de processo">{{ a.numero_processo }}</td>
+              <td data-label="Nome">{{ a.nome_completo }}</td>
+              <td data-label="Turma">{{ a.turma.codigo }}</td>
+              <td data-label="Género">{{ 'Masculino' if a.genero == 'M' else ('Feminino' if a.genero == 'F' else '—') }}</td>
+              <td data-label="Estado">
+                <span class="badge {% if not a.ativo %}off{% endif %}">{{ 'Activo' if a.ativo else 'Inactivo' }}</span>
+              </td>
+              <td data-label="Acções" style="display:flex; gap:6px;">
+                <a class="btn sec sm" href="/historico?aluno_id={{ a.id }}">Histórico</a>
+                {% if session.get('utilizador_perfil') in ('direcao', 'coordenador') %}
+                  <button type="button" class="btn sec sm" onclick="abrirEdicaoAluno('{{ a.id }}', '{{ a.numero_processo }}', '{{ a.nome_completo }}', '{{ a.turma_id }}', '{{ a.genero or 'M' }}')">Editar</button>
+                  <form method="POST" action="/alunos/{{ a.id }}/alternar" style="margin:0;">
+                    <button type="submit" class="btn sec sm">{{ 'Desactivar' if a.ativo else 'Activar' }}</button>
+                  </form>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
         </table>
       </div>
-<p class="empty" id="vazio" hidden>Nenhum aluno encontrado. Limpe a pesquisa ou mude os filtros.</p>
-      <nav class="pager" aria-label="Paginação"><span>Página 1 de 1</span><span><button class="btn sec sm" disabled>Anterior</button> <button class="btn sec sm" disabled>Seguinte</button></span></nav>
+
+      {% if not alunos %}
+        <p class="empty" id="vazio">Nenhum aluno encontrado. Limpe a pesquisa ou mude os filtros.</p>
+      {% endif %}
+
+      <nav class="pager" aria-label="Paginação">
+        <span>Página 1 de 1</span>
+        <span><button class="btn sec sm" disabled>Anterior</button> <button class="btn sec sm" disabled>Seguinte</button></span>
+      </nav>
     </section>
+
+    <!-- Janela Modal Nativa para Editar Aluno -->
+    <dialog id="dlg-editar-aluno" aria-label="Editar Aluno">
+      <form id="form-editar-aluno" method="POST">
+        <h2>Editar Aluno</h2>
+        <div class="field"><label for="ed-a-proc">N.º de processo *</label><input id="ed-a-proc" name="proc" required></div>
+        <div class="field"><label for="ed-a-nome">Nome completo *</label><input id="ed-a-nome" name="nome" required></div>
+        <div class="two">
+          <div class="field">
+            <label for="ed-a-turma">Turma *</label>
+            <select id="ed-a-turma" name="turma_id" required>
+              {% for t in turmas %}<option value="{{ t.id }}">{{ t.codigo }} · {{ t.nome }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="ed-a-gen">Género *</label>
+            <select id="ed-a-gen" name="gen" required>
+              <option value="M">Masculino</option>
+              <option value="F">Feminino</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Guardar alterações</button>
+          <button class="btn sec" type="button" onclick="document.getElementById('dlg-editar-aluno').close()">Cancelar</button>
+        </div>
+      </form>
+    </dialog>
 </main>
 </div>
 <script src="js/comum.js"></script>
 <script src="js/sessao.js"></script>
-<script src="js/dados.js"></script>
-<script src="js/escola.js"></script>
-<script src="js/menu.js"></script>
-<script src="js/alunos.js"></script>
+<script>
+  function abrirEdicaoAluno(id, proc, nome, turmaId, gen) {
+    document.getElementById('form-editar-aluno').action = '/alunos/' + id + '/editar';
+    document.getElementById('ed-a-proc').value = proc;
+    document.getElementById('ed-a-nome').value = nome;
+    document.getElementById('ed-a-turma').value = turmaId;
+    document.getElementById('ed-a-gen').value = gen;
+    document.getElementById('dlg-editar-aluno').showModal();
+  }
+</script>
 </body>
 </html>
