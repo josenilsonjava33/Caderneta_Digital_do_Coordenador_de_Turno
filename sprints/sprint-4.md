@@ -48,9 +48,9 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
 ### Dia 2 (15 de Dezembro de 2026)
 
 - **Luciano Eduardo (Product Owner / Developer):**
-  - **O que fiz:*.*
-  - **O que vou fazer:*.*
-  - **Impedimentos:*.*
+  - **O que fiz:*.* Iniciei o levantamento dos cenários de teste e critérios de validação para as funcionalidades em desenvolvimento.
+  - **O que vou fazer:*.* Concluir os cenários de teste e validar os fluxos da sprint assim que as partes correspondentes estiverem prontas.
+  - **Impedimentos:*.* Nenhum registado até ao momento.
 
 - **Josenilson António (Scrum Master / Developer):**
   - **O que fiz:** 
