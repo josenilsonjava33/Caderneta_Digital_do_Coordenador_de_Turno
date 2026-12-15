@@ -1,0 +1,71 @@
+-- ============================================================================
+-- PROJETO: Caderneta Digital do Coordenador de Turno
+-- SPRINT: Sprint 4
+-- RESPONSÁVEL: Domingas Neto (Developer / Database)
+-- DESCRIÇÃO: Modelagem relacional das tabelas medidas, contactos_encarregados,
+--            reunioes e ajuste na tabela alunos (RU05, RU08, RU09, RU10 / RF04, RF07, RF08)
+-- SGBD: PostgreSQL (Neon)
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 1. Tabela `medidas` (Atende RU08 / RF07)
+-- Regista as decisões tomadas após uma ocorrência e acompanha o estado de cumprimento
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.medidas (
+    id SERIAL PRIMARY KEY,
+    ocorrencia_id INTEGER NOT NULL REFERENCES public.ocorrencias(id) ON DELETE CASCADE,
+    aluno_id INTEGER NOT NULL REFERENCES public.alunos(id) ON DELETE RESTRICT,
+    descricao TEXT NOT NULL,                           -- Medida ou decisão aplicada
+    prazo DATE NOT NULL,                               -- Data limite para cumprimento
+    estado VARCHAR(30) NOT NULL DEFAULT 'Por cumprir' CHECK (
+        estado IN ('Por cumprir', 'Cumprida', 'Em atraso', 'Não cumprida')
+    ),
+    criado_em TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_medidas_aluno ON public.medidas(aluno_id);
+CREATE INDEX IF NOT EXISTS idx_medidas_estado ON public.medidas(estado);
+
+-- ----------------------------------------------------------------------------
+-- 2. Tabela `contactos_encarregados` (Atende RU05, RU09 / RF04, RF08)
+-- Regista os contactos telefónicos, presenciais ou por mensagem com os encarregados
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.contactos_encarregados (
+    id SERIAL PRIMARY KEY,
+    aluno_id INTEGER NOT NULL REFERENCES public.alunos(id) ON DELETE CASCADE,
+    registado_por_id INTEGER NOT NULL REFERENCES public.utilizadores(id) ON DELETE RESTRICT,
+    data_contacto DATE NOT NULL,
+    meio VARCHAR(40) NOT NULL CHECK (
+        meio IN ('Chamada', 'Mensagem', 'Presencial')
+    ),
+    resumo TEXT NOT NULL,                              -- Resumo da conversa com o encarregado
+    criado_em TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_contactos_aluno ON public.contactos_encarregados(aluno_id);
+
+-- ----------------------------------------------------------------------------
+-- 3. Tabela `reunioes` (Atende RU09 / RF08)
+-- Regista o agendamento e o resultado das reuniões presenciais com os encarregados
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.reunioes (
+    id SERIAL PRIMARY KEY,
+    aluno_id INTEGER NOT NULL REFERENCES public.alunos(id) ON DELETE CASCADE,
+    organizado_por_id INTEGER NOT NULL REFERENCES public.utilizadores(id) ON DELETE RESTRICT,
+    data_reuniao DATE NOT NULL,
+    hora TIME NOT NULL,
+    assunto TEXT NOT NULL,
+    estado VARCHAR(30) NOT NULL DEFAULT 'Agendada' CHECK (
+        estado IN ('Agendada', 'Realizada', 'Cancelada')
+    ),
+    criado_em TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_reunioes_aluno ON public.reunioes(aluno_id);
+
+-- ----------------------------------------------------------------------------
+-- 4. Ajuste na tabela `alunos` (Para o Histórico — RU10)
+-- Colunas de apoio para exibição do encarregado na ficha do aluno (historico.html)
+-- ----------------------------------------------------------------------------
+ALTER TABLE public.alunos ADD COLUMN IF NOT EXISTS nome_encarregado VARCHAR(150) DEFAULT 'Por registar';
+ALTER TABLE public.alunos ADD COLUMN IF NOT EXISTS telefone_encarregado VARCHAR(30);
