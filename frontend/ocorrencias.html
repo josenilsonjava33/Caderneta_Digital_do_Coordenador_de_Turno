@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-AO">
+<html lang="pt-AO" data-perfil="{{ session.get('utilizador_perfil', 'coordenador') }}" data-nome="{{ session.get('utilizador_nome', 'Utilizador') }}">
 <head>
 <meta charset="utf-8">
 <title>Ocorrências · Caderneta Digital</title>
@@ -22,18 +22,332 @@
 <header class="top">
     <div class="in">
       <span class="logo"><i aria-hidden="true">C</i> Caderneta Digital</span>
-      <nav aria-label="Principal"><a href="alunos.html">Alunos</a><a href="turmas.html">Turmas</a><a href="ocorrencias.html" aria-current="page">Ocorrências</a><a href="medidas.html">Medidas</a><a href="relatorios.html">Relatórios</a><a href="utilizadores.html">Utilizadores</a></nav>
-      <a class="pill" href="index.html"><b aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b> Terminar sessão</a>
+      <nav aria-label="Principal"><a href="/alunos">Alunos</a><a href="/turmas">Turmas</a><a href="/ocorrencias" aria-current="page">Ocorrências</a><a href="/medidas">Medidas</a><a href="/relatorios">Relatórios</a><a href="/utilizadores">Funcionários</a></nav>
+      <a class="pill" href="/logout"><b aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b> Terminar sessão</a>
     </div>
   </header>
 <main id="conteudo" tabindex="-1">
-<div class="head"><div><h1>Ocorrências</h1><p>Área do Coordenador de turno: registe o que aconteceu, quem esteve envolvido e quem testemunhou.</p></div><button class="btn" type="button" data-abrir="f-oc">Registar ocorrência</button></div><section class="formcard" id="f-oc" hidden><h2>Nova ocorrência</h2><div class="alert" role="alert" hidden></div><form novalidate data-req="data grav tipo envolvidos desc"><div class="two"><div class="field"><label for="data">Data e hora *</label><input id="data" type="datetime-local" aria-describedby="e-data" ><p class="err" id="e-data" hidden></p></div><div class="field"><label for="grav">Gravidade *</label><select id="grav" aria-describedby="e-grav"><option value="">Seleccione</option><option>Leve</option><option>Grave</option><option>Muito grave</option></select><p class="err" id="e-grav" hidden></p></div></div><div class="field"><label for="tipo">Tipo *</label><select id="tipo" aria-describedby="e-tipo"><option value="">Seleccione</option><option>Atraso</option><option>Indisciplina</option><option>Falta de respeito</option><option>Agressão</option><option>Uso indevido de telemóvel</option><option>Danos materiais</option></select><p class="err" id="e-tipo" hidden></p></div><div class="field"><label for="local">Local</label><input id="local" type="text" aria-describedby="e-local" placeholder="Ex.: pátio"><p class="err" id="e-local" hidden></p></div><fieldset class="checks" id="envolvidos" aria-describedby="e-envolvidos"><legend>Alunos envolvidos *</legend><div class="procura"><input id="qa" type="search" autocomplete="off" placeholder="Escreva o nome ou o n.º de processo" aria-label="Procurar aluno por nome ou n.º de processo"><select id="qt" aria-label="Filtrar por turma"><option value="">Todas as turmas</option><option>INF-10A-M</option><option>INF-11A-M</option><option>ELE-10B-T</option><option>MEC-12A-T</option></select></div><ul id="resultados" aria-label="Resultados"></ul><p id="info" class="note" role="status"></p><p id="escolhidos" role="status">Nenhum aluno escolhido.</p><div id="sel"></div><p class="err" id="e-envolvidos" hidden></p></fieldset><div class="field"><label for="desc">Descrição detalhada *</label><textarea id="desc" rows="3" aria-describedby="e-desc"></textarea><p class="err" id="e-desc" hidden></p></div><div class="field"><label for="test">Testemunhas e intervenientes</label><input id="test" type="text" aria-describedby="e-test" placeholder="Ex.: um professor e um funcionário"><p class="err" id="e-test" hidden></p></div><div class="actions"><button class="btn" type="submit">Guardar ocorrência</button><button class="btn sec" type="button" data-fechar>Cancelar</button></div></form></section><div class="tools"><div class="field"><label for="q">Procurar</label><input id="q" type="search" data-filtro></div><div class="field"><label for="f0">Gravidade</label><select id="f0" data-filtro><option value="">Todos</option><option>Leve</option><option>Grave</option><option>Muito grave</option></select></div><div class="field"><label for="f1">Turma</label><select id="f1" data-filtro><option value="">Todos</option><option>INF-10A-M</option><option>INF-11A-M</option><option>ELE-10B-T</option><option>MEC-12A-T</option></select></div></div><div class="wrap"><table><thead><tr><th scope="col">Data</th><th scope="col">Alunos</th><th scope="col">Turma</th><th scope="col">Tipo</th><th scope="col">Gravidade</th><th scope="col">Registada por</th><th scope="col">Acções</th></tr></thead><tbody><tr><td data-label="Data">10/12/2026</td><td data-label="Alunos"><a href="historico.html?p=2026/0142">Mateus Kiala Domingos</a>, Rui Manuel Bumba</td><td data-label="Turma">INF-10A-M, ELE-10B-T</td><td data-label="Tipo">Agressão verbal</td><td data-label="Gravidade"><span class="badge warn">Grave</span></td><td data-label="Registada por">Carlos Mbala</td><td data-label="Acções"><a class="btn sec sm" href="medidas.html">Ver medidas</a></td></tr><tr><td data-label="Data">08/12/2026</td><td data-label="Alunos"><a href="historico.html?p=2026/0143">Luzia Fernandes Cambuta</a></td><td data-label="Turma">INF-10A-M</td><td data-label="Tipo">Atraso</td><td data-label="Gravidade"><span class="badge off">Leve</span></td><td data-label="Registada por">Carlos Mbala</td><td data-label="Acções"><a class="btn sec sm" href="medidas.html">Ver medidas</a></td></tr><tr><td data-label="Data">03/12/2026</td><td data-label="Alunos"><a href="historico.html?p=2026/0098">Tomás Ngola Gaspar</a></td><td data-label="Turma">INF-11A-M</td><td data-label="Tipo">Uso indevido de telemóvel</td><td data-label="Gravidade"><span class="badge off">Leve</span></td><td data-label="Registada por">Carlos Mbala</td><td data-label="Acções"><a class="btn sec sm" href="medidas.html">Ver medidas</a></td></tr></tbody></table></div>
-<p class="empty" id="vazio" role="status" hidden>Nenhum resultado. Mude os filtros.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert {% if category == 'danger' %}err{% else %}ok{% endif %}" role="alert" style="margin-bottom: 1rem;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="head">
+    <div><h1>Ocorrências</h1><p>Área do Coordenador de turno: registe o que aconteceu, quem esteve envolvido e o papel de cada aluno.</p></div>
+    {% if session.get('utilizador_perfil') in ('direcao', 'coordenador') %}
+      <button class="btn" type="button" onclick="document.getElementById('f-oc').hidden = false">Registar ocorrência</button>
+    {% endif %}
+  </div>
+
+  <!-- Formulário de Nova Ocorrência ligado ao Flask (POST /ocorrencias/nova) -->
+  <section class="formcard" id="f-oc" hidden>
+    <h2>Nova ocorrência</h2>
+    <form method="POST" action="/ocorrencias/nova" onsubmit="return validarOcorrencia()">
+      <div class="two">
+        <div class="field">
+          <label for="data">Data e hora do acontecimento *</label>
+          <input id="data" name="ocorrido_em" type="datetime-local" required>
+        </div>
+        <div class="field">
+          <label for="tipo">Tipo de ocorrência *</label>
+          <select id="tipo" name="tipo" required>
+            <option value="">Seleccione</option>
+            <option value="Atraso">Atraso</option>
+            <option value="Indisciplina">Indisciplina</option>
+            <option value="Conflito">Conflito / Discussão</option>
+            <option value="Falta de respeito">Falta de respeito</option>
+            <option value="Uso indevido de telemóvel">Uso indevido de telemóvel</option>
+            <option value="Danos materiais">Danos materiais</option>
+            <option value="Elogio">Elogio</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Seletor Interativo de Múltiplos Alunos (N:M) -->
+      <fieldset class="checks" id="envolvidos">
+        <legend>Alunos envolvidos (pode associar vários de turmas diferentes) *</legend>
+        <div class="procura">
+          <input id="qa" type="search" autocomplete="off" placeholder="Escreva o nome ou o n.º de processo do aluno..." aria-label="Procurar aluno">
+          <select id="qt" aria-label="Filtrar por turma">
+            <option value="">Todas as turmas</option>
+            {% for t in turmas %}
+              <option value="{{ t.codigo }}">{{ t.codigo }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <ul id="resultados" aria-label="Resultados da pesquisa"></ul>
+        <p id="info" class="note" role="status">Comece a escrever o nome do aluno para o adicionar.</p>
+        <p id="escolhidos" role="status">Nenhum aluno escolhido.</p>
+        <div id="sel"></div>
+        <p class="err" id="e-envolvidos" hidden>Escolha pelo menos um aluno para a ocorrência.</p>
+      </fieldset>
+
+      <div class="two">
+        <div class="field">
+          <label for="papel">Papel predominante dos alunos</label>
+          <select id="papel" name="papel">
+            <option value="Envolvido">Envolvido</option>
+            <option value="Testemunha">Testemunha</option>
+            <option value="Atingido">Atingido</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="observacao">Nota ou testemunhas presentes</label>
+          <input id="observacao" name="observacao" type="text" placeholder="Ex.: Presenciado pelo Prof. Baptista no intervalo">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="desc">Descrição detalhada dos acontecimentos *</label>
+        <textarea id="desc" name="descricao" rows="3" required placeholder="Relate claramente o que aconteceu..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">Guardar ocorrência</button>
+        <button class="btn sec" type="button" onclick="document.getElementById('f-oc').hidden = true">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Barra de Pesquisa e Filtros de Ocorrências -->
+  <form class="tools" method="GET" action="/ocorrencias">
+    <div class="field">
+      <label for="q">Procurar na descrição ou aluno</label>
+      <input id="q" name="q" type="search" value="{{ termo or '' }}" placeholder="Ex.: conflito, Mateus...">
+    </div>
+    <div class="field">
+      <label for="f_estado">Estado</label>
+      <select id="f_estado" name="estado" onchange="this.form.submit()">
+        <option value="">Todos</option>
+        <option value="Aberta" {% if filtro_estado == 'Aberta' %}selected{% endif %}>Aberta</option>
+        <option value="Em acompanhamento" {% if filtro_estado == 'Em acompanhamento' %}selected{% endif %}>Em acompanhamento</option>
+        <option value="Resolvida" {% if filtro_estado == 'Resolvida' %}selected{% endif %}>Resolvida</option>
+      </select>
+    </div>
+    <div class="field" style="display:flex; align-items:flex-end;">
+      <button type="submit" class="btn sec">Filtrar</button>
+    </div>
+  </form>
+
+  <label class="turno" style="margin-bottom: 1rem; display:inline-block;">
+    <input type="checkbox" {% if mostrar_inactivas %}checked{% endif %} onchange="location.href='/ocorrencias' + (this.checked ? '?inactivas=1' : '')"> Mostrar ocorrências anuladas
+  </label>
+
+  <!-- Tabela de Ocorrências Reais do PostgreSQL -->
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Data</th>
+          <th scope="col">Tipo</th>
+          <th scope="col">Alunos Envolvidos</th>
+          <th scope="col">Descrição</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Registada por</th>
+          <th scope="col">Acções</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for oc in ocorrencias %}
+        <tr>
+          <td data-label="Data">{{ oc.ocorrido_em.strftime('%d/%m/%Y %H:%M') }}</td>
+          <td data-label="Tipo"><strong>{{ oc.tipo }}</strong></td>
+          <td data-label="Alunos">
+            {% for assoc in oc.alunos_envolvidos %}
+              <span class="badge" style="margin:2px; display:inline-block;">
+                {{ assoc.aluno.nome_completo }} ({{ assoc.aluno.turma.codigo }}) · {{ assoc.papel }}
+              </span>
+            {% endfor %}
+          </td>
+          <td data-label="Descrição">
+            {{ oc.descricao }}
+            {% if oc.alunos_envolvidos and oc.alunos_envolvidos[0].observacao %}
+              <br><small style="opacity:0.75;">Obs/Testemunhas: {{ oc.alunos_envolvidos[0].observacao }}</small>
+            {% endif %}
+          </td>
+          <td data-label="Estado">
+            {% if not oc.ativo %}
+              <span class="badge off">Anulada</span>
+            {% else %}
+              <span class="badge {% if oc.estado == 'Aberta' %}warn{% elif oc.estado == 'Resolvida' %}{% else %}off{% endif %}">
+                {{ oc.estado }}
+              </span>
+            {% endif %}
+          </td>
+          <td data-label="Registada por">{{ oc.registado_por.nome }}</td>
+          <td data-label="Acções" style="display:flex; gap:6px;">
+            <button type="button" class="btn sec sm"
+              data-id="{{ oc.id }}"
+              data-tipo="{{ oc.tipo }}"
+              data-estado="{{ oc.estado }}"
+              data-data="{{ oc.ocorrido_em.strftime('%Y-%m-%dT%H:%M') }}"
+              data-desc="{{ oc.descricao }}"
+              onclick="abrirEdicaoOc(this)">Editar</button>
+            <form method="POST" action="/ocorrencias/{{ oc.id }}/alternar" style="margin:0;" onsubmit="return {% if oc.ativo %}confirm('Anular esta ocorrência? Ela sairá da lista activa, mantendo o registo na base de dados.'){% else %}true{% endif %};">
+              <button type="submit" class="btn sec sm">{{ 'Anular' if oc.ativo else 'Reactivar' }}</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;">Nenhuma ocorrência registada até ao momento.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Janela Modal Nativa para Editar Ocorrência -->
+  <dialog id="dlg-editar-oc" aria-label="Editar Ocorrência">
+    <form id="form-editar-oc" method="POST">
+      <h2>Editar Ocorrência</h2>
+      <div class="two">
+        <div class="field">
+          <label for="ed-oc-data">Data e hora *</label>
+          <input id="ed-oc-data" name="ocorrido_em" type="datetime-local" required>
+        </div>
+        <div class="field">
+          <label for="ed-oc-tipo">Tipo *</label>
+          <select id="ed-oc-tipo" name="tipo" required>
+            <option value="Atraso">Atraso</option>
+            <option value="Indisciplina">Indisciplina</option>
+            <option value="Conflito">Conflito</option>
+            <option value="Falta de respeito">Falta de respeito</option>
+            <option value="Uso indevido de telemóvel">Uso indevido de telemóvel</option>
+            <option value="Danos materiais">Danos materiais</option>
+            <option value="Elogio">Elogio</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="ed-oc-estado">Estado *</label>
+        <select id="ed-oc-estado" name="estado" required>
+          <option value="Aberta">Aberta</option>
+          <option value="Em acompanhamento">Em acompanhamento</option>
+          <option value="Resolvida">Resolvida</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ed-oc-desc">Descrição detalhada *</label>
+        <textarea id="ed-oc-desc" name="descricao" rows="4" required></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Guardar alterações</button>
+        <button class="btn sec" type="button" onclick="document.getElementById('dlg-editar-oc').close()">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
 </main>
 </div>
+
 <script src="js/comum.js"></script>
 <script src="js/sessao.js"></script>
-<script src="js/dados.js"></script>
-<script src="js/ecras.js"></script>
+<script>
+  function abrirEdicaoOc(btn) {
+    document.getElementById('form-editar-oc').action = '/ocorrencias/' + btn.dataset.id + '/editar';
+    document.getElementById('ed-oc-data').value = btn.dataset.data;
+    document.getElementById('ed-oc-tipo').value = btn.dataset.tipo;
+    document.getElementById('ed-oc-estado').value = btn.dataset.estado;
+    document.getElementById('ed-oc-desc').value = btn.dataset.desc;
+    document.getElementById('dlg-editar-oc').showModal();
+  }
+
+  var alunosReais = [
+    {% for a in alunos %}
+      { id: "{{ a.id }}", proc: "{{ a.numero_processo }}", nome: "{{ a.nome_completo }}", turma: "{{ a.turma.codigo }}" },
+    {% endfor %}
+  ];
+
+  var qa = document.getElementById('qa');
+  var qt = document.getElementById('qt');
+  var lista = document.getElementById('resultados');
+  var sel = document.getElementById('sel');
+  var escolhidosTxt = document.getElementById('escolhidos');
+  var infoTxt = document.getElementById('info');
+  var selecionadosIds = [];
+
+  function norm(t) {
+    return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+
+  function atualizarContador() {
+    var n = selecionadosIds.length;
+    escolhidosTxt.textContent = n ? n + (n === 1 ? " aluno escolhido" : " alunos escolhidos") : "Nenhum aluno escolhido.";
+    document.getElementById('e-envolvidos').hidden = true;
+  }
+
+  function adicionarChip(aluno) {
+    if (selecionadosIds.indexOf(aluno.id) >= 0) return;
+    selecionadosIds.push(aluno.id);
+
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip';
+    chip.textContent = aluno.nome + " · " + aluno.turma + "  ✕";
+
+    var hiddenInput = document.createElement('input');
+    hiddenInput.type = 'hidden';
+    hiddenInput.name = 'alunos_ids';
+    hiddenInput.value = aluno.id;
+    chip.appendChild(hiddenInput);
+
+    chip.addEventListener('click', function () {
+      selecionadosIds = selecionadosIds.filter(function (id) { return id !== aluno.id; });
+      chip.remove();
+      atualizarContador();
+      procurarAlunos();
+    });
+
+    sel.appendChild(chip);
+    qa.value = '';
+    atualizarContador();
+    procurarAlunos();
+    qa.focus();
+  }
+
+  function procurarAlunos() {
+    var texto = norm(qa.value.trim());
+    var turma = qt.value;
+    lista.innerHTML = '';
+
+    if (!texto && !turma) {
+      infoTxt.textContent = "Comece a escrever o nome do aluno ou filtre por turma.";
+      return;
+    }
+
+    var achados = alunosReais.filter(function (a) {
+      return selecionadosIds.indexOf(a.id) < 0 &&
+             (!turma || a.turma === turma) &&
+             (!texto || norm(a.proc + " " + a.nome).indexOf(texto) >= 0);
+    });
+
+    achados.forEach(function (a) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = "+ " + a.nome + " · " + a.turma + " (" + a.proc + ")";
+      b.addEventListener('click', function () { adicionarChip(a); });
+      li.appendChild(b);
+      lista.appendChild(li);
+    });
+
+    infoTxt.textContent = achados.length ? achados.length + " aluno(s) encontrado(s)" : "Nenhum aluno encontrado.";
+  }
+
+  function validarOcorrencia() {
+    if (selecionadosIds.length === 0) {
+      document.getElementById('e-envolvidos').hidden = false;
+      qa.focus();
+      return false;
+    }
+    return true;
+  }
+
+  qa.addEventListener('input', procurarAlunos);
+  qt.addEventListener('change', procurarAlunos);
+</script>
 </body>
 </html>

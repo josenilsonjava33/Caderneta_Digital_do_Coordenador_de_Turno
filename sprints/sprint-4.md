@@ -41,16 +41,16 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
+  - **O que fiz:** Acompanhei o encerramento da Sprint 3 e o alinhamento inicial para o arranque da Sprint 4.
+  - **O que vou fazer:** Elaborar a modelagem relacional das novas tabelas da Sprint 4 (`medidas`, `contactos_encarregados`, `reunioes`) e ajustar `alunos`.
   - **Impedimentos:** Nenhum registado até ao momento.
 
 ### Dia 2 (15 de Dezembro de 2026)
 
 - **Luciano Eduardo (Product Owner / Developer):**
-  - **O que fiz:**
-  - **O que vou fazer:**
-  - **Impedimentos:**
+  - **O que fiz:** Iniciei o levantamento dos cenários de teste e critérios de validação para as funcionalidades em desenvolvimento
+  - **O que vou fazer:** Concluir os cenários de teste e validar os fluxos da sprint assim que as partes correspondentes estiverem prontas.
+  - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Josenilson António (Scrum Master / Developer):**
   - **O que fiz:** 
@@ -86,5 +86,5 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
 
 - **Domingas Antunes (Developer):**
   - **O que fiz:** 
-  - **O que vou fazer:** 
-  - **Impedimentos:** Nenhum registado até ao momento.
+  - **O que vou fazer:**
+  - **Impedimentos:**
