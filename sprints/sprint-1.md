@@ -25,14 +25,14 @@
 ### Dia 1 (2 de dezembro de 2026)
 
 * **Luciano Eduardo (Product Owner):**
-  * *O que fiz:* Escrevi o README inicial do repositório com os nomes da equipa e os dados da turma.
-  * *O que vou fazer:*  Concluir as histórias de utilizador do produto mínimo e registar os valores ágeis.
-  * *Impedimentos:* Nenhum.
+  * *O que fiz:** Escrevi o README inicial do repositório com os nomes da equipa e os dados da turma.
+  * *O que vou fazer:**  Concluir as histórias de utilizador do produto mínimo e registar os valores ágeis.
+  * *Impedimentos:** Nenhum.
 
 * **Josenilson António (Scrum Master):**
-  * *O que fiz:* Criei o repositório no GitHub e iniciei a configuração do quadro no GitHub Projects.
-  * *O que vou fazer:* Configurar as colunas do Kanban e as datas das iterações.
-  * *Impedimentos:* Nenhum.
+  * *O que fiz:** Criei o repositório no GitHub e iniciei a configuração do quadro no GitHub Projects.
+  * *O que vou fazer:** Configurar as colunas do Kanban e as datas das iterações.
+  * *Impedimentos:** Nenhum.
 
 * **Emerson Lourenço (Developer):**
   * *O que fiz:* Analisei o enunciado do laboratório para mapear os módulos obrigatórios.
@@ -40,16 +40,16 @@
   * *Impedimentos:* Nenhum.
 
 * **Domingas Neto (Developer):**
-  * *O que fiz:* Analisei a definição de responsabilidades da equipa de acordo com o Guia do Scrum.
-  * *O que vou fazer:* Finalizar a secção de responsabilidades da equipa e as regras do quadro no `processo.md`.
-  * *Impedimentos:* Nenhum.
+  * *O que fiz:** Analisei a definição de responsabilidades da equipa de acordo com o Guia do Scrum.
+  * *O que vou fazer:** Finalizar a secção de responsabilidades da equipa e as regras do quadro no `processo.md`.
+  * *Impedimentos:** Nenhum.
 
 ### Dia 2 (3 de dezembro de 2026)
 
 * **Luciano Eduardo (Product Owner):**
-  * *O que fiz:* Concluí as histórias de utilizador do produto mínimo e registei os valores ágeis.
-  * *O que vou fazer:* Adicionar os requisitos funcionais do sistema e as regras de negócio no ficheiro docs/requisitos.md e actualizar o registo da Sprint 1.
-  * *Impedimentos:* Nenhum.
+  * *O que fiz:** Concluí as histórias de utilizador do produto mínimo e registei os valores ágeis.
+  * *O que vou fazer:** Adicionar os requisitos funcionais do sistema e as regras de negócio no ficheiro docs/requisitos.md e actualizar o registo da Sprint 1.
+  * *Impedimentos:** Nenhum.
 
 * **Josenilson António (Scrum Master):**
   * *O que fiz:* Tornei o quadro Kanban público, configurei as 5 sprints no campo de iteração.
@@ -57,14 +57,14 @@
   * *Impedimentos:* Nenhum.
 
 * **Emerson Lourenço (Developer):**
-  * *O que fiz:* Escrevi a tabela dos eventos adaptados e atualizei o ficheiro `sprint-1.md`.
-  * *O que vou fazer:* Redigir os requisitos não funcionais, trabalhar na Actividade 3 do `processo.md` e estruturar o início do registo da Sprint 1.
+  * *O que fiz:** Escrevi a tabela dos eventos adaptados e atualizei o ficheiro `sprint-1.md`.
+  * *O que vou fazer:** Redigir os requisitos não funcionais, trabalhar na Actividade 3 do `processo.md` e estruturar o início do registo da Sprint 1.
   * *Impedimentos:* Nenhum.
 
 * **Domingas Neto (Developer):**
-  * *O que fiz:* Finalizei a secção de responsabilidades da equipa e as regras do quadro no `processo.md`.
-  * *O que vou fazer:* Redigir as actividades 2 e 5 no ``processo.mb´´
-  * *Impedimentos:* Nenhum.
+  * *O que fiz:** Finalizei a secção de responsabilidades da equipa e as regras do quadro no `processo.md`.
+  * *O que vou fazer:** Redigir as actividades 2 e 5 no ``processo.mb´´
+  * *Impedimentos:** Nenhum.
 
 ---
 

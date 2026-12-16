@@ -36,8 +36,8 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
-  - **O que fiz:*Fiz o release da Sprint 3 e acompanhei o arranque da Sprint 4* 
-  - **O que vou fazer:*Conectar devidamente o frontend ao backend e acompanhar o planeamento da Sprint 4* 
+  - **O que fiz:** Fiz o release da Sprint 3 e acompanhei o arranque da Sprint 4 
+  - **O que vou fazer:** Conectar devidamente o frontend ao backend e acompanhar o planeamento da Sprint 4 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
@@ -48,9 +48,9 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
 ### Dia 2 (15 de Dezembro de 2026)
 
 - **Luciano Eduardo (Product Owner / Developer):**
-  - **O que fiz:*.*
-  - **O que vou fazer:*.*
-  - **Impedimentos:*.*
+  - **O que fiz:**
+  - **O que vou fazer:**
+  - **Impedimentos:**
 
 - **Josenilson António (Scrum Master / Developer):**
   - **O que fiz:** 
@@ -58,8 +58,30 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
-  - **O que fiz:* Conectei integralmente as interfaces do frontend ao backend Flask e à base de dados PostgreSQL (Neon)* 
-  - **O que vou fazer:*Iniciar a implementação do Módulo 4 (issue #5) (aplicação e acompanhamento de medidas disciplinares em `medidas.html`)* 
+  - **O que fiz:** Conectei integralmente as interfaces do frontend ao backend Flask e à base de dados PostgreSQL (Neon).
+  - **O que vou fazer:** Iniciar a implementação das medidas e histórico de aluno (issues #5 e #6). 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Domingas Antunes (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+  ### Dia 3 (16 de Dezembro de 2026)
+
+- **Luciano Eduardo (Product Owner / Developer):**
+  - **O que fiz:**
+  - **O que vou fazer:**
+  - **Impedimentos:**
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:** Implementei o registo/acompanhamento de medidas e a consulta de histórico de aluno (linha temporal, contacto e reunião com os encarregados).
+  - **O que vou fazer:** Acompanhar o encerramento da Sprint 4.
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
