@@ -22,12 +22,11 @@
 <header class="top">
     <div class="in">
       <span class="logo"><i aria-hidden="true">C</i> Caderneta Digital</span>
-      <nav aria-label="Principal"><a href="/alunos" aria-current="page">Alunos</a><a href="/turmas">Turmas</a><a href="/ocorrencias">Ocorrências</a><a href="/medidas">Medidas</a><a href="/relatorios">Relatórios</a><a href="/utilizadores">Utilizadores</a></nav>
+      <nav aria-label="Principal"><a href="/alunos" aria-current="page">Alunos</a><a href="/turmas">Turmas</a><a href="/ocorrencias">Ocorrências</a><a href="/medidas">Medidas</a><a href="/relatorios">Relatórios</a><a href="/utilizadores">Funcionários</a></nav>
       <a class="pill" href="/logout"><b aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></b> Terminar sessão</a>
     </div>
   </header>
 <main id="conteudo" tabindex="-1">
-    <!-- Mensagens de Alerta do Backend Flask -->
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, message in messages %}
@@ -65,12 +64,22 @@
             </select>
             <p class="err" id="e-turma" hidden></p>
           </div>
+          <div class="two">
+            <div class="field">
+              <label for="enc">Encarregado de educação</label>
+              <input id="enc" name="nome_encarregado" type="text" placeholder="Ex.: Paulo Domingos">
+            </div>
+            <div class="field">
+              <label for="tel_enc">Contacto do encarregado</label>
+              <input id="tel_enc" name="telefone_encarregado" type="tel" placeholder="Ex.: +244 900 000 000">
+            </div>
+          </div>
           <div class="actions">
             <button class="btn" type="submit">Guardar aluno</button>
             <a class="btn sec" href="/alunos">Cancelar</a>
           </div>
         </form>
-        <p class="note">Use apenas dados fictícios nesta fase do projecto (Lei n.º 22/11).</p>
+        <p class="note">Use apenas dados fictícios para alunos e encarregados (Lei n.º 22/11).</p>
       </div>
       <aside class="ficha" aria-labelledby="t-ficha">
         <div class="ficha-topo"><h2 id="t-ficha">Ficha do aluno</h2><span id="v-ini" aria-hidden="true">?</span></div>
@@ -80,9 +89,11 @@
           <div><dt>Data de nascimento</dt><dd id="v-nasc">—</dd></div>
           <div><dt>Género</dt><dd id="v-gen">—</dd></div>
           <div><dt>Turma</dt><dd id="v-turma">—</dd></div>
+          <div><dt>Encarregado</dt><dd id="v-enc">—</dd></div>
+          <div><dt>Contacto</dt><dd id="v-tel-enc">—</dd></div>
         </dl>
         <progress id="v-prog" max="5" value="0" aria-labelledby="v-conta"></progress>
-        <p class="ficha-conta" id="v-conta">0 de 5 campos preenchidos</p>
+        <p class="ficha-conta" id="v-conta">0 de 5 campos obrigatórios preenchidos</p>
       </aside>
       </div>
     </section>
@@ -90,7 +101,6 @@
 </div>
 <script src="js/comum.js"></script>
 <script src="js/sessao.js"></script>
-<!-- Script leve apenas para atualizar a ficha visual em tempo real sem travar o submit do Flask -->
 <script>
   function atualizarFicha() {
     var proc = document.getElementById('proc').value.trim();
@@ -99,21 +109,25 @@
     var genEl = document.querySelector('input[name="gen"]:checked');
     var turmaSel = document.getElementById('turma');
     var turmaTxt = turmaSel.selectedIndex > 0 ? turmaSel.options[turmaSel.selectedIndex].text : '';
+    var enc = document.getElementById('enc').value.trim();
+    var telEnc = document.getElementById('tel_enc').value.trim();
 
     document.getElementById('v-proc').textContent = proc || '—';
     document.getElementById('v-nasc').textContent = nasc || '—';
     document.getElementById('v-nome').textContent = nome || 'Nome do aluno';
     document.getElementById('v-gen').textContent = genEl ? (genEl.value === 'M' ? 'Masculino' : 'Feminino') : '—';
     document.getElementById('v-turma').textContent = turmaTxt || '—';
+    document.getElementById('v-enc').textContent = enc || '—';
+    document.getElementById('v-tel-enc').textContent = telEnc || '—';
 
     var partes = nome.split(' ').filter(Boolean);
     document.getElementById('v-ini').textContent = partes.length ? (partes[0][0] + (partes.length > 1 ? partes[partes.length - 1][0] : '')).toUpperCase() : '?';
 
     var preenchidos = [proc, nasc, nome, genEl, turmaTxt].filter(Boolean).length;
     document.getElementById('v-prog').value = preenchidos;
-    document.getElementById('v-conta').textContent = preenchidos + ' de 5 campos preenchidos';
+    document.getElementById('v-conta').textContent = preenchidos + ' de 5 campos obrigatórios preenchidos';
   }
-  ['proc', 'nasc', 'nome', 'turma'].forEach(function (id) {
+  ['proc', 'nasc', 'nome', 'turma', 'enc', 'tel_enc'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', atualizarFicha);
     document.getElementById(id).addEventListener('change', atualizarFicha);
   });

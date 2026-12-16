@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
 from functools import wraps
 from dotenv import load_dotenv
 from flask import (
@@ -163,10 +163,15 @@ class Aluno(db.Model):
     nome_completo = db.Column(db.String(150), nullable=False)
     data_nascimento = db.Column(db.Date, nullable=True)
     genero = db.Column(db.String(1), nullable=True)
+    nome_encarregado = db.Column(db.String(150), default="Por registar")
+    telefone_encarregado = db.Column(db.String(30), nullable=True)
     ativo = db.Column(db.Boolean, nullable=False, default=True)
     criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
     ocorrencias_associadas = db.relationship("OcorrenciaAluno", backref="aluno", cascade="all, delete-orphan", lazy=True)
+    medidas = db.relationship("Medida", backref="aluno", lazy=True)
+    contactos = db.relationship("ContactoEncarregado", backref="aluno", cascade="all, delete-orphan", lazy=True)
+    reunioes = db.relationship("Reuniao", backref="aluno", cascade="all, delete-orphan", lazy=True)
 
 
 class Ocorrencia(db.Model):
@@ -178,9 +183,11 @@ class Ocorrencia(db.Model):
     descricao = db.Column(db.Text, nullable=False)
     ocorrido_em = db.Column(db.DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
     estado = db.Column(db.String(30), nullable=False, default="Aberta")
+    ativo = db.Column(db.Boolean, nullable=False, default=True)
     criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
     alunos_envolvidos = db.relationship("OcorrenciaAluno", backref="ocorrencia", cascade="all, delete-orphan", lazy=True)
+    medidas = db.relationship("Medida", backref="ocorrencia", cascade="all, delete-orphan", lazy=True)
 
 
 class OcorrenciaAluno(db.Model):
@@ -191,6 +198,50 @@ class OcorrenciaAluno(db.Model):
     papel = db.Column(db.String(30), nullable=False, default="Envolvido")
     observacao = db.Column(db.Text, nullable=True)
     criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+# 7. MEDIDAS DISCIPLINARES APLICADAS (Atende RU08, RF04 / Issue #5)
+class Medida(db.Model):
+    __tablename__ = "medidas"
+
+    id = db.Column(db.Integer, primary_key=True)
+    ocorrencia_id = db.Column(db.Integer, db.ForeignKey("ocorrencias.id", ondelete="CASCADE"), nullable=False)
+    aluno_id = db.Column(db.Integer, db.ForeignKey("alunos.id", ondelete="RESTRICT"), nullable=False)
+    descricao = db.Column(db.Text, nullable=False)
+    prazo = db.Column(db.Date, nullable=False)
+    estado = db.Column(db.String(30), nullable=False, default="Por cumprir")  # 'Por cumprir', 'Cumprida', 'Em atraso', 'Não cumprida'
+    criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+# 8. CONTACTOS COM ENCARREGADOS DE EDUCAÇÃO (Atende RU05, RU09 / RF08)
+class ContactoEncarregado(db.Model):
+    __tablename__ = "contactos_encarregados"
+
+    id = db.Column(db.Integer, primary_key=True)
+    aluno_id = db.Column(db.Integer, db.ForeignKey("alunos.id", ondelete="CASCADE"), nullable=False)
+    registado_por_id = db.Column(db.Integer, db.ForeignKey("utilizadores.id", ondelete="RESTRICT"), nullable=False)
+    data_contacto = db.Column(db.Date, nullable=False)
+    meio = db.Column(db.String(40), nullable=False)  # 'Chamada', 'Mensagem', 'Presencial'
+    resumo = db.Column(db.Text, nullable=False)
+    criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+
+    registado_por = db.relationship("Utilizador", lazy=True)
+
+
+# 9. REUNIÕES COM ENCARREGADOS DE EDUCAÇÃO (Atende RU09 / RF08)
+class Reuniao(db.Model):
+    __tablename__ = "reunioes"
+
+    id = db.Column(db.Integer, primary_key=True)
+    aluno_id = db.Column(db.Integer, db.ForeignKey("alunos.id", ondelete="CASCADE"), nullable=False)
+    organizado_por_id = db.Column(db.Integer, db.ForeignKey("utilizadores.id", ondelete="RESTRICT"), nullable=False)
+    data_reuniao = db.Column(db.Date, nullable=False)
+    hora = db.Column(db.Time, nullable=False)
+    assunto = db.Column(db.Text, nullable=False)
+    estado = db.Column(db.String(30), nullable=False, default="Agendada")  # 'Agendada', 'Realizada', 'Cancelada'
+    criado_em = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
+
+    organizado_por = db.relationship("Utilizador", lazy=True)
 
 
 # ==============================================================================
@@ -274,20 +325,21 @@ def inicializar_dados_academicos():
                 )
         db.session.flush()
 
-        # 5. Alunos Fictícios Base (correspondentes ao dados.js e medidas.html - Lei n.º 22/11)
+        # 5. Alunos Fictícios Base com Encarregados Fictícios (Lei n.º 22/11)
         turmas_map = {t.codigo: t.id for t in Turma.query.all()}
         alunos_seed = [
-            ("2026/0142", "Mateus Kiala Domingos", "INF-10A-M", "M", True),
-            ("2026/0143", "Luzia Fernandes Cambuta", "INF-10A-M", "F", True),
-            ("2026/0098", "Tomás Ngola Gaspar", "INF-11A-M", "M", True),
-            ("2026/0101", "Joana Mendes Calunga", "INF-11A-M", "F", True),
-            ("2026/0117", "Rui Manuel Bumba", "ELE-10B-T", "M", True),
-            ("2026/0120", "Esperança Lutonadio", "ELE-10B-T", "F", False),
-            ("2025/0211", "Cláudia Teixeira Xavier", "MEC-12A-T", "F", True),
-            ("2025/0214", "Domingos Pedro Sebastião", "MEC-12A-T", "M", True),
+            ("2026/0142", "Mateus Kiala Domingos", "INF-10A-M", "M", True, "Paulo Domingos", "+244 900 000 142"),
+            ("2026/0143", "Luzia Fernandes Cambuta", "INF-10A-M", "F", True, "Maria Cambuta", "+244 900 000 143"),
+            ("2026/0098", "Tomás Ngola Gaspar", "INF-11A-M", "M", True, "António Gaspar", "+244 900 000 098"),
+            ("2026/0101", "Joana Mendes Calunga", "INF-11A-M", "F", True, "Rosa Calunga", "+244 900 000 101"),
+            ("2026/0117", "Rui Manuel Bumba", "ELE-10B-T", "M", True, "Manuel Bumba", "+244 900 000 117"),
+            ("2026/0120", "Esperança Lutonadio", "ELE-10B-T", "F", False, "Por registar", None),
+            ("2025/0211", "Cláudia Teixeira Xavier", "MEC-12A-T", "F", True, "José Xavier", "+244 900 000 211"),
+            ("2025/0214", "Domingos Pedro Sebastião", "MEC-12A-T", "M", True, "Pedro Sebastião", "+244 900 000 214"),
         ]
-        for proc_a, nome_a, turma_cod, gen_a, ativo_a in alunos_seed:
-            if not Aluno.query.filter_by(numero_processo=proc_a).first() and turma_cod in turmas_map:
+        for proc_a, nome_a, turma_cod, gen_a, ativo_a, enc_a, tel_a in alunos_seed:
+            existente = Aluno.query.filter_by(numero_processo=proc_a).first()
+            if not existente and turma_cod in turmas_map:
                 db.session.add(
                     Aluno(
                         turma_id=turmas_map[turma_cod],
@@ -295,8 +347,13 @@ def inicializar_dados_academicos():
                         nome_completo=nome_a,
                         genero=gen_a,
                         ativo=ativo_a,
+                        nome_encarregado=enc_a,
+                        telefone_encarregado=tel_a,
                     )
                 )
+            elif existente and (not existente.nome_encarregado or existente.nome_encarregado == "Por registar") and enc_a != "Por registar":
+                existente.nome_encarregado = enc_a
+                existente.telefone_encarregado = tel_a
 
         db.session.commit()
 
@@ -645,6 +702,7 @@ def listar_alunos():
         query = query.filter(
             (Aluno.nome_completo.ilike(f"%{termo}%"))
             | (Aluno.numero_processo.ilike(f"%{termo}%"))
+            | (Aluno.nome_encarregado.ilike(f"%{termo}%"))
         )
     if filtro_turma:
         query = query.join(Turma).filter(Turma.codigo == filtro_turma)
@@ -672,6 +730,8 @@ def registar_aluno():
         data_nascimento_str = request.form.get("nasc", "").strip()
         genero = request.form.get("gen", "").strip().upper()
         turma_id = request.form.get("turma_id", "").strip()
+        nome_encarregado = request.form.get("nome_encarregado", "").strip() or "Por registar"
+        telefone_encarregado = request.form.get("telefone_encarregado", "").strip() or None
 
         if not (numero_processo and nome_completo and turma_id):
             flash("Preencha todos os campos obrigatórios (*).", "danger")
@@ -691,6 +751,8 @@ def registar_aluno():
                 data_nascimento=data_nascimento,
                 genero=genero if genero in ("M", "F") else None,
                 turma_id=int(turma_id),
+                nome_encarregado=nome_encarregado,
+                telefone_encarregado=telefone_encarregado,
                 ativo=True,
             )
             db.session.add(novo_aluno)
@@ -722,6 +784,8 @@ def editar_aluno(aid):
     nome = request.form.get("nome", "").strip()
     turma_id = request.form.get("turma_id", "").strip()
     genero = request.form.get("gen", "").strip().upper()
+    nome_encarregado = request.form.get("nome_encarregado", "").strip()
+    telefone_encarregado = request.form.get("telefone_encarregado", "").strip()
 
     if proc:
         aluno.numero_processo = proc
@@ -731,6 +795,8 @@ def editar_aluno(aid):
         aluno.turma_id = int(turma_id)
     if genero in ("M", "F"):
         aluno.genero = genero
+    aluno.nome_encarregado = nome_encarregado or "Por registar"
+    aluno.telefone_encarregado = telefone_encarregado or None
 
     try:
         db.session.commit()
@@ -788,7 +854,7 @@ def painel_professor():
             ]
 
     total_alunos = sum(len([a for a in t.alunos if a.ativo]) for t in turmas_prof)
-    total_ocorrencias = sum(len(a.ocorrencias_associadas) for t in turmas_prof for a in t.alunos if a.ativo)
+    total_ocorrencias = sum(len([oa for oa in a.ocorrencias_associadas if oa.ocorrencia.ativo]) for t in turmas_prof for a in t.alunos if a.ativo)
 
     return render_template(
         "professor.html",
@@ -815,8 +881,11 @@ def listar_ocorrencias():
 
     termo = request.args.get("q", "").strip().lower()
     filtro_estado = request.args.get("estado", "").strip()
+    mostrar_inactivas = request.args.get("inactivas") == "1"
 
     query = Ocorrencia.query
+    if not mostrar_inactivas:
+        query = query.filter_by(ativo=True)
     if filtro_estado:
         query = query.filter_by(estado=filtro_estado)
     if termo:
@@ -836,6 +905,7 @@ def listar_ocorrencias():
         turmas=turmas_ativas,
         termo=termo,
         filtro_estado=filtro_estado,
+        mostrar_inactivas=mostrar_inactivas,
     )
 
 
@@ -872,6 +942,7 @@ def criar_ocorrencia():
             descricao=descricao,
             ocorrido_em=ocorrido_em,
             estado="Aberta",
+            ativo=True,
         )
         db.session.add(nova_oc)
         db.session.flush()
@@ -895,20 +966,195 @@ def criar_ocorrencia():
     return redirect(url_for("listar_ocorrencias"))
 
 
+@app.route("/ocorrencias/<int:oid>/editar", methods=["POST"])
+@login_obrigatorio
+def editar_ocorrencia(oid):
+    u_atual = utilizador_atual()
+    if u_atual.perfil not in ("direcao", "coordenador"):
+        flash("Sem permissão para editar ocorrências.", "danger")
+        return redirect(url_for("listar_ocorrencias"))
+
+    oc = db.session.get(Ocorrencia, oid)
+    if not oc:
+        flash("Ocorrência não encontrada.", "danger")
+        return redirect(url_for("listar_ocorrencias"))
+
+    tipo = request.form.get("tipo", "").strip()
+    descricao = request.form.get("descricao", "").strip()
+    estado = request.form.get("estado", "").strip()
+    ocorrido_em_str = request.form.get("ocorrido_em", "").strip()
+
+    if tipo:
+        oc.tipo = tipo
+    if descricao:
+        oc.descricao = descricao
+    if estado in ("Aberta", "Em acompanhamento", "Resolvida"):
+        oc.estado = estado
+    if ocorrido_em_str:
+        try:
+            oc.ocorrido_em = datetime.strptime(ocorrido_em_str, "%Y-%m-%dT%H:%M")
+        except ValueError:
+            pass
+
+    db.session.commit()
+    flash(f"Ocorrência '{oc.tipo}' actualizada com sucesso!", "ok")
+    return redirect(url_for("listar_ocorrencias"))
+
+
+@app.route("/ocorrencias/<int:oid>/alternar", methods=["POST"])
+@login_obrigatorio
+def alternar_ocorrencia(oid):
+    """Aplica soft delete (ativo=False) na ocorrência preservando auditoria."""
+    u_atual = utilizador_atual()
+    if u_atual.perfil not in ("direcao", "coordenador"):
+        flash("Sem permissão para alterar o estado da ocorrência.", "danger")
+        return redirect(url_for("listar_ocorrencias"))
+
+    oc = db.session.get(Ocorrencia, oid)
+    if oc:
+        oc.ativo = not oc.ativo
+        db.session.commit()
+        flash(f"Ocorrência '{oc.tipo}' {'reactivada' if oc.ativo else 'anulada/desactivada'}.", "ok")
+
+    return redirect(url_for("listar_ocorrencias"))
+
+
 # ==============================================================================
-# ROTAS DE PREVIEW VISUAL PARA SPRINT 4/5 (Preserva a Sessão Real até à Ligação BD)
+# ROTAS: MEDIDAS DISCIPLINARES APLICADAS (Atende RU08, RF04 / Issue #5)
 # ==============================================================================
 @app.route("/medidas", methods=["GET"])
 @app.route("/medidas.html", methods=["GET"])
 @login_obrigatorio
-def preview_medidas():
+def listar_medidas():
     u_atual = utilizador_atual()
     if u_atual.perfil not in ("direcao", "coordenador"):
         flash("Acesso restrito a Coordenadores e Direcção.", "danger")
         return redirecionar_apos_login(u_atual.perfil)
-    return render_template("medidas.html")
+
+    termo = request.args.get("q", "").strip().lower()
+    filtro_estado = request.args.get("estado", "").strip()
+    filtro_turma = request.args.get("turma", "").strip()
+
+    query = (
+        Medida.query
+        .join(Ocorrencia, Medida.ocorrencia_id == Ocorrencia.id)
+        .join(Aluno, Medida.aluno_id == Aluno.id)
+        .join(Turma, Aluno.turma_id == Turma.id)
+        .filter(Ocorrencia.ativo == True)
+    )
+
+    if filtro_estado:
+        query = query.filter(Medida.estado == filtro_estado)
+    if filtro_turma:
+        query = query.filter(Turma.codigo == filtro_turma)
+    if termo:
+        query = query.filter(
+            (Medida.descricao.ilike(f"%{termo}%"))
+            | (Aluno.nome_completo.ilike(f"%{termo}%"))
+            | (Aluno.numero_processo.ilike(f"%{termo}%"))
+        )
+
+    medidas = query.order_by(Medida.prazo.asc(), Medida.id.desc()).all()
+    ocorrencias = Ocorrencia.query.filter_by(ativo=True).order_by(Ocorrencia.ocorrido_em.desc()).all()
+    alunos_ativos = Aluno.query.filter_by(ativo=True).order_by(Aluno.nome_completo.asc()).all()
+    turmas_ativas = Turma.query.filter_by(ativo=True).order_by(Turma.codigo.asc()).all()
+
+    return render_template(
+        "medidas.html",
+        medidas=medidas,
+        ocorrencias=ocorrencias,
+        alunos=alunos_ativos,
+        turmas=turmas_ativas,
+        termo=termo,
+        filtro_estado=filtro_estado,
+        filtro_turma=filtro_turma,
+        hoje=date.today(),
+    )
 
 
+@app.route("/medidas/nova", methods=["POST"])
+@login_obrigatorio
+def criar_medida():
+    u_atual = utilizador_atual()
+    if u_atual.perfil not in ("direcao", "coordenador"):
+        flash("Não tem permissão para registar medidas.", "danger")
+        return redirect(url_for("listar_medidas"))
+
+    ocorrencia_id = request.form.get("ocorrencia_id", "").strip()
+    aluno_id = request.form.get("aluno_id", "").strip()
+    descricao = request.form.get("descricao", "").strip()
+    prazo_str = request.form.get("prazo", "").strip()
+    estado = request.form.get("estado", "Por cumprir").strip()
+
+    estados_validos = ("Por cumprir", "Cumprida", "Em atraso", "Não cumprida")
+    if estado not in estados_validos:
+        estado = "Por cumprir"
+
+    if not (ocorrencia_id.isdigit() and aluno_id.isdigit() and descricao and prazo_str):
+        flash("Preencha todos os campos obrigatórios (*) para registar a medida.", "danger")
+        return redirect(url_for("listar_medidas"))
+
+    try:
+        prazo = datetime.strptime(prazo_str, "%Y-%m-%d").date()
+    except ValueError:
+        flash("Formato de prazo inválido.", "danger")
+        return redirect(url_for("listar_medidas"))
+
+    ocorrencia = db.session.get(Ocorrencia, int(ocorrencia_id))
+    aluno = db.session.get(Aluno, int(aluno_id))
+    if not ocorrencia or not ocorrencia.ativo or not aluno:
+        flash("Ocorrência ou aluno seleccionado não encontrado.", "danger")
+        return redirect(url_for("listar_medidas"))
+
+    try:
+        nova_medida = Medida(
+            ocorrencia_id=ocorrencia.id,
+            aluno_id=aluno.id,
+            descricao=descricao,
+            prazo=prazo,
+            estado=estado,
+        )
+        db.session.add(nova_medida)
+
+        if ocorrencia.estado == "Aberta":
+            ocorrencia.estado = "Em acompanhamento"
+
+        db.session.commit()
+        flash(f"Medida registada para {aluno.nome_completo} com sucesso!", "ok")
+    except Exception as e:
+        db.session.rollback()
+        flash(f"Erro ao guardar medida: {e}", "danger")
+
+    return redirect(url_for("listar_medidas"))
+
+
+@app.route("/medidas/<int:mid>/estado", methods=["POST"])
+@login_obrigatorio
+def atualizar_estado_medida(mid):
+    u_atual = utilizador_atual()
+    if u_atual.perfil not in ("direcao", "coordenador"):
+        flash("Não tem permissão para actualizar medidas.", "danger")
+        return redirect(url_for("listar_medidas"))
+
+    medida = db.session.get(Medida, mid)
+    if not medida:
+        flash("Medida não encontrada.", "danger")
+        return redirect(url_for("listar_medidas"))
+
+    novo_estado = request.form.get("estado", "").strip()
+    if novo_estado not in ("Por cumprir", "Cumprida", "Em atraso", "Não cumprida"):
+        flash("Estado inválido indicado.", "danger")
+        return redirect(url_for("listar_medidas"))
+
+    medida.estado = novo_estado
+    db.session.commit()
+    flash(f"Estado da medida de {medida.aluno.nome_completo} actualizado para '{novo_estado}'.", "ok")
+    return redirect(url_for("listar_medidas"))
+
+
+# ==============================================================================
+# ROTAS DE PREVIEW VISUAL PARA SPRINT 5 (Preserva a Sessão Real até à Ligação BD)
+# ==============================================================================
 @app.route("/relatorios", methods=["GET"])
 @app.route("/relatorios.html", methods=["GET"])
 @login_obrigatorio

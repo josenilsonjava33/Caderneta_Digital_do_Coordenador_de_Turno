@@ -134,6 +134,10 @@
     </div>
   </form>
 
+  <label class="turno" style="margin-bottom: 1rem; display:inline-block;">
+    <input type="checkbox" {% if mostrar_inactivas %}checked{% endif %} onchange="location.href='/ocorrencias' + (this.checked ? '?inactivas=1' : '')"> Mostrar ocorrências anuladas
+  </label>
+
   <!-- Tabela de Ocorrências Reais do PostgreSQL -->
   <div class="wrap">
     <table>
@@ -145,6 +149,7 @@
           <th scope="col">Descrição</th>
           <th scope="col">Estado</th>
           <th scope="col">Registada por</th>
+          <th scope="col">Acções</th>
         </tr>
       </thead>
       <tbody>
@@ -166,26 +171,90 @@
             {% endif %}
           </td>
           <td data-label="Estado">
-            <span class="badge {% if oc.estado == 'Aberta' %}warn{% elif oc.estado == 'Resolvida' %}{% else %}off{% endif %}">
-              {{ oc.estado }}
-            </span>
+            {% if not oc.ativo %}
+              <span class="badge off">Anulada</span>
+            {% else %}
+              <span class="badge {% if oc.estado == 'Aberta' %}warn{% elif oc.estado == 'Resolvida' %}{% else %}off{% endif %}">
+                {{ oc.estado }}
+              </span>
+            {% endif %}
           </td>
           <td data-label="Registada por">{{ oc.registado_por.nome }}</td>
+          <td data-label="Acções" style="display:flex; gap:6px;">
+            <button type="button" class="btn sec sm"
+              data-id="{{ oc.id }}"
+              data-tipo="{{ oc.tipo }}"
+              data-estado="{{ oc.estado }}"
+              data-data="{{ oc.ocorrido_em.strftime('%Y-%m-%dT%H:%M') }}"
+              data-desc="{{ oc.descricao }}"
+              onclick="abrirEdicaoOc(this)">Editar</button>
+            <form method="POST" action="/ocorrencias/{{ oc.id }}/alternar" style="margin:0;" onsubmit="return {% if oc.ativo %}confirm('Anular esta ocorrência? Ela sairá da lista activa, mantendo o registo na base de dados.'){% else %}true{% endif %};">
+              <button type="submit" class="btn sec sm">{{ 'Anular' if oc.ativo else 'Reactivar' }}</button>
+            </form>
+          </td>
         </tr>
         {% else %}
-        <tr><td colspan="6" style="text-align:center;">Nenhuma ocorrência registada até ao momento.</td></tr>
+        <tr><td colspan="7" style="text-align:center;">Nenhuma ocorrência registada até ao momento.</td></tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
+
+  <!-- Janela Modal Nativa para Editar Ocorrência -->
+  <dialog id="dlg-editar-oc" aria-label="Editar Ocorrência">
+    <form id="form-editar-oc" method="POST">
+      <h2>Editar Ocorrência</h2>
+      <div class="two">
+        <div class="field">
+          <label for="ed-oc-data">Data e hora *</label>
+          <input id="ed-oc-data" name="ocorrido_em" type="datetime-local" required>
+        </div>
+        <div class="field">
+          <label for="ed-oc-tipo">Tipo *</label>
+          <select id="ed-oc-tipo" name="tipo" required>
+            <option value="Atraso">Atraso</option>
+            <option value="Indisciplina">Indisciplina</option>
+            <option value="Conflito">Conflito</option>
+            <option value="Falta de respeito">Falta de respeito</option>
+            <option value="Uso indevido de telemóvel">Uso indevido de telemóvel</option>
+            <option value="Danos materiais">Danos materiais</option>
+            <option value="Elogio">Elogio</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="ed-oc-estado">Estado *</label>
+        <select id="ed-oc-estado" name="estado" required>
+          <option value="Aberta">Aberta</option>
+          <option value="Em acompanhamento">Em acompanhamento</option>
+          <option value="Resolvida">Resolvida</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ed-oc-desc">Descrição detalhada *</label>
+        <textarea id="ed-oc-desc" name="descricao" rows="4" required></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Guardar alterações</button>
+        <button class="btn sec" type="button" onclick="document.getElementById('dlg-editar-oc').close()">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
 </main>
 </div>
 
 <script src="js/comum.js"></script>
 <script src="js/sessao.js"></script>
-<!-- Script de Seleção Múltipla de Alunos alimentado diretamente pelo Flask -->
 <script>
-  // Lista real de alunos vindos do PostgreSQL injetada pelo Jinja2
+  function abrirEdicaoOc(btn) {
+    document.getElementById('form-editar-oc').action = '/ocorrencias/' + btn.dataset.id + '/editar';
+    document.getElementById('ed-oc-data').value = btn.dataset.data;
+    document.getElementById('ed-oc-tipo').value = btn.dataset.tipo;
+    document.getElementById('ed-oc-estado').value = btn.dataset.estado;
+    document.getElementById('ed-oc-desc').value = btn.dataset.desc;
+    document.getElementById('dlg-editar-oc').showModal();
+  }
+
   var alunosReais = [
     {% for a in alunos %}
       { id: "{{ a.id }}", proc: "{{ a.numero_processo }}", nome: "{{ a.nome_completo }}", turma: "{{ a.turma.codigo }}" },
@@ -219,7 +288,6 @@
     chip.className = 'chip';
     chip.textContent = aluno.nome + " · " + aluno.turma + "  ✕";
 
-    // Input escondido name="alunos_ids" que o Flask lê no POST com getlist('alunos_ids')!
     var hiddenInput = document.createElement('input');
     hiddenInput.type = 'hidden';
     hiddenInput.name = 'alunos_ids';
