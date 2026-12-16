@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timezone, date
+from datetime import datetime, timezone, date, time
 from functools import wraps
 from dotenv import load_dotenv
 from flask import (
@@ -1150,6 +1150,203 @@ def atualizar_estado_medida(mid):
     db.session.commit()
     flash(f"Estado da medida de {medida.aluno.nome_completo} actualizado para '{novo_estado}'.", "ok")
     return redirect(url_for("listar_medidas"))
+
+
+# ==============================================================================
+# ROTAS: HISTÓRICO INDIVIDUAL DO ALUNO, CONTACTOS E REUNIÕES (Issue #6)
+# ==============================================================================
+@app.route("/historico", methods=["GET"])
+@app.route("/historico.html", methods=["GET"])
+@login_obrigatorio
+def ver_historico_aluno():
+    u_atual = utilizador_atual()
+    aluno_id_param = request.args.get("aluno_id", "").strip()
+    proc_param = request.args.get("p", "").strip()
+
+    aluno = None
+    if aluno_id_param.isdigit():
+        aluno = db.session.get(Aluno, int(aluno_id_param))
+    elif proc_param:
+        aluno = Aluno.query.filter_by(numero_processo=proc_param).first()
+
+    todos_alunos = Aluno.query.filter_by(ativo=True).order_by(Aluno.nome_completo.asc()).all()
+    if not aluno and todos_alunos:
+        aluno = todos_alunos[0]
+
+    if not aluno:
+        flash("Nenhum aluno disponível para consultar histórico.", "danger")
+        return redirect(url_for("listar_alunos"))
+
+    # Ocorrências ativas em que o aluno participou + respetivas medidas
+    ocorrencias_assoc = [
+        oa for oa in aluno.ocorrencias_associadas
+        if oa.ocorrencia and oa.ocorrencia.ativo
+    ]
+    medidas_aluno = [
+        m for m in aluno.medidas
+        if m.ocorrencia and m.ocorrencia.ativo
+    ]
+    medidas_por_cumprir = sum(1 for m in medidas_aluno if m.estado != "Cumprida")
+
+    # Monta linha do tempo unificada por ordem cronológica inversa
+    eventos = []
+
+    for oa in ocorrencias_assoc:
+        oc = oa.ocorrencia
+        medidas_da_oc = [m for m in medidas_aluno if m.ocorrencia_id == oc.id]
+        eventos.append({
+            "sort_dt": oc.ocorrido_em.replace(tzinfo=None),
+            "categoria": "Ocorrência",
+            "data_str": oc.ocorrido_em.strftime("%d/%m/%Y %H:%M"),
+            "titulo": f"{oc.tipo} ({oa.papel})",
+            "badge_txt": oc.estado,
+            "badge_cls": "warn" if oc.estado == "Aberta" else ("" if oc.estado == "Resolvida" else "off"),
+            "descricao": oc.descricao,
+            "observacao": oa.observacao,
+            "medidas": medidas_da_oc,
+            "autor": oc.registado_por.nome if oc.registado_por else "Sistema",
+        })
+
+    for c in aluno.contactos:
+        eventos.append({
+            "sort_dt": datetime.combine(c.data_contacto, time.min),
+            "categoria": "Contacto",
+            "data_str": c.data_contacto.strftime("%d/%m/%Y"),
+            "titulo": f"Contacto com encarregado ({c.meio})",
+            "badge_txt": c.meio,
+            "badge_cls": "",
+            "descricao": c.resumo,
+            "autor": c.registado_por.nome if c.registado_por else "Coordenação",
+        })
+
+    for r in aluno.reunioes:
+        eventos.append({
+            "sort_dt": datetime.combine(r.data_reuniao, r.hora),
+            "categoria": "Reunião",
+            "data_str": f"{r.data_reuniao.strftime('%d/%m/%Y')} {r.hora.strftime('%H:%M')}",
+            "titulo": "Reunião com encarregado de educação",
+            "badge_txt": r.estado,
+            "badge_cls": "warn" if r.estado == "Agendada" else ("" if r.estado == "Realizada" else "off"),
+            "descricao": r.assunto,
+            "autor": r.organizado_por.nome if r.organizado_por else "Coordenação",
+            "reuniao_id": r.id,
+            "reuniao_estado": r.estado,
+        })
+
+    eventos.sort(key=lambda item: item["sort_dt"], reverse=True)
+
+    return render_template(
+        "historico.html",
+        aluno=aluno,
+        todos_alunos=todos_alunos,
+        total_ocorrencias=len(ocorrencias_assoc),
+        medidas_por_cumprir=medidas_por_cumprir,
+        eventos=eventos,
+    )
+
+
+@app.route("/historico/<int:aid>/contacto", methods=["POST"])
+@login_obrigatorio
+def registar_contacto_encarregado(aid):
+    u_atual = utilizador_atual()
+    if u_atual.perfil not in ("direcao", "coordenador"):
+        flash("Sem permissão para registar contactos com encarregados.", "danger")
+        return redirect(url_for("ver_historico_aluno", aluno_id=aid))
+
+    aluno = db.session.get(Aluno, aid)
+    if not aluno:
+        flash("Aluno não encontrado.", "danger")
+        return redirect(url_for("listar_alunos"))
+
+    data_str = request.form.get("cdata", "").strip()
+    meio = request.form.get("meio", "").strip()
+    resumo = request.form.get("resumo", "").strip()
+
+    if not (data_str and meio in ("Chamada", "Mensagem", "Presencial") and resumo):
+        flash("Preencha a data, o meio de contacto e o resumo da conversa.", "danger")
+        return redirect(url_for("ver_historico_aluno", aluno_id=aid))
+
+    try:
+        data_contacto = datetime.strptime(data_str, "%Y-%m-%d").date()
+        novo_contacto = ContactoEncarregado(
+            aluno_id=aluno.id,
+            registado_por_id=u_atual.id,
+            data_contacto=data_contacto,
+            meio=meio,
+            resumo=resumo,
+        )
+        db.session.add(novo_contacto)
+        db.session.commit()
+        flash("Contacto com encarregado registado no histórico!", "ok")
+    except Exception as e:
+        db.session.rollback()
+        flash(f"Erro ao guardar contacto: {e}", "danger")
+
+    return redirect(url_for("ver_historico_aluno", aluno_id=aid))
+
+
+@app.route("/historico/<int:aid>/reuniao", methods=["POST"])
+@login_obrigatorio
+def agendar_reuniao_encarregado(aid):
+    u_atual = utilizador_atual()
+    if u_atual.perfil not in ("direcao", "coordenador"):
+        flash("Sem permissão para agendar reuniões.", "danger")
+        return redirect(url_for("ver_historico_aluno", aluno_id=aid))
+
+    aluno = db.session.get(Aluno, aid)
+    if not aluno:
+        flash("Aluno não encontrado.", "danger")
+        return redirect(url_for("listar_alunos"))
+
+    data_str = request.form.get("rdata", "").strip()
+    hora_str = request.form.get("hora", "").strip()
+    assunto = request.form.get("assunto", "").strip()
+
+    if not (data_str and hora_str and assunto):
+        flash("Preencha a data, a hora e o assunto da reunião.", "danger")
+        return redirect(url_for("ver_historico_aluno", aluno_id=aid))
+
+    try:
+        data_reuniao = datetime.strptime(data_str, "%Y-%m-%d").date()
+        hora_reuniao = datetime.strptime(hora_str, "%H:%M").time()
+        nova_reuniao = Reuniao(
+            aluno_id=aluno.id,
+            organizado_por_id=u_atual.id,
+            data_reuniao=data_reuniao,
+            hora=hora_reuniao,
+            assunto=assunto,
+            estado="Agendada",
+        )
+        db.session.add(nova_reuniao)
+        db.session.commit()
+        flash("Reunião agendada com sucesso!", "ok")
+    except Exception as e:
+        db.session.rollback()
+        flash(f"Erro ao agendar reunião: {e}", "danger")
+
+    return redirect(url_for("ver_historico_aluno", aluno_id=aid))
+
+
+@app.route("/reunioes/<int:rid>/estado", methods=["POST"])
+@login_obrigatorio
+def atualizar_estado_reuniao(rid):
+    u_atual = utilizador_atual()
+    if u_atual.perfil not in ("direcao", "coordenador"):
+        flash("Sem permissão para actualizar reuniões.", "danger")
+        return redirect(url_for("listar_alunos"))
+
+    reuniao = db.session.get(Reuniao, rid)
+    if not reuniao:
+        flash("Reunião não encontrada.", "danger")
+        return redirect(url_for("listar_alunos"))
+
+    novo_estado = request.form.get("estado", "").strip()
+    if novo_estado in ("Agendada", "Realizada", "Cancelada"):
+        reuniao.estado = novo_estado
+        db.session.commit()
+        flash(f"Estado da reunião actualizado para '{novo_estado}'.", "ok")
+
+    return redirect(url_for("ver_historico_aluno", aluno_id=reuniao.aluno_id))
 
 
 # ==============================================================================
