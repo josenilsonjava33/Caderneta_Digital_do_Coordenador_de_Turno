@@ -27,12 +27,219 @@
     </div>
   </header>
 <main id="conteudo" tabindex="-1">
-<div class="head"><div><h1>Medidas e decisões</h1><p>Acompanhe o que foi decidido e o que falta cumprir.</p></div><button class="btn" type="button" data-abrir="f-med">Registar medida</button></div><section class="formcard" id="f-med" hidden><h2>Nova medida</h2><div class="alert" role="alert" hidden></div><form novalidate data-req="oc al med prazo est"><div class="field"><label for="oc">Ocorrência *</label><select id="oc" aria-describedby="e-oc"><option value="">Seleccione</option><option>10/12/2026 · Agressão verbal</option><option>08/12/2026 · Atraso</option></select><p class="err" id="e-oc" hidden></p></div><div class="field"><label for="al">Aluno *</label><select id="al" aria-describedby="e-al"><option value="">Seleccione</option><option>Mateus Kiala Domingos</option><option>Luzia Fernandes Cambuta</option><option>Tomás Ngola Gaspar</option><option>Rui Manuel Bumba</option></select><p class="err" id="e-al" hidden></p></div><div class="field"><label for="med">Medida ou decisão *</label><textarea id="med" rows="3" aria-describedby="e-med"></textarea><p class="err" id="e-med" hidden></p></div><div class="two"><div class="field"><label for="prazo">Prazo *</label><input id="prazo" type="date" aria-describedby="e-prazo" ><p class="err" id="e-prazo" hidden></p></div><div class="field"><label for="est">Estado *</label><select id="est" aria-describedby="e-est"><option value="">Seleccione</option><option>Por cumprir</option><option>Cumprida</option></select><p class="err" id="e-est" hidden></p></div></div><div class="actions"><button class="btn" type="submit">Guardar medida</button><button class="btn sec" type="button" data-fechar>Cancelar</button></div></form></section><div class="tools"><div class="field"><label for="q">Procurar</label><input id="q" type="search" data-filtro></div><div class="field"><label for="f0">Estado</label><select id="f0" data-filtro><option value="">Todos</option><option>Por cumprir</option><option>Cumprida</option><option>Em atraso</option></select></div><div class="field"><label for="f1">Turma</label><select id="f1" data-filtro><option value="">Todos</option><option>INF-10A-M</option><option>INF-11A-M</option><option>ELE-10B-T</option><option>MEC-12A-T</option></select></div></div><div class="wrap"><table><thead><tr><th scope="col">Aluno</th><th scope="col">Turma</th><th scope="col">Medida</th><th scope="col">Prazo</th><th scope="col">Estado</th><th scope="col">Encarregado</th></tr></thead><tbody><tr><td data-label="Aluno"><a href="historico.html?p=2026/0142">Mateus Kiala Domingos</a></td><td data-label="Turma">INF-10A-M</td><td data-label="Medida">Trabalho de reflexão</td><td data-label="Prazo">17/12/2026</td><td data-label="Estado"><span class="badge off">Por cumprir</span></td><td data-label="Encarregado">Por contactar</td></tr><tr><td data-label="Aluno"><a href="historico.html?p=2026/0117">Rui Manuel Bumba</a></td><td data-label="Turma">ELE-10B-T</td><td data-label="Medida">Apoio à biblioteca</td><td data-label="Prazo">11/12/2026</td><td data-label="Estado"><span class="badge warn">Em atraso</span></td><td data-label="Encarregado">Contactado</td></tr><tr><td data-label="Aluno"><a href="historico.html?p=2026/0143">Luzia Fernandes Cambuta</a></td><td data-label="Turma">INF-10A-M</td><td data-label="Medida">Advertência verbal</td><td data-label="Prazo">08/12/2026</td><td data-label="Estado"><span class="badge ">Cumprida</span></td><td data-label="Encarregado">Contactado</td></tr></tbody></table></div>
-<p class="empty" id="vazio" role="status" hidden>Nenhum resultado. Mude os filtros.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert {% if category == 'danger' %}err{% else %}ok{% endif %}" role="alert" style="margin-bottom: 1rem;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="head">
+    <div><h1>Medidas e decisões</h1><p>Acompanhe o que foi decidido e o estado de cumprimento de cada medida.</p></div>
+    <button class="btn" type="button" onclick="abrirFormMedida()">Registar medida</button>
+  </div>
+
+  <!-- Formulário de Nova Medida conectado ao Flask (POST /medidas/nova) -->
+  <section class="formcard" id="f-med" hidden>
+    <h2>Nova medida</h2>
+    <div id="med-alert" class="alert" role="alert" hidden></div>
+    {% if not ocorrencias %}
+      <p class="note">Ainda não existem ocorrências registadas. <a href="/ocorrencias">Registe primeiro uma ocorrência</a> antes de aplicar uma medida.</p>
+    {% endif %}
+    <form id="form-nova-medida" method="POST" action="/medidas/nova" novalidate>
+      <div class="field">
+        <label for="oc">Ocorrência *</label>
+        <select id="oc" name="ocorrencia_id" aria-describedby="e-oc" required onchange="filtrarAlunosPorOcorrencia()">
+          <option value="" data-alunos="">Seleccione a ocorrência</option>
+          {% for oc in ocorrencias %}
+            <option value="{{ oc.id }}" data-alunos="{% for assoc in oc.alunos_envolvidos %}{{ assoc.aluno_id }}{% if not loop.last %},{% endif %}{% endfor %}">
+              {{ oc.ocorrido_em.strftime('%d/%m/%Y') }} · {{ oc.tipo }} ({% for assoc in oc.alunos_envolvidos %}{{ assoc.aluno.nome_completo }}{% if not loop.last %}, {% endif %}{% endfor %})
+            </option>
+          {% endfor %}
+        </select>
+        <p class="err" id="e-oc" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="al">Aluno *</label>
+        <select id="al" name="aluno_id" aria-describedby="e-al" required>
+          <option value="">Seleccione o aluno</option>
+          {% for a in alunos %}
+            <option value="{{ a.id }}">{{ a.nome_completo }} · {{ a.turma.codigo }} ({{ a.numero_processo }})</option>
+          {% endfor %}
+        </select>
+        <p class="err" id="e-al" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="med">Medida ou decisão *</label>
+        <textarea id="med" name="descricao" rows="3" aria-describedby="e-med" placeholder="Ex.: Trabalho de reflexão, advertência escrita, convocatória..." required></textarea>
+        <p class="err" id="e-med" hidden></p>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label for="prazo">Prazo *</label>
+          <input id="prazo" name="prazo" type="date" aria-describedby="e-prazo" required>
+          <p class="err" id="e-prazo" hidden></p>
+        </div>
+        <div class="field">
+          <label for="est">Estado *</label>
+          <select id="est" name="estado" aria-describedby="e-est" required>
+            <option value="Por cumprir">Por cumprir</option>
+            <option value="Cumprida">Cumprida</option>
+            <option value="Em atraso">Em atraso</option>
+            <option value="Não cumprida">Não cumprida</option>
+          </select>
+          <p class="err" id="e-est" hidden></p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">Guardar medida</button>
+        <button class="btn sec" type="button" onclick="fecharFormMedida()">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Barra de Pesquisa e Filtros ligada ao Flask via GET -->
+  <form class="tools" method="GET" action="/medidas">
+    <div class="field">
+      <label for="q">Procurar por aluno ou descrição</label>
+      <input id="q" name="q" type="search" value="{{ termo or '' }}" placeholder="Ex.: Mateus ou reflexão">
+    </div>
+    <div class="field">
+      <label for="f0">Estado</label>
+      <select id="f0" name="estado" onchange="this.form.submit()">
+        <option value="">Todos</option>
+        <option value="Por cumprir" {% if filtro_estado == 'Por cumprir' %}selected{% endif %}>Por cumprir</option>
+        <option value="Cumprida" {% if filtro_estado == 'Cumprida' %}selected{% endif %}>Cumprida</option>
+        <option value="Em atraso" {% if filtro_estado == 'Em atraso' %}selected{% endif %}>Em atraso</option>
+        <option value="Não cumprida" {% if filtro_estado == 'Não cumprida' %}selected{% endif %}>Não cumprida</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f1">Turma</label>
+      <select id="f1" name="turma" onchange="this.form.submit()">
+        <option value="">Todas</option>
+        {% for t in turmas %}
+          <option value="{{ t.codigo }}" {% if filtro_turma == t.codigo %}selected{% endif %}>{{ t.codigo }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field" style="display:flex; align-items:flex-end;">
+      <button type="submit" class="btn sec">Filtrar</button>
+    </div>
+  </form>
+
+  <!-- Tabela de Medidas Reais do PostgreSQL -->
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Aluno</th>
+          <th scope="col">Turma</th>
+          <th scope="col">Ocorrência</th>
+          <th scope="col">Medida</th>
+          <th scope="col">Prazo</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Actualizar estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in medidas %}
+        <tr>
+          <td data-label="Aluno">
+            <a href="/historico?aluno_id={{ m.aluno.id }}"><strong>{{ m.aluno.nome_completo }}</strong></a>
+          </td>
+          <td data-label="Turma">{{ m.aluno.turma.codigo }}</td>
+          <td data-label="Ocorrência">{{ m.ocorrencia.ocorrido_em.strftime('%d/%m/%Y') }} · {{ m.ocorrencia.tipo }}</td>
+          <td data-label="Medida">{{ m.descricao }}</td>
+          <td data-label="Prazo">{{ m.prazo.strftime('%d/%m/%Y') }}</td>
+          <td data-label="Estado">
+            <span class="badge {% if m.estado == 'Cumprida' %}{% elif m.estado == 'Por cumprir' %}off{% else %}warn{% endif %}">
+              {{ m.estado }}
+            </span>
+          </td>
+          <td data-label="Actualizar estado">
+            <form method="POST" action="/medidas/{{ m.id }}/estado" style="margin:0;">
+              <select name="estado" aria-label="Alterar estado da medida de {{ m.aluno.nome_completo }}" onchange="this.form.submit()">
+                <option value="Por cumprir" {% if m.estado == 'Por cumprir' %}selected{% endif %}>Por cumprir</option>
+                <option value="Cumprida" {% if m.estado == 'Cumprida' %}selected{% endif %}>Cumprida</option>
+                <option value="Em atraso" {% if m.estado == 'Em atraso' %}selected{% endif %}>Em atraso</option>
+                <option value="Não cumprida" {% if m.estado == 'Não cumprida' %}selected{% endif %}>Não cumprida</option>
+              </select>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;">Nenhuma medida registada ou encontrada para os filtros seleccionados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </main>
 </div>
 <script src="js/comum.js"></script>
 <script src="js/sessao.js"></script>
-<script src="js/ecras.js"></script>
+<script>
+  function abrirFormMedida() {
+    var sec = document.getElementById('f-med');
+    sec.hidden = false;
+    document.querySelector('main').classList.add('a-registar');
+    filtrarAlunosPorOcorrencia();
+    document.getElementById('oc').focus();
+  }
+
+  function fecharFormMedida() {
+    var sec = document.getElementById('f-med');
+    sec.hidden = true;
+    document.querySelector('main').classList.remove('a-registar');
+  }
+
+  function filtrarAlunosPorOcorrencia() {
+    var ocSelect = document.getElementById('oc');
+    var alSelect = document.getElementById('al');
+    var selectedOpt = ocSelect.options[ocSelect.selectedIndex];
+    var rawIds = selectedOpt ? (selectedOpt.dataset.alunos || '') : '';
+    var idsPermitidos = rawIds ? rawIds.split(',') : [];
+
+    var opcoes = Array.prototype.slice.call(alSelect.options);
+    var primeiroVisivel = '';
+
+    opcoes.forEach(function (opt) {
+      if (!opt.value) return; // mantém o placeholder "Seleccione o aluno"
+      var mostrar = idsPermitidos.length === 0 || idsPermitidos.indexOf(opt.value) >= 0;
+      opt.hidden = !mostrar;
+      opt.disabled = !mostrar;
+      if (mostrar && !primeiroVisivel) primeiroVisivel = opt.value;
+    });
+
+    // Se o aluno actualmente seleccionado não pertence à ocorrência, limpa ou pré-selecciona o único envolvido
+    if (idsPermitidos.length === 1) {
+      alSelect.value = primeiroVisivel;
+    } else if (idsPermitidos.length > 0 && idsPermitidos.indexOf(alSelect.value) < 0) {
+      alSelect.value = '';
+    }
+  }
+
+  document.getElementById('form-nova-medida').addEventListener('submit', function (ev) {
+    var n = 0, primeiro = null;
+    ['oc', 'al', 'med', 'prazo', 'est'].forEach(function (id) {
+      var campo = document.getElementById(id);
+      var vazio = !campo.value.trim();
+      erro(id, vazio ? 'Preencha este campo.' : '');
+      if (vazio) { n++; primeiro = primeiro || campo; }
+    });
+    resumo(document.getElementById('med-alert'), n);
+    if (n) {
+      ev.preventDefault();
+      primeiro.focus();
+    }
+  });
+</script>
 </body>
 </html>
