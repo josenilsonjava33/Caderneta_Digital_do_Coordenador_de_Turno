@@ -63,8 +63,8 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
+  - **O que fiz:** Modelei as tabelas `medidas`, `contactos_encarregados`, `reunioes` e o ajuste em `alunos` (#59).
+  - **O que vou fazer:** Acompanhar o merge do PR da Issue #59 e validar o modelo com a equipa.
   - **Impedimentos:** Nenhum registado até ao momento.
 
   ### Dia 3 (16 de Dezembro de 2026)
