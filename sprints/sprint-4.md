@@ -85,9 +85,9 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:**
-  - **Impedimentos:**
+  - **O que fiz:** Acompanhei o merge da modelagem da Issue #59 e o alinhamento das entregas da Sprint 4.
+  - **O que vou fazer:** Apoiar na validação do modelo de dados com os módulos integrados e acompanhar o encerramento da Sprint 4.
+  - **Impedimentos:** Nenhum registado até ao momento.
  
 ---
 
@@ -109,9 +109,9 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:**
-  - **Impedimentos:**
+ - **O que fiz:** Acompanhei o encerramento da Sprint 4, a revisão do relatório e o alinhamento inicial para a Sprint 5.
+  - **O que vou fazer:** Dar continuidade às tarefas de base de dados e documentação na Sprint 5.
+  - **Impedimentos:** Nenhum registado até ao momento.
 
 ---
 
