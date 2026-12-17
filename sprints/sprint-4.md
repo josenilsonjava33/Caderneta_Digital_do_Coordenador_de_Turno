@@ -104,8 +104,8 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
+  - **O que fiz:** Acompanhei o encerramento da Sprint 4
+  - **O que vou fazer:** Avançar com as tarefas da Sprint 5
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
