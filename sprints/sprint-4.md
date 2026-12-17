@@ -141,13 +141,16 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
 
 ## 5. Medidas de Fluxo (Kanban)
 
-* **Trabalho em Curso (WIP máximo atingido):** 
-* **Débito (*Throughput*):** 
-* **Idade do item mais antigo:** 
+* **Trabalho em Curso (WIP máximo atingido):** 4
+* **Débito (*Throughput*):** 4 tarefas concluídas e fundidas na `main` durante a Sprint 3 (as issues #59, #56, #6 e #5).
+* **Idade do item mais antigo:** 0 dias.
 * **Tempo de Ciclo (*Cycle Time*)** (medido do movimento para "Em curso" até ao *merge* na `main`):
+   * Issue #59: início Dec 15, 2026, 22:32, *merge* Dec 15, 2026, 23:05 → **33 min**
+   * Issue #56: início Dec 15, 2026, 21:42, *merge* Dec 15, 2026, 21:50 → **8 min**
+   * Issue #6: início Dec 16, 2026, 11:29, *merge* Dec 16, 2026, 19:39 → **8 h 10 min**
+   * Issue #5: início Dec 16, 2026, 11:28, *merge* Dec 16, 2026, 13:11 → **1 h 43 min**
   
- 
-   * **Média aproximada:** 
+* **Média aproximada:** 634 ÷ 4 = 158,5 min ≈ 2 h 38 min por item concluído.
 
-
+*Como todas as issues foram concluídas em menos de 1 dia, o Tempo de Ciclo é apresentado em horas e minutos.*
 
