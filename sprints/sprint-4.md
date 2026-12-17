@@ -69,10 +69,10 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
 
   ### Dia 3 (16 de Dezembro de 2026)
 
-- **Luciano Eduardo (Product Owner / Developer):**
-  - **O que fiz:**
-  - **O que vou fazer:**
-  - **Impedimentos:**
+- **Luciano Eduardo:**
+  - **O que fiz:** Acompanhei o andamento geral das tarefas e organizei notas de suporte do projecto.
+  - **O que vou fazer:** Preparar o encerramento da Sprint 4 e iniciar o planeamento da Sprint 5.
+  - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Josenilson António (Scrum Master / Developer):**
   - **O que fiz:** 
@@ -88,3 +88,69 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **O que fiz:** 
   - **O que vou fazer:**
   - **Impedimentos:**
+ 
+---
+
+### Dia 4 (17 de Dezembro de 2026)
+
+- **Luciano Eduardo:**
+  - **O que fiz:** Apoiei no encerramento da Sprint 4 e elaborei o rascunho de planeamento da Sprint 5 com base na integração já concluída.
+  - **O que vou fazer:** Participar na frente de *backend* na Sprint 5 e apoiar nos testes finais da sprint.
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:** Acompanhei o encerramento da Sprint 4
+  - **O que vou fazer:** Avançar com as tarefas da Sprint 5
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Domingas Antunes (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:**
+  - **Impedimentos:**
+
+---
+
+## 3. Revisão da Sprint (Sprint Review)
+- **O que foi concluído e apresentado:**
+  - Integração do *frontend* com o *backend* em Flask e base de dados PostgreSQL (Neon), servindo ficheiros estáticos diretamente de `frontend/` e substituindo os scripts simulados (`localStorage`) por sessão real e controlo de acesso por perfil.
+  - Implementação e ligação ponta a ponta dos módulos centrais do MVP: autenticação por perfil, gestão de funcionários/professores e turmas associadas, gestão de turmas e alunos (*soft delete* preservando histórico), ocorrências escolares (relação N:M com alunos), medidas disciplinares e respetivos estados, e histórico individual do aluno (incluindo contactos e reuniões).
+  - Alinhamento de escopo para a defesa: exclusão de contas/login de alunos no MVP (`aluno.html` apenas como protótipo futuro) e manutenção de outros cargos no registo de funcionários.
+- **Itens não concluídos:**
+  - Ligação da página de relatórios de fim de trimestre (`relatorios.html`), páginas adicionais (`ano.html` / `mensagens.html`), geração do relatório em PDF e bateria de testes finais transitam para a Sprint 5.
+- **Feedback:**
+  - O núcleo obrigatório do MVP está funcional e a persistir dados na nuvem, deixando a equipa numa posição forte para focar o fecho, relatórios e testes finais na Sprint 5.
+
+---
+
+## 4. Retrospectiva da Sprint (17 de dezembro de 2026)
+
+- **O que correu bem:**
+  - Avanço decisivo na integração *frontend* + Flask + PostgreSQL com todos os módulos centrais do MVP operacionais.
+  - Decisões claras sobre escopo e regras de negócio para evitar inconsistências na defesa do projeto.
+- **O que correu mal:**
+  - Concentração forte da carga de integração em poucos membros da equipa e necessidade de mais alinhamento nas tarefas restantes.
+- **Melhoria para a próxima Sprint:**
+  - Distribuir de forma clara e objectiva as tarefas finais da Sprint 5 (`relatorios.html`, PDF, testes e revisão da documentação) entre todos os membros.
+ 
+---
+
+## 5. Medidas de Fluxo (Kanban)
+
+* **Trabalho em Curso (WIP máximo atingido):** 4
+* **Débito (*Throughput*):** 4 tarefas concluídas e fundidas na `main` durante a Sprint 3 (as issues #59, #56, #6 e #5).
+* **Idade do item mais antigo:** 0 dias.
+* **Tempo de Ciclo (*Cycle Time*)** (medido do movimento para "Em curso" até ao *merge* na `main`):
+   * Issue #59: início Dec 15, 2026, 22:32, *merge* Dec 15, 2026, 23:05 → **33 min**
+   * Issue #56: início Dec 15, 2026, 21:42, *merge* Dec 15, 2026, 21:50 → **8 min**
+   * Issue #6: início Dec 16, 2026, 11:29, *merge* Dec 16, 2026, 19:39 → **8 h 10 min**
+   * Issue #5: início Dec 16, 2026, 11:28, *merge* Dec 16, 2026, 13:11 → **1 h 43 min**
+  
+* **Média aproximada:** 634 ÷ 4 = 158,5 min ≈ 2 h 38 min por item concluído.
+
+*Como todas as issues foram concluídas em menos de 1 dia, o Tempo de Ciclo é apresentado em horas e minutos.*
+
