@@ -69,10 +69,10 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
 
   ### Dia 3 (16 de Dezembro de 2026)
 
-- **Luciano Eduardo (Product Owner / Developer):**
-  - **O que fiz:**
-  - **O que vou fazer:**
-  - **Impedimentos:**
+-**Luciano Eduardo:**
+  - **O que fiz:** Acompanhei o andamento geral das tarefas e organizei notas de suporte do projecto.
+  - **O que vou fazer:** Preparar o encerramento da Sprint 4 e iniciar o planeamento da Sprint 5.
+  - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Josenilson António (Scrum Master / Developer):**
   - **O que fiz:** 
