@@ -1,0 +1,47 @@
+# Relatório da Sprint 5
+
+- **Período Real:** 18 de dezembro de 2026 a 21 de Dezembro
+- **Semanas Simuladas:** Semana 9 e Semana 10
+- **Estado:** Em Curso
+
+---
+
+## 1. Planeamento da Sprint (Sprint Planning)
+
+- **Data da reunião:** 18 de dezembro de 2026
+- **Objectivo da Sprint:**  
+Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, executar os testes do MVP e deixar a documentação e o repositório prontos para a apresentação.
+
+**Tarefas selecionadas do Backlog:**
+
+- [ ] Integrar e ligar `relatorios.html` ao *backend* e à base de dados com filtros por período/trimestre, turma e curso ou turno
+- [ ] Avaliar e, conforme o tempo, integrar `ano.html` / `mensagens.html` ou manter escopo focado no fecho sólido
+- [ ] Alinhar comportamento de consulta para outros cargos (`professor_funcionario`) sem quebrar o fluxo do MVP
+- [ ] Executar testes funcionais e de permissões nos fluxos principais e corrigir falhas encontradas
+- [ ] Elaborar o relatório final em PDF e rever documentação para a defesa
+
+---
+
+## 2. Reuniões Diárias (Daily Scrum)
+
+### Dia 1 (18 de dezembro de 2026)
+
+- **Luciano Eduardo:**
+  - **O que fiz:** Abri o registo da Sprint 5 e organizei o planeamento inicial.
+  - **O que vou fazer:** Participar na frente de *backend* na Sprint 5 se necessário, apoiar nos testes dos fluxos do MVP, revisão da documentação e no relatório final.
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** 
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:**
+
+- **Domingas Antunes (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** 
