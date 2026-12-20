@@ -85,7 +85,7 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
   - **Impedimentos:** 
 
 - **Emerson Lourenço (Developer):**
-  - **O que fiz:** Tirei dúvidas sobre a implementação de certas funcionalidades na Sprint 5.
+  - **O que fiz:** Tirei dúvidas sobre a implementação de certas funcionalidades e adicionei as issues criadas na Sprint 5 para o Quadro Kanban.
   - **O que vou fazer:** Acompanhar e auxiliar no o encerramento da Sprint 5. 
   - **Impedimentos:** Nenhum registado até ao momento.
 
