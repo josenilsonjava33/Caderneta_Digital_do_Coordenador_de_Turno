@@ -24,7 +24,7 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
 
 ## 2. Reuniões Diárias (Daily Scrum)
 
-### Dia 1 (18 de dezembro de 2026)
+### Dia 1 (18 de Dezembro de 2026)
 
 - **Luciano Eduardo:**
   - **O que fiz:** Abri o registo da Sprint 5 e organizei o planeamento inicial.
@@ -48,12 +48,36 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
 
 ---
 
-### Dia 2 (19 de dezembro de 2026)
+### Dia 2 (19 de Dezembro de 2026)
 
 - **Luciano Eduardo:**
   - **O que fiz:** Preparei o rascunho da frente de integração para ligar relatórios, ano letivo e mensagens ao *backend* Flask e ao PostgreSQL.
   - **O que vou fazer:** Integrar relatórios, ano lectivo e mensagens no *backend* Flask.
   - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** 
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** 
+
+- **Domingas Antunes (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:**
+
+---
+
+### Dia 3 (20 de Dezembro de 2026)
+
+- **Luciano Eduardo:**
+  - **O que fiz:** Integrei os relatórios (`/relatorios`) ao PostgreSQL (Neon) com filtros reais, adicionei as rotas protegidas de `/ano` e `/mensagens` e removi scripts simulados.
+  - **O que vou fazer:** Acompanhar o encerramento da Sprint 5 com a equipa.
+  - **Impedimentos:** Ausência de interface de envio de mensagens no *backend* actual.
 
 - **Josenilson António (Scrum Master / Developer):**
   - **O que fiz:** 
