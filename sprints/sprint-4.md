@@ -31,8 +31,8 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Josenilson António (Scrum Master / Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
+  - **O que fiz:** Analisei as principais falhas nas interfaces da Caderneta.
+  - **O que vou fazer:** Fiscalizar o trabalho da equipa e fazer o balanço de tudo o que ainda falta concluir.
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
@@ -53,8 +53,8 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Josenilson António (Scrum Master / Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
+  - **O que fiz:** Fiscalizei o trabalho da equipa e fiz o balanço de tudo o que ainda falta concluir.
+  - **O que vou fazer:** Encontrar tecnicas para currigir os problemas que aconteceuram na sprint passada e motivar a equipa de trabalho.
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
@@ -75,8 +75,8 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Josenilson António (Scrum Master / Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
+  - **O que fiz:** Acompanhei o andamento geral das tarefas do projeto, encontrei técnicas para corrigir os problemas que aconteceram na sprint passada e organizei uma atividade para motivar a equipa e aliviar o stress.
+  - **O que vou fazer:** Acompanhar o encerramento da Sprint 4 e planear a Sprint 5.
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
@@ -99,8 +99,8 @@ Consolidar o fluxo completo de ocorrências, medidas disciplinares e histórico 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Josenilson António (Scrum Master / Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
+  - **O que fiz:** Dirigi o encerramento da Sprint 4 e elaborei o planeamento da Sprint 5 com ajuda do Luciano Eduardo.
+  - **O que vou fazer:** Apoiar nos testes finais da sprint
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
