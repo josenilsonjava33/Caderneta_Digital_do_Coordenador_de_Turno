@@ -15,7 +15,7 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
 **Tarefas selecionadas do Backlog:**
 
 - [ ] Concluir e adicionar o Diagrama de Casos de Uso UML em `docs/diagramas/` 
-- [ ] Concluir os ecrãs da interface em Bootstrap 5 e ligar às rotas/autenticação existentes
+- [ ] Concluir os ecrãs da interface em HTML5 e ligar às rotas/autenticação existentes
 - [ ] Organizar e validar as issues das Histórias de Utilizador (`HU01`–`HU09`), etiquetas `MVP` e ordenação/justificação das restantes
 - [ ] Avançar na estruturação e ligação das tabelas PostgreSQL e fluxos centrais do MVP (turnos/cursos/classes/turmas, alunos e ocorrências/medidas)
 
@@ -32,7 +32,7 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
 
 - **Josenilson António (Scrum Master / Developer):**
   - **O que fiz:** Acompanhei o encerramento da Sprint 2 e o arranque da Sprint 3.
-  - **O que vou fazer:** 
+  - **O que vou fazer:** Axiliar o Luciano a avançar na estrutura do Diagrama de Casos de Uso UML e alinhar com a equipa a prioridade imediata do MVP e os próximos passos das telas e rotas.  
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
@@ -55,7 +55,7 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **Impedimentos:**  Nenhum registado até ao momento.
 
 - **Josenilson António (Scrum Master / Developer):**
-  - **O que fiz:** 
+  - **O que fiz:** Axiliei o Luciano a avançar na estrutura do Diagrama de Casos de Uso UML e alinhar com a equipa a prioridade imediata do MVP e os próximos passos das telas e rotas.   
   - **O que vou fazer:** 
   - **Impedimentos:** Nenhum registado até ao momento.
 
@@ -78,7 +78,7 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
 
 - **Josenilson António (Scrum Master / Developer):**
   - **O que fiz:** 
-  - **O que vou fazer:** 
+  - **O que vou fazer:** Criar os ecrãs de Login e de Registo e Listagem de Alunos e Turmas em HTML5  acessível e responsivo.
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
@@ -99,8 +99,8 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - **Impedimentos:**  Nenhum registado até ao momento.
 
 - **Josenilson António (Scrum Master / Developer):**
-  - **O que fiz:*.* 
-  - **O que vou fazer:*.* 
+  - **O que fiz:** Criar os ecrãs de Login e de Registo e Listagem de Alunos e Turmas em HTML5  acessível e responsivo.
+  - **O que vou fazer:** Analisar e corrigir as principais falhas nas interfaces da Caderneta.
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
@@ -121,7 +121,7 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - Implementação das rotas backend de consulta, criação, edição e gestão de turmas e alunos com validação e persistência no PostgreSQL pelo Emerson, bem como estruturação dos modelos das ocorrências escolares.
   - Elaboração da modelagem relacional para ocorrências escolares com suporte a múltiplos alunos (`ocorrencias` e tabela associativa `ocorrencia_alunos`) pela Domingas.
 - **Itens não concluídos:**
-  - A conclusão dos ecrãs em Bootstrap 5 ligados às rotas/autenticação existentes e a organização/validação completa das issues (`HU01`–`HU09`), etiquetas `MVP` e ordenação/justificação das restantes permanecem em aberto e transitam para a Sprint 4.
+  - A conclusão dos ecrãs em HTML5 ligados às rotas/autenticação existentes e a organização/validação completa das issues (`HU01`–`HU09`), etiquetas `MVP` e ordenação/justificação das restantes permanecem em aberto e transitam para a Sprint 4.
 - **Feedback:**
   - O diagrama de casos de uso, as rotas/modelos de turmas e alunos e a modelagem relacional de ocorrências com múltiplos alunos consolidam a base do MVP para avançar na Sprint 4 e fechar as pendências de interface e rastreabilidade no GitHub.
 
@@ -136,7 +136,7 @@ Concluir o Diagrama de Casos de Uso UML e os ecrãs em falta da Sprint 2, consol
   - Houve lacunas e registos incompletos ou em várias entradas das *Daily Scrums*.
   - A gestão de tempo face a dificuldades pessoais e à espera de revisões no repositório atrasou o fecho de itens previstos (como a issue das ocorrências no dia 3 e as telas/issues do backlog).
 - **Melhoria para a próxima Sprint:**
-  - Padronizar e completar de forma consistente os três campos da *Daily Scrum* por todos os membros, antecipar definições e revisões de *pull requests* e ajustar o escopo da Sprint 4 ao tempo real da equipa para fechar as telas em Bootstrap 5.
+  - Padronizar e completar de forma consistente os três campos da *Daily Scrum* por todos os membros, antecipar definições e revisões de *pull requests* e ajustar o escopo da Sprint 4 ao tempo real da equipa para fechar as telas.
 
 ---
 
