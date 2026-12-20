@@ -60,10 +60,10 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
   - **O que vou fazer:** 
   - **Impedimentos:** 
 
-- **Emerson Lourenço (Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
-  - **Impedimentos:** 
+- **Emerson Lourenço (Developer):** 
+  - **O que fiz:** Avisei ao grupo que estaria indisponível.
+  - **O que vou fazer:** Auxiliar nas atividades da Sprint 5.
+  - **Impedimentos:** Dificuldades pessoais.
 
 - **Domingas Antunes (Developer):**
   - **O que fiz:** 
@@ -85,9 +85,9 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
   - **Impedimentos:** 
 
 - **Emerson Lourenço (Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
-  - **Impedimentos:** 
+  - **O que fiz:** Tirei dúvidas sobre a implementação de certas funcionalidades na Sprint 5.
+  - **O que vou fazer:** Acompanhar e auxiliar no o encerramento da Sprint 5. 
+  - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
   - **O que fiz:** 
