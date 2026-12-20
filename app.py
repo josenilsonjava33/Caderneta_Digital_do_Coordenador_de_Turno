@@ -1424,6 +1424,35 @@ def preview_relatorios():
         filtro_periodo=periodo,
     )
 
+# ==============================================================================
+# ROTAS: AO LECTIVO (Sprint 5 - Ligado ao PostgreSQL/Neon)
+# ==============================================================================
+
+@app.route("/ano", methods=["GET"])
+@app.route("/ano.html", methods=["GET"])
+@login_obrigatorio
+def gestao_ano_letivo():
+    u_atual = utilizador_atual()
+    if u_atual.perfil != "direcao":
+        flash("Acesso reservado exclusivamente à Direcção.", "danger")
+        return redirecionar_apos_login(u_atual.perfil)
+
+    turmas = Turma.query.order_by(Turma.ano_letivo.desc(), Turma.codigo.asc()).all()
+    anos_letivos = sorted({t.ano_letivo for t in turmas if t.ano_letivo}, reverse=True)
+    if not anos_letivos:
+        anos_letivos = ["2026/2027"]
+
+    ano_selecionado = request.args.get("ano", "").strip() or anos_letivos[0]
+    turmas_ano = [t for t in turmas if t.ano_letivo == ano_selecionado]
+    coordenadores = Utilizador.query.filter_by(perfil="coordenador", ativo=True).order_by(Utilizador.nome.asc()).all()
+
+    return render_template(
+        "ano.html",
+        anos_letivos=anos_letivos,
+        ano_selecionado=ano_selecionado,
+        turmas_ano=turmas_ano,
+        coordenadores=coordenadores,
+    )
 
 # ==============================================================================
 # BLOCO DE EXECUÇÃO LOCAL E CRIAÇÃO AUTOMÁTICA DAS TABELAS
