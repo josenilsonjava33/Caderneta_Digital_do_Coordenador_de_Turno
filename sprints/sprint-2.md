@@ -132,7 +132,6 @@ Concluir os itens pendentes da Sprint 1, consolidar os requisitos, histórias de
   - Houve avanços concretos na documentação de requisitos/histórias, na autenticação/rotas base e na base de dados.
 - **O que correu mal:**
   - O impacto de outros compromissos académicos e o tempo necessário para os ecrãs e para o diagrama não foram absorvidos a tempo dentro da sprint.
-  - Houve lacunas no preenchimento do "O que fiz" em alguns registos diários e falta de fecho alinhado das telas.
 - **Melhoria para a próxima Sprint:**
   - Ajustar o planeamento ao tempo real disponível e sinalizar mais cedo qualquer atraso ou sobrecarga, priorizando concluir o Diagrama de Casos de Uso UML e os ecrãs em falta logo no início da Sprint 3.
 
