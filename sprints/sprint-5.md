@@ -44,4 +44,28 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
 - **Domingas Antunes (Developer):**
   - **O que fiz:** 
   - **O que vou fazer:** 
+  - **Impedimentos:**
+
+---
+
+### Dia 2 (19 de dezembro de 2026)
+
+- **Luciano Eduardo:**
+  - **O que fiz:** Preparei o rascunho da frente de integração para ligar relatórios, ano letivo e mensagens ao *backend* Flask e ao PostgreSQL.
+  - **O que vou fazer:** Integrar relatórios, ano lectivo e mensagens no *backend* Flask.
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** 
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** 
+
+- **Domingas Antunes (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
   - **Impedimentos:** 
