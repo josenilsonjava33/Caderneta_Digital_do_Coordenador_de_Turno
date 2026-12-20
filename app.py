@@ -1350,7 +1350,7 @@ def atualizar_estado_reuniao(rid):
 
 
 # ==============================================================================
-# ROTAS DE PREVIEW VISUAL PARA SPRINT 5 (Preserva a Sessão Real até à Ligação BD)
+# ROTAS: RELATÓRIOS REAIS (Sprint 5 - Ligado ao PostgreSQL/Neon)
 # ==============================================================================
 @app.route("/relatorios", methods=["GET"])
 @app.route("/relatorios.html", methods=["GET"])
@@ -1360,7 +1360,69 @@ def preview_relatorios():
     if u_atual.perfil not in ("direcao", "coordenador"):
         flash("Acesso restrito a Coordenadores e Direcção.", "danger")
         return redirecionar_apos_login(u_atual.perfil)
-    return render_template("relatorios.html")
+
+    turma_cod = request.args.get("turma", "").strip()
+    estado_oc = request.args.get("estado", "").strip()
+    periodo = request.args.get("periodo", "").strip()  # 't1', 't2', 't3' ou vazio
+
+    q_oc = Ocorrencia.query.filter_by(ativo=True)
+    if estado_oc:
+        q_oc = q_oc.filter(Ocorrencia.estado == estado_oc)
+
+    if periodo in ("t1", "t2", "t3"):
+        ano_ref = date.today().year
+        intervalos = {
+            "t1": (datetime(ano_ref, 1, 1), datetime(ano_ref, 4, 30, 23, 59, 59)),
+            "t2": (datetime(ano_ref, 5, 1), datetime(ano_ref, 8, 31, 23, 59, 59)),
+            "t3": (datetime(ano_ref, 9, 1), datetime(ano_ref, 12, 31, 23, 59, 59)),
+        }
+        ini, fim = intervalos[periodo]
+        q_oc = q_oc.filter(Ocorrencia.ocorrido_em >= ini, Ocorrencia.ocorrido_em <= fim)
+
+    if turma_cod:
+        q_oc = (
+            q_oc.join(OcorrenciaAluno, OcorrenciaAluno.ocorrencia_id == Ocorrencia.id)
+            .join(Aluno, OcorrenciaAluno.aluno_id == Aluno.id)
+            .join(Turma, Aluno.turma_id == Turma.id)
+            .filter(Turma.codigo == turma_cod)
+            .distinct()
+        )
+
+    ocorrencias = q_oc.order_by(Ocorrencia.ocorrido_em.desc()).all()
+    ids_oc = [o.id for o in ocorrencias]
+
+    medidas = (
+        Medida.query.filter(Medida.ocorrencia_id.in_(ids_oc)).all()
+        if ids_oc else []
+    )
+
+    turmas = Turma.query.filter_by(ativo=True).order_by(Turma.codigo.asc()).all()
+    total_alunos_ativos = Aluno.query.filter_by(ativo=True).count()
+
+    por_tipo = {}
+    for oc in ocorrencias:
+        por_tipo[oc.tipo] = por_tipo.get(oc.tipo, 0) + 1
+
+    resumo_medidas = {
+        "total": len(medidas),
+        "cumpridas": sum(1 for m in medidas if m.estado == "Cumprida"),
+        "por_cumprir": sum(1 for m in medidas if m.estado == "Por cumprir"),
+        "em_atraso": sum(1 for m in medidas if m.estado == "Em atraso"),
+        "nao_cumpridas": sum(1 for m in medidas if m.estado == "Não cumprida"),
+    }
+
+    return render_template(
+        "relatorios.html",
+        ocorrencias=ocorrencias,
+        total_ocorrencias=len(ocorrencias),
+        total_alunos_ativos=total_alunos_ativos,
+        por_tipo=por_tipo,
+        resumo_medidas=resumo_medidas,
+        turmas=turmas,
+        filtro_turma=turma_cod,
+        filtro_estado=estado_oc,
+        filtro_periodo=periodo,
+    )
 
 
 # ==============================================================================
