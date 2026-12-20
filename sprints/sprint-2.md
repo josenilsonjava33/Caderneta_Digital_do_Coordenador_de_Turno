@@ -54,7 +54,7 @@ Concluir os itens pendentes da Sprint 1, consolidar os requisitos, histórias de
 
 * **Josenilson António (Scrum Master / Developer):**
   * **O que fiz:** Acompanhei o quadro Kanban e o alinhamento técnico do início da Sprint 2.
-  * **O que vou fazer:** Criar os ecrãs de Login e de Registo e Listagem de Alunos e Turmas em Bootstrap 5 acessível e responsivo.
+  * **O que vou fazer:** Esboçar em papel os ecrãs de Login, de Registo de utilizador e de Listagem de Alunos e Turmas, para definir o seu aspeto; escolher as cores e as tecnologias para o front-end. 
   * **Impedimentos:** Nenhum.
 
 * **Emerson Lourenço (Developer):**
@@ -75,8 +75,8 @@ Concluir os itens pendentes da Sprint 1, consolidar os requisitos, histórias de
   * **Impedimentos:** Nenhum.
 
 * **Josenilson António (Scrum Master / Developer):**
-  * **O que fiz:** .
-  * **O que vou fazer:** Criar os ecrãs de Login e de Registo e Listagem de Alunos e Turmas em Bootstrap 5 acessível e responsivo.
+  * **O que fiz:** Esboçei em papel os ecrãs de Login, de Registo de utilizador e de Listagem de Alunos e Turmas, para definir o seu aspeto; escolhi as cores e as tecnologias para o front-end .
+  * **O que vou fazer:** Discutir com a equipa as cores e as tecnologias escolhidas para o front-end.
   * **Impedimentos:** Nenhum.
 
 * **Emerson Lourenço (Developer):**
@@ -97,7 +97,7 @@ Concluir os itens pendentes da Sprint 1, consolidar os requisitos, histórias de
   * **Impedimentos:** Nenhum.
 
 * **Josenilson António (Scrum Master / Developers):**
-  * **O que fiz:** Apoiei no fecho da Sprint 2 e na organização dos registos da equipa.
+  * **O que fiz:** Apoiei no fecho da Sprint 2 e na organização dos registos da equipa e discuti com a equipa as cores e as tecnologias escolhidas para o front-end.
   * **O que vou fazer:** Acompanhar a melhoria acordada na retrospectiva durante a Sprint 3.
   * **Impedimentos:** Nenhum.
 
