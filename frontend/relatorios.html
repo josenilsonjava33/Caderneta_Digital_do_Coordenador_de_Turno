@@ -27,11 +27,95 @@
     </div>
   </header>
 <main id="conteudo" tabindex="-1">
-<div class="head"><div><h1>Relatórios</h1><p>Resumo das ocorrências por turma, para a Direcção. Dados fictícios.</p></div></div><div class="tools"><div class="field"><label for="tri">Trimestre</label><select id="tri"><option>I Trimestre</option><option>II Trimestre</option><option>III Trimestre</option></select></div></div><dl class="stats"><div><dt>Ocorrências</dt><dd>14</dd></div><div><dt>Muito graves</dt><dd>1</dd></div><div><dt>Medidas cumpridas</dt><dd>9</dd></div><div><dt>Medidas em atraso</dt><dd>2</dd></div></dl><div class="wrap"><table><thead><tr><th scope="col">Turma</th><th scope="col">Leves</th><th scope="col">Graves</th><th scope="col">Muito graves</th><th scope="col">Total</th></tr></thead><tbody><tr><td data-label="Turma">INF-10A-M</td><td data-label="Leves">4</td><td data-label="Graves">2</td><td data-label="Muito graves">0</td><td data-label="Total">6</td></tr><tr><td data-label="Turma">INF-11A-M</td><td data-label="Leves">2</td><td data-label="Graves">1</td><td data-label="Muito graves">0</td><td data-label="Total">3</td></tr><tr><td data-label="Turma">ELE-10B-T</td><td data-label="Leves">2</td><td data-label="Graves">1</td><td data-label="Muito graves">1</td><td data-label="Total">4</td></tr><tr><td data-label="Turma">MEC-12A-T</td><td data-label="Leves">1</td><td data-label="Graves">0</td><td data-label="Muito graves">0</td><td data-label="Total">1</td></tr></tbody></table></div>
+<div class="head"><div><h1>Relatórios</h1><p>Resumo das ocorrências por turma, para a Direcção. Dados em tempo real da base de dados.</p></div></div>
+
+<form class="tools" method="GET" action="/relatorios">
+  <div class="field">
+    <label for="tri">Trimestre</label>
+    <select id="tri" name="periodo" onchange="this.form.submit()">
+      <option value="" {% if not filtro_periodo %}selected{% endif %}>Todos os períodos</option>
+      <option value="t1" {% if filtro_periodo == 't1' %}selected{% endif %}>I Trimestre</option>
+      <option value="t2" {% if filtro_periodo == 't2' %}selected{% endif %}>II Trimestre</option>
+      <option value="t3" {% if filtro_periodo == 't3' %}selected{% endif %}>III Trimestre</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="turma">Turma</label>
+    <select id="turma" name="turma" onchange="this.form.submit()">
+      <option value="">Todas</option>
+      {% for t in turmas %}
+        <option value="{{ t.codigo }}" {% if filtro_turma == t.codigo %}selected{% endif %}>{{ t.codigo }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="estado">Estado</label>
+    <select id="estado" name="estado" onchange="this.form.submit()">
+      <option value="">Todos</option>
+      <option value="Aberta" {% if filtro_estado == 'Aberta' %}selected{% endif %}>Aberta</option>
+      <option value="Em acompanhamento" {% if filtro_estado == 'Em acompanhamento' %}selected{% endif %}>Em acompanhamento</option>
+      <option value="Resolvida" {% if filtro_estado == 'Resolvida' %}selected{% endif %}>Resolvida</option>
+    </select>
+  </div>
+</form>
+
+<dl class="stats">
+  <div><dt>Ocorrências</dt><dd>{{ total_ocorrencias }}</dd></div>
+  <div><dt>Alunos activos</dt><dd>{{ total_alunos_ativos }}</dd></div>
+  <div><dt>Medidas cumpridas</dt><dd>{{ resumo_medidas.cumpridas }}</dd></div>
+  <div><dt>Medidas em atraso</dt><dd>{{ resumo_medidas.em_atraso }}</dd></div>
+</dl>
+
+<div class="wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Turma</th>
+        <th scope="col">Leves</th>
+        <th scope="col">Graves</th>
+        <th scope="col">Muito graves</th>
+        <th scope="col">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% set ns = namespace(tem_linha=false) %}
+      {% for t in turmas %}
+        {% if not filtro_turma or filtro_turma == t.codigo %}
+          {% set t_oc = namespace(leves=0, graves=0, muito_graves=0, total=0) %}
+          {% for oc in ocorrencias %}
+            {% set envolvidos_turma = oc.alunos_envolvidos | selectattr('aluno.turma_id', 'equalto', t.id) | list %}
+            {% if envolvidos_turma %}
+              {% set t_oc.total = t_oc.total + 1 %}
+              {% if oc.tipo in ('Atraso', 'Uso indevido de telemóvel', 'Elogio') %}
+                {% set t_oc.leves = t_oc.leves + 1 %}
+              {% elif oc.tipo in ('Danos materiais', 'Falta de respeito') %}
+                {% set t_oc.muito_graves = t_oc.muito_graves + 1 %}
+              {% else %}
+                {% set t_oc.graves = t_oc.graves + 1 %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% if t_oc.total > 0 or filtro_turma == t.codigo %}
+            {% set ns.tem_linha = true %}
+            <tr>
+              <td data-label="Turma">{{ t.codigo }}</td>
+              <td data-label="Leves">{{ t_oc.leves }}</td>
+              <td data-label="Graves">{{ t_oc.graves }}</td>
+              <td data-label="Muito graves">{{ t_oc.muito_graves }}</td>
+              <td data-label="Total">{{ t_oc.total }}</td>
+            </tr>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      {% if not ns.tem_linha %}
+        <tr><td colspan="5" style="text-align:center;">Sem ocorrências registadas para os filtros seleccionados.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
 </main>
 </div>
 <script src="js/comum.js"></script>
 <script src="js/sessao.js"></script>
-<script src="js/ecras.js"></script>
 </body>
 </html>
