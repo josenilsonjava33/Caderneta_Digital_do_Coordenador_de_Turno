@@ -109,8 +109,8 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
   - **Impedimentos:** 
 
 - **Emerson Lourenço (Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
+  - **O que fiz:** Acompanhei o encerramento da sprint 5 e fiz o release da Sprint 5.
+  - **O que vou fazer:** Acompanhar e auxiliar na documentação final.
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
