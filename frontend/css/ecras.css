@@ -37,3 +37,25 @@ td .mais{margin-left:.4rem;min-width:44px;font-size:1.1rem}
 #menu-linha{position:fixed;z-index:30;min-width:10rem;padding:.4rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px -12px rgba(0,32,53,.35)}
 #menu-linha button{display:block;width:100%;min-height:44px;padding:.5rem .8rem;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 #menu-linha button:hover{background:var(--lilac)}
+
+/* ---- Ajustes de apresentação (só CSS) ---- */
+/* Ano lectivo: cartões dos turnos */
+.ano-sel{margin-bottom:1rem}
+.turnos .box{padding:1.3rem;background:var(--surface);border-radius:12px;border-top:5px solid var(--pv);box-shadow:0 8px 24px -14px rgba(0,32,53,.35)}
+.turnos .box h2{font-size:1.3rem;margin-bottom:.4rem}
+.turnos .box p{margin:0 0 .5rem;color:var(--muted)}
+.turnos .box ul{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.5rem}
+.turnos .box li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem;padding:.6rem .8rem;border-radius:8px;background:var(--lilac)}
+/* Ocorrências com muitos alunos */
+td[data-label="Alunos"]{min-width:16rem}
+.lista-alunos{display:flex;flex-direction:column;gap:.35rem;max-height:11rem;overflow-y:auto;padding-right:.3rem}
+.aluno-tag{display:block;padding:.35rem .7rem;border-radius:8px;border:1px solid var(--line);background:var(--lilac);font-size:.88rem;line-height:1.35}
+.aluno-tag b{display:block}.aluno-tag small{color:var(--muted)}
+.conta-al{display:block;margin-top:.4rem;color:var(--muted);font-weight:600}
+#sel{max-height:9rem;overflow-y:auto}
+.chip{text-align:left}
+@media (min-width:721px){
+  td[data-label="Acções"]{display:table-cell!important;white-space:nowrap}
+  td[data-label="Acções"] form{display:inline-block}
+  td[data-label="Acções"] .btn{margin:0 .3rem .3rem 0}
+}

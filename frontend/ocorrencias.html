@@ -158,11 +158,12 @@
           <td data-label="Data">{{ oc.ocorrido_em.strftime('%d/%m/%Y %H:%M') }}</td>
           <td data-label="Tipo"><strong>{{ oc.tipo }}</strong></td>
           <td data-label="Alunos">
+            <div class="lista-alunos">
             {% for assoc in oc.alunos_envolvidos %}
-              <span class="badge" style="margin:2px; display:inline-block;">
-                {{ assoc.aluno.nome_completo }} ({{ assoc.aluno.turma.codigo }}) · {{ assoc.papel }}
-              </span>
+              <span class="aluno-tag"><b>{{ assoc.aluno.nome_completo }}</b><small>{{ assoc.aluno.turma.codigo }} · {{ assoc.papel }}</small></span>
             {% endfor %}
+            </div>
+            {% if oc.alunos_envolvidos|length > 1 %}<small class="conta-al">{{ oc.alunos_envolvidos|length }} alunos</small>{% endif %}
           </td>
           <td data-label="Descrição">
             {{ oc.descricao }}
