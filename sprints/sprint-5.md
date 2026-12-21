@@ -2,7 +2,7 @@
 
 - **Período Real:** 18 de dezembro de 2026 a 21 de Dezembro
 - **Semanas Simuladas:** Semana 9 e Semana 10
-- **Estado:** Em Curso
+- **Estado:** Concluída
 
 ---
 
@@ -94,7 +94,7 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
   - **O que vou fazer:** 
   - **Impedimentos:** 
 
---- 
+>>>>>> main
 
 ## 5. Medidas de Fluxo (Kanban)
 
