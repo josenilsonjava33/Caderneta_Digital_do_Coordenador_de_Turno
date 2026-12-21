@@ -42,3 +42,16 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--danger
 @media (hover:hover){.dica:hover::after{opacity:1;visibility:visible}}
 /* Esconde o olho próprio do Edge, para ficar só o nosso */
 .pw input::-ms-reveal,.pw input::-ms-clear{display:none}
+
+/* ---- Ajustes de apresentação (só CSS) ---- */
+/* Cabeçalho: o botão do tema não cai para a linha de baixo */
+@media (min-width:721px){
+  .top .in{flex-wrap:nowrap;gap:.5rem 1rem}
+  .top nav{min-width:0}
+  .logo,.pill,.tema{flex:none}
+}
+.pill span{max-width:11rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:1400px) and (min-width:721px){
+  .top nav a{padding:.5rem .7rem}
+  .pill span{max-width:9rem}
+}
