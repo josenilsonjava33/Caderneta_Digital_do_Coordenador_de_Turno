@@ -93,3 +93,18 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
   - **O que fiz:** 
   - **O que vou fazer:** 
   - **Impedimentos:** 
+
+--- 
+
+## 5. Medidas de Fluxo (Kanban)
+
+* **Trabalho em Curso (WIP máximo atingido):** 3
+* **Débito (*Throughput*):** 2 tarefas concluídas e fundidas na `main` durante a Sprint 5 (as issues #71 e #72).
+* **Idade do item mais antigo:** 0 dias.
+* **Tempo de Ciclo (*Cycle Time*)** (medido do movimento para "Em curso" até ao *merge* na `main`):
+   * Issue #72: início Dec 20, 2026, 13:33, *merge* Dec 20, 2026, 15:57 → **144 min**
+   * Issue #71: início Dec 20, 2026, 13:30, *merge* Dec 20, 2026, 15:56 → **146 min**
+  
+* **Média aproximada:**  (144 + 146)÷ 2 =  ≈  145 min por item concluído.
+
+*Como todas as issues foram concluídas em menos de 1 dia, o Tempo de Ciclo é apresentado em horas e minutos.*
