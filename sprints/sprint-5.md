@@ -2,7 +2,7 @@
 
 - **Período Real:** 18 de dezembro de 2026 a 21 de Dezembro
 - **Semanas Simuladas:** Semana 9 e Semana 10
-- **Estado:** Em Curso
+- **Estado:** Concluída
 
 ---
 
@@ -116,4 +116,29 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
 - **Domingas Antunes (Developer):**
   - **O que fiz:** 
   - **O que vou fazer:** 
-  - **Impedimentos:** 
+  - **Impedimentos:**
+
+---
+
+## 3. Revisão da Sprint (Sprint Review)
+- **O que foi concluído e apresentado:**
+  - Integração real de `/relatorios` e `frontend/relatorios.html` com o *backend* Flask e PostgreSQL (Neon), incluindo filtros por trimestre, turma e estado, indicadores reais, tabela por turma e remoção do `ecras.js`.
+  - Criação e proteção das rotas `/ano` e `/mensagens` com controlo de acesso por perfil e remoção de *scripts* simulados.
+  - Organização das entregas em *commits* separados por ficheiro numa *branch* dedicada fora da `main`, preservando o `.env` fora do controlo de versões e validando o comportamento entre perfis (`coordenador@escola.co.ao` vs. `direcao@escola.co.ao`).
+- **Itens não concluídos:**
+  - Envio de mensagens por coordenadores (ausência de tabela/modelo, rota `POST /mensagens/nova` e interface no *backend* actual.
+  - Botão/fluxo dedicado de abertura de novo ano letivo com entidade própria.
+- **Feedback:**
+  - A Sprint 5 encerra com os módulos de relatórios, ano lectivo e caixa de mensagens alinhados ao estado real do *backend*, deixando decisões de escopo futuro explícitas para a equipa.
+
+---
+
+## 4. Retrospectiva da Sprint (21 de dezembro de 2026)
+
+- **O que correu bem:**
+  - Ligação efectiva dos relatórios aos dados reais da base e limpeza dos *scripts* estáticos nas vistas adicionais.
+  - Histórico de *commits* limpo na *branch* de trabalho, segurança do `.env` e verificação objetiva das limitações do modelo atual antes do fecho.
+- **O que correu mal:**
+  - Desalinhamento prévio entre a expectativa de envio de mensagens e o que existia de facto no modelo relacional.
+- **Melhoria para a próxima fase:**
+  - Levantar cedo os requisitos de modelo e rotas `POST` antes de fechar o escopo da *issue*, e documentar no *backlog* as evoluções de `Mensagem` e `AnoLetivo` com responsáveis definidos antes do *merge* final.
