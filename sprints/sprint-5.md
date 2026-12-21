@@ -32,8 +32,8 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Josenilson António (Scrum Master / Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
+  - **O que fiz:** Apoiei na abertura da Sprint 5
+  - **O que vou fazer:** Identificar e analisar as possíveis falhas nas interfaces após a ligação à base de dados.
   - **Impedimentos:** 
 
 - **Emerson Lourenço (Developer):**
@@ -56,9 +56,9 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Josenilson António (Scrum Master / Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
-  - **Impedimentos:** 
+  - **O que fiz:** Identifiquei e analisei as possíveis falhas nas interfaces após a ligação à base de dados.
+  - **O que vou fazer:** Proceder à melhoria das interfaces, com base nas falhas identificadas.
+  - **Impedimentos:** Problemas de saúde.
 
 - **Emerson Lourenço (Developer):** 
   - **O que fiz:** Avisei ao grupo que estaria indisponível.
@@ -80,9 +80,9 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
   - **Impedimentos:** Ausência de interface de envio de mensagens no *backend* actual.
 
 - **Josenilson António (Scrum Master / Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
-  - **Impedimentos:** 
+  - **O que fiz:** Comecei à melhoria das interfaces, com base nas falhas identificadas.
+  - **O que vou fazer:** Terminar à melhoria das interfaces.
+  - **Impedimentos:** Nenhum impedimento
 
 - **Emerson Lourenço (Developer):**
   - **O que fiz:** Tirei dúvidas sobre a implementação de certas funcionalidades e adicionei as issues criadas na Sprint 5 para o Quadro Kanban.
@@ -92,7 +92,7 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
 - **Domingas Antunes (Developer):**
   - **O que fiz:** 
   - **O que vou fazer:** 
-  - **Impedimentos:** 
+  - **Impedimentos:** Nenhum impedimento
 
 ---
 
@@ -104,9 +104,9 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
   - **Impedimentos:** Nenhum impedimento activo para o encerramento da Sprint 5.
   
 - **Josenilson António (Scrum Master / Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
-  - **Impedimentos:** 
+  - **O que fiz:** TErminei à melhoria das interfaces, com base nas falhas identificadas e acompanhei o fecho da Sprint 5 com a equipa.
+  - **O que vou fazer:** Validar a versão final integrada após o *merge* na `main` e apoiar na preparação da documentação final.
+  - **Impedimentos:** Nenhum impedimento.
 
 - **Emerson Lourenço (Developer):**
   - **O que fiz:** 
