@@ -93,3 +93,27 @@ Concluir a ligação de `relatorios.html`, fechar o relatório final em PDF, exe
   - **O que fiz:** 
   - **O que vou fazer:** 
   - **Impedimentos:** 
+
+---
+
+### Dia 4 (21 de Dezembro de 2026)
+
+- **Luciano Eduardo:**
+  - **O que fiz:** Acompanhei o fecho da Sprint 5 com a equipa, revi e fechei os pontos pendentes do *Pull Request* referentes à integração de relatórios, ano lectivo e caixa de mensagens protegida, e alinhei o adiamento do envio de mensagens.
+  - **O que vou fazer:** Validar a versão final integrada após o *merge* na `main` e apoiar na preparação da documentação final.
+  - **Impedimentos:** Nenhum impedimento activo para o encerramento da Sprint 5.
+  
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** 
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Domingas Antunes (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** 
