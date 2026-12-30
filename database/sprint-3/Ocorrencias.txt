@@ -37,3 +37,8 @@ CREATE INDEX IF NOT EXISTS idx_ocorrencia_alunos_aluno ON ocorrencia_alunos(alun
 CREATE INDEX IF NOT EXISTS idx_ocorrencias_data ON ocorrencias(ocorrido_em DESC);
 CREATE INDEX IF NOT EXISTS idx_ocorrencias_estado ON ocorrencias(estado);
 CREATE INDEX IF NOT EXISTS idx_ocorrencias_registado_por ON ocorrencias(registado_por_id);
+
+-- 4. Adição da coluna ativo para suporte a soft delete
+
+ALTER TABLE public.ocorrencias 
+ADD COLUMN IF NOT EXISTS ativo BOOLEAN NOT NULL DEFAULT TRUE;
