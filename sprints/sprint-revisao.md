@@ -41,6 +41,6 @@ Consolidar a rastreabilidade final do projeto no GitHub através do preenchiment
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
-  - **O que fiz:** Adicionei a coluna `ativo` em `public.ocorrencias` (`database/sprint-3/Ocorrencias.txt`) para suporte a *soft delete*, abri o fluxo (issue/branch/PR) para adicionar a coluna `turno` em `public.utilizadores` (`database/sprint-4/Medidas_Contactos_Reunioes.txt`) e revi/aprovei o PR #86 (`docs: Registro de uso da IA e correções na numeração no processo.md`).
-  - **O que vou fazer:** Acompanhar o *merge* dos PRs pendentes (coluna `turno` e PR #86) e apoiar na organização e documentação final da Sprint Revisão (`IA.md` e relatório final).
+  - **O que fiz:** 
+  - **O que vou fazer:** 
   - **Impedimentos:** Nenhum registado até ao momento.
