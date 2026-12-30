@@ -69,3 +69,6 @@ CREATE INDEX IF NOT EXISTS idx_reunioes_aluno ON public.reunioes(aluno_id);
 -- ----------------------------------------------------------------------------
 ALTER TABLE public.alunos ADD COLUMN IF NOT EXISTS nome_encarregado VARCHAR(150) DEFAULT 'Por registar';
 ALTER TABLE public.alunos ADD COLUMN IF NOT EXISTS telefone_encarregado VARCHAR(30);
+
+-- Adição da coluna turno na tabela de utilizadores
+ALTER TABLE public.utilizadores ADD COLUMN IF NOT EXISTS turno VARCHAR(20);
