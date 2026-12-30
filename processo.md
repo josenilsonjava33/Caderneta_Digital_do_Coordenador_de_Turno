@@ -133,7 +133,7 @@ O Kanban não altera o Scrum, apenas acrescenta uma forma de ver e melhorar o fl
 *Fonte: The Scrum Guide (2020); The Kanban Guide for Scrum Teams (Scrum.org, 2021); The Kanban Guide (2020).*
 
 
-## 7. Ferramentas
+## 8. Ferramentas
 | Ferramenta | Para quê | Quem usa |
 | :--- | :--- | :--- |
 | **Git e GitHub** | Código, ramos, Pull Requests e revisões | Todos |
@@ -142,10 +142,10 @@ O Kanban não altera o Scrum, apenas acrescenta uma forma de ver e melhorar o fl
 | **WhatsApp** | Comunicação diária e dúvidas ao coordenador | Todos |
 | **Ferramenta de IA** | Apoio a explicações e revisão de texto, sempre verificada nas fontes | Todos |
 
-## 8. Regras de uso da IA
+## 9 Regras de uso da IA
 Podemos usar IA como apoio, cumprindo três condições:
 
-1. **Registar.** Anotamos o que foi gerado com apoio de IA e com que ferramenta, na tabela de registo abaixo e na declaração do relatório.
+1. **Registar.** Anotamos o que foi gerado com apoio de IA e com que ferramenta, no ficherio IA.md e na declaração do relatório.
 2. **Verificar e explicar.** Confirmamos nas fontes oficiais (Scrum Guide, Kanban Guide, GitHub Docs) tudo o que a IA gerar. Na defesa, cada membro explica sozinho o que entregou, seja código ou texto.
 3. **Proteger os dados.** Nenhum dado pessoal real de alunos, encarregados de educação ou funcionários entra nas ferramentas de IA (Lei n.º 22/11, Lei da Protecção de Dados Pessoais). Usamos apenas dados fictícios.
 
