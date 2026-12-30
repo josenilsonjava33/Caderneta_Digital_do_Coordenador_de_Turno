@@ -36,8 +36,8 @@ Consolidar a rastreabilidade final do projeto no GitHub através do preenchiment
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Emerson Lourenço (Developer):**
-  - **O que fiz:** 
-  - **O que vou fazer:** 
+  - **O que fiz:*Criei o ficheiro IA.md e aprovei Pull Requests.* 
+  - **O que vou fazer:*Acompanhar as atividades e auxiliar.* 
   - **Impedimentos:** Nenhum registado até ao momento.
 
 - **Domingas Antunes (Developer):**
