@@ -68,4 +68,28 @@ Consolidar a rastreabilidade final do projeto no GitHub através do preenchiment
   - **O que vou fazer:** 
   - **Impedimentos:** Nenhum registado até ao momento.
 
+---
+
+### Dia 3 (1 de Janeiro de 2027)
+
+- **Luciano Eduardo (Product Owner / Developer):**
+  - **O que fiz:** Pesquisei opções de hospedagem e domínio de teste para publicar o sistema.
+  - **O que vou fazer:** Fechar a escolha da plataforma de *deploy* e executar a publicação inicial.
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:*
+  - **O que vou fazer: 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Domingas Antunes (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
 
