@@ -44,3 +44,52 @@ Consolidar a rastreabilidade final do projeto no GitHub através do preenchiment
   - **O que fiz:** Adicionei a coluna `ativo` em `ocorrencias`, abri o fluxo da coluna `turno` em `utilizadores` e aprovei o PR #86.
   - **O que vou fazer:** Acompanhar o *merge* dos PRs pendentes e apoiar na documentação final (`IA.md` e relatório).
   - **Impedimentos:** Nenhum registado até ao momento.
+
+---
+### Dia 2 (31 de Dezembro de 2026)
+
+- **Luciano Eduardo (Product Owner / Developer):**
+  - **O que fiz:** Organizei o ponto de situação pendente para a publicação do sistema.
+  - **O que vou fazer:** Pesquisar plataformas gratuitas com domínio de teste compatíveis com Flask e PostgreSQL (Neon), e preparar o plano de deploy.
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:*
+  - **O que vou fazer: 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Domingas Antunes (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+---
+
+### Dia 3 (1 de Janeiro de 2027)
+
+- **Luciano Eduardo (Product Owner / Developer):**
+  - **O que fiz:** Pesquisei opções de hospedagem e domínio de teste para publicar o sistema.
+  - **O que vou fazer:** Fechar a escolha da plataforma de *deploy* e executar a publicação inicial.
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Josenilson António (Scrum Master / Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Emerson Lourenço (Developer):**
+  - **O que fiz:*
+  - **O que vou fazer: 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+- **Domingas Antunes (Developer):**
+  - **O que fiz:** 
+  - **O que vou fazer:** 
+  - **Impedimentos:** Nenhum registado até ao momento.
+
+
